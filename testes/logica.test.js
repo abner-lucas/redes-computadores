@@ -76,3 +76,35 @@ test('jogo das camadas: resposta certa, errada e embaralhar com semente', () => 
 test('normalizar tira acentos e maiúsculas', () => {
     assert.equal(R.normalizar('Física ÓPTICA'), 'fisica optica');
 });
+
+test('ping: estatísticas e qualidade', () => {
+    const e = R.estatisticasPing([20, 30, 25, 'x', -1, 45]);
+    assert.equal(e.n, 4);
+    assert.equal(e.min, 20);
+    assert.equal(e.max, 45);
+    assert.equal(e.media, 30);
+    assert.equal(e.jitter, (10 + 5 + 20) / 3);
+    assert.equal(e.qualidade.nivel, 'otima');
+    assert.equal(R.estatisticasPing([]), null);
+    assert.equal(R.estatisticasPing([100]).jitter, 0);
+    assert.equal(R.qualidadePing(90, 20).nivel, 'boa');
+    assert.equal(R.qualidadePing(200, 80).nivel, 'regular');
+    assert.equal(R.qualidadePing(300, 5).nivel, 'lenta');
+});
+
+test('ping: ponteiro do medidor fica entre 0 e 1', () => {
+    assert.equal(R.ponteiroMedidor(0), 0);
+    assert.equal(R.ponteiroMedidor(100), 0.5);
+    assert.equal(R.ponteiroMedidor(400), 1);
+    assert.equal(R.ponteiroMedidor(9000), 1);
+});
+
+test('viagem do pacote: 7 camadas na origem, 2 equipamentos, 7 no destino', () => {
+    const v = R.viagemPacote('Oi');
+    assert.equal(v.etapas.length, 16);
+    assert.deepEqual(v.etapas.slice(0, 7).map(e => e.n), [7, 6, 5, 4, 3, 2, 1]);
+    assert.deepEqual(v.etapas.slice(7, 9).map(e => e.nome), ['Switch', 'Roteador']);
+    assert.deepEqual(v.etapas.slice(9).map(e => e.n), [1, 2, 3, 4, 5, 6, 7]);
+    assert.match(v.etapas[15].texto, /“Oi”/);
+    assert.equal(v.etapas[8].pdu, 'Pacote');
+});

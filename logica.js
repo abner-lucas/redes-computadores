@@ -144,6 +144,54 @@
         return r;
     }
 
+    /* ---------- Teste de ping (medido no navegador) ---------- */
+    /* tempos em ms -> mínimo, média, máximo, jitter (variação média entre medidas seguidas) e qualidade */
+    function estatisticasPing(tempos) {
+        var v = (tempos || []).filter(function (t) { return typeof t === 'number' && isFinite(t) && t >= 0; });
+        if (!v.length) return null;
+        var soma = 0, min = Infinity, max = -Infinity, jit = 0;
+        v.forEach(function (t, i) {
+            soma += t; if (t < min) min = t; if (t > max) max = t;
+            if (i > 0) jit += Math.abs(t - v[i - 1]);
+        });
+        var media = soma / v.length;
+        var jitter = v.length > 1 ? jit / (v.length - 1) : 0;
+        return { n: v.length, min: min, media: media, max: max, jitter: jitter, qualidade: qualidadePing(media, jitter) };
+    }
+    function qualidadePing(media, jitter) {
+        if (media < 50 && jitter < 15) return { nivel: 'otima', texto: 'Ótima: dá para jogo online e chamada de vídeo.' };
+        if (media < 120 && jitter < 40) return { nivel: 'boa', texto: 'Boa: navegação e vídeo sem problemas.' };
+        if (media < 250) return { nivel: 'regular', texto: 'Regular: as páginas abrem, mas chamadas podem travar.' };
+        return { nivel: 'lenta', texto: 'Lenta: a resposta demora. Tente mais perto do roteador.' };
+    }
+    /* posição do ponteiro do medidor (0 a 1), em escala que cresce devagar: 0 ms -> 0, 400 ms ou mais -> 1 */
+    function ponteiroMedidor(ms) {
+        if (!(ms > 0)) return 0;
+        return Math.min(1, Math.sqrt(ms / 400));
+    }
+
+    /* ---------- Viagem do pacote (cena da abertura) ---------- */
+    /* Desce as 7 camadas na origem, atravessa os equipamentos, sobe as 7 no destino. */
+    var EQUIPAMENTOS = [
+        { id: 'switch', nome: 'Switch', camada: 2, faz: 'lê o endereço MAC e entrega o quadro na porta certa' },
+        { id: 'roteador', nome: 'Roteador', camada: 3, faz: 'lê o endereço IP e escolhe o caminho até a outra rede' }
+    ];
+    function viagemPacote(mensagem) {
+        var env = encapsular(mensagem);
+        var etapas = [];
+        env.passos.forEach(function (p) {
+            etapas.push({ lado: 'origem', n: p.n, nome: p.nome, pdu: p.pdu, texto: 'Camada ' + p.n + ' · ' + p.nome + ': ' + (p.cabecalho ? 'acrescenta ' + p.cabecalho.rotulo : 'vira bits no cabo') });
+        });
+        EQUIPAMENTOS.forEach(function (e) {
+            etapas.push({ lado: 'caminho', n: e.camada, nome: e.nome, pdu: camada(e.camada).pdu, texto: e.nome + ': ' + e.faz });
+        });
+        for (var n = 1; n <= 7; n++) {
+            var c = camada(n);
+            etapas.push({ lado: 'destino', n: n, nome: c.nome, pdu: c.pdu, texto: 'Camada ' + n + ' · ' + c.nome + ': ' + (n === 7 ? 'entrega “' + env.mensagem + '” ao aplicativo' : 'confere e retira a sua etiqueta') });
+        }
+        return { mensagem: env.mensagem, etapas: etapas };
+    }
+
     function normalizar(t) {
         return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     }
@@ -152,6 +200,8 @@
         CAMADAS: CAMADAS, camada: camada, textoParaBits: textoParaBits, encapsular: encapsular,
         PADROES: PADROES, verificarSequencia: verificarSequencia, identificarPadrao: identificarPadrao, tipoCabo: tipoCabo,
         ITENS_CAMADA: ITENS_CAMADA, conferirCamada: conferirCamada, embaralhar: embaralhar,
-        normalizar: normalizar
+        normalizar: normalizar,
+        estatisticasPing: estatisticasPing, qualidadePing: qualidadePing, ponteiroMedidor: ponteiroMedidor,
+        EQUIPAMENTOS: EQUIPAMENTOS, viagemPacote: viagemPacote
     };
 });

@@ -13,6 +13,62 @@
     function calmo() { return html.dataset.calmo === 'sim'; }
     function salvar(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* navegador sem armazenamento */ } }
 
+    /* ---------- tema (botão do topo e chave do painel) ----------
+       Durante a troca, as transições de cor ficam desligadas (html.sem-transicao) e há uma trava:
+       sem isso a troca parecia precisar de dois cliques. */
+    var trocandoTema = false;
+    function sincronizarTema() {
+        var escuro = html.dataset.tema === 'escuro';
+        var b = $('#botao-tema');
+        if (b) {
+            b.setAttribute('aria-pressed', String(escuro));
+            b.setAttribute('aria-label', escuro ? 'Ativar modo claro' : 'Ativar modo escuro');
+        }
+        $$('.chave[data-ajuste="tema"]').forEach(function (c) { c.setAttribute('aria-pressed', String(escuro)); });
+    }
+    function definirTema(escuro, ev) {
+        if (trocandoTema) return;
+        var aplicar = function () {
+            html.dataset.tema = escuro ? 'escuro' : 'claro';
+            salvar('rc:tema', html.dataset.tema);
+            sincronizarTema();
+        };
+        if (!document.startViewTransition || calmo()) { aplicar(); return; }
+        trocandoTema = true;
+        html.classList.add('sem-transicao');
+        var b = $('#botao-tema'), r = b ? b.getBoundingClientRect() : { left: innerWidth - 40, top: 30, width: 0, height: 0 };
+        var x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top + r.height / 2;
+        var raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        var vt = document.startViewTransition(aplicar);
+        vt.ready.then(function () {
+            html.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + raio + 'px at ' + x + 'px ' + y + 'px)'] },
+                { duration: 600, easing: 'cubic-bezier(0.16,1,0.3,1)', pseudoElement: '::view-transition-new(root)' });
+        }).catch(function () {});
+        vt.finished.finally(function () { html.classList.remove('sem-transicao'); trocandoTema = false; });
+    }
+    (function () {
+        var b = $('#botao-tema');
+        sincronizarTema();
+        if (b) b.addEventListener('click', function (ev) { definirTema(html.dataset.tema !== 'escuro', ev); });
+    })();
+
+    /* ---------- menu móvel (abre em círculo) ---------- */
+    (function () {
+        var menu = $('#menu'), botao = $('#botao-menu');
+        if (!menu || !botao) return;
+        function abrir(on) {
+            menu.classList.toggle('aberto', on);
+            botao.setAttribute('aria-expanded', String(on));
+            botao.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu');
+            html.style.overflow = on ? 'hidden' : '';
+        }
+        botao.addEventListener('click', function () { abrir(!menu.classList.contains('aberto')); });
+        menu.addEventListener('click', function (e) { if (e.target.closest('a')) abrir(false); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && menu.classList.contains('aberto')) { abrir(false); botao.focus(); }
+        });
+    })();
+
     /* ---------- painel de conforto ---------- */
     (function () {
         var botao = $('#botao-conforto'), painel = $('#painel-conforto');
@@ -25,11 +81,7 @@
         var aplicar = {
             calmo: function (on) { html.dataset.calmo = on ? 'sim' : 'nao'; salvar('rc:calmo', html.dataset.calmo); atualizarCenas(); },
             texto: function (on) { html.dataset.texto = on ? 'maior' : 'normal'; salvar('rc:texto', html.dataset.texto); },
-            tema: function (on) {
-                var trocar = function () { html.dataset.tema = on ? 'escuro' : 'claro'; sincronizar(); };
-                if (document.startViewTransition && !calmo()) document.startViewTransition(trocar); else trocar();
-                salvar('rc:tema', on ? 'escuro' : 'claro');
-            }
+            tema: function (on) { definirTema(on); }
         };
         function sincronizar() {
             $$('.chave', painel).forEach(function (c) { c.setAttribute('aria-pressed', String(estado[c.dataset.ajuste]())); });
@@ -134,13 +186,44 @@
         if (topoNome) topoNome.textContent = $('.rota-nome', saltos[atual]).textContent.toLowerCase();
     }
 
+    /* ---------- divisores: cabo que se desenha com a tomada da próxima seção no meio ---------- */
+    var divisores = $$('.divisor');
+    divisores.forEach(function (d) {
+        // fio fino que cresce do centro + corte do cabo UTP (8 vias T568B) no meio + pulso de luz
+        d.innerHTML = '<span class="div-fio div-esq"><i class="div-pulso"></i></span><span class="div-corte"></span><span class="div-fio div-dir"><i class="div-pulso"></i></span>';
+    });
+    if ('IntersectionObserver' in window) {
+        var obsDiv = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (e.isIntersecting) e.target.classList.add('visivel');
+                e.target.classList.toggle('na-tela', e.isIntersecting); // o pulso só corre enquanto aparece
+            });
+        }, { rootMargin: '0px 0px -12% 0px' });
+        divisores.forEach(function (d) { obsDiv.observe(d); });
+    } else divisores.forEach(function (d) { d.classList.add('visivel'); });
+
+    var barraLeitura = $('#progresso-barra');
+    var linksMenu = $$('#menu a').filter(function (a) { return a.getAttribute('href').charAt(0) === '#'; });
+    var secoesMenu = linksMenu.map(function (a) { return $(a.getAttribute('href')); });
+    function atualizarMenu() {
+        if (barraLeitura) {
+            var total = html.scrollHeight - window.innerHeight;
+            barraLeitura.style.transform = 'scaleX(' + (total > 0 ? window.scrollY / total : 0) + ')';
+        }
+        var atual = -1;
+        secoesMenu.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top < window.innerHeight * 0.4) atual = i; });
+        linksMenu.forEach(function (a, i) { if (i === atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+
     var topoEl = $('#topo'), ultimoY = window.scrollY;
     var saltosTrace = $$('.traceroute li');
     function aoRolar() {
-        atualizarCenas(); atualizarRota();
+        atualizarCenas(); atualizarRota(); atualizarMenu();
         var y = window.scrollY;
         var painelAberto = $('#painel-conforto') && !$('#painel-conforto').hidden;
-        if (topoEl) topoEl.classList.toggle('escondido', !calmo() && !painelAberto && y > ultimoY && y > 400);
+        var menuAberto = $('#menu') && $('#menu').classList.contains('aberto');
+        if (topoEl) topoEl.classList.toggle('escondido', !calmo() && !painelAberto && !menuAberto && y > ultimoY && y > 400);
+        if (topoEl) topoEl.classList.toggle('rolou', y > 10);
         ultimoY = y;
         saltosTrace.forEach(function (li) { li.classList.toggle('ativa', li.getBoundingClientRect().top < window.innerHeight * 0.75); });
     }
@@ -155,7 +238,7 @@
 
     /* ---------- revelação em cascata ---------- */
     (function () {
-        var grupos = ['.vitrine > .projeto', '.biblioteca > li', '.avisos > li', '.traceroute > li', '.ementa', '.mural > article'];
+        var grupos = ['.boot > li', '.avisos > li', '.traceroute > li', '.mural-lado > *', '.aula-item', '.biblio > li', '.instrumentos > li', '.mapa-unidades > li'];
         var itens = [];
         grupos.forEach(function (g) {
             $$(g).forEach(function (el, i) { el.classList.add('revelar'); el.style.setProperty('--i', i); itens.push(el); });
@@ -495,7 +578,111 @@
         bProx.addEventListener('click', function () { atual++; mostrar(); });
         bRe.addEventListener('click', iniciar);
         iniciar();
-        ligarAbas($('#laboratorio .abas'));
+    })();
+
+    /* ---------- bancadas: abas do laboratório; #lab-... na URL abre a bancada certa ---------- */
+    (function () {
+        var abas = ligarAbas($('#laboratorio .abas'));
+        if (!abas) return;
+        function abrirPorEndereco() {
+            var id = location.hash.slice(1);
+            if (!/^lab-/.test(id)) return;
+            var aba = abas.abas.filter(function (a) { return a.getAttribute('aria-controls') === id; })[0];
+            if (!aba) return;
+            abas.selecionar(aba);
+            var sec = $('#laboratorio');
+            if (sec) sec.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
+        }
+        // links internos para #lab-... (ex.: "treinar na bancada")
+        $$('a[href^="#lab-"]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                history.replaceState(null, '', a.getAttribute('href'));
+                abrirPorEndereco();
+            });
+        });
+        window.addEventListener('hashchange', abrirPorEndereco);
+        abrirPorEndereco();
+    })();
+
+    /* ---------- /disciplina/: trechos do mapa proporcionais ao número de aulas ---------- */
+    (function () {
+        var mapa = $('#mapa-unidades');
+        if (!mapa) return;
+        $$('li', mapa).forEach(function (li, i) {
+            var n = $$('.aula-item', document.getElementById(li.dataset.unidade) || document).length;
+            li.style.setProperty('--aulas', n || 1);
+            li.style.setProperty('--i', i);
+            var q = document.createElement('small');
+            q.textContent = n + (n === 1 ? ' aula' : ' aulas');
+            $('a', li).appendChild(q);
+        });
+        if (!('IntersectionObserver' in window)) { mapa.classList.add('visivel'); return; }
+        new IntersectionObserver(function (es, o) {
+            if (es[0].isIntersecting) { mapa.classList.add('visivel'); o.disconnect(); }
+        }, { rootMargin: '0px 0px -10% 0px' }).observe(mapa);
+    })();
+
+    /* ---------- painel de conexão (Packet Tracer): cada porta mostra a ficha do laboratório ---------- */
+    ligarAbas($('.patch-frente'));
+
+    /* ---------- bancada: teste de ping ao vivo ----------
+       Mede o tempo de ida e volta de pedidos HEAD ao próprio servidor do portal (sem cache). */
+    (function () {
+        var botao = $('#ping-medir');
+        if (!botao || !R) return;
+        var barras = $('#ping-barras'), ponteiro = $('#medidor-ponteiro'), veredito = $('#ping-veredito');
+        var campos = { media: $('#ping-media'), min: $('#ping-min'), max: $('#ping-max'), jitter: $('#ping-jitter') };
+        var medindo = false;
+        function ms(v) { return Math.round(v).toLocaleString('pt-BR') + ' ms'; }
+        function girar(v) {
+            // -90° (0 ms) até +90° (400 ms ou mais)
+            if (ponteiro) ponteiro.style.transform = 'rotate(' + (-90 + 180 * R.ponteiroMedidor(v)) + 'deg)';
+        }
+        function medirUm() {
+            var t0 = performance.now();
+            var url = (location.pathname.replace(/[^/]*$/, '') || '/') + 'logica.js?ping=' + Date.now() + Math.random();
+            return fetch(url, { method: 'HEAD', cache: 'no-store' })
+                .then(function () { return performance.now() - t0; })
+                .catch(function () { return null; });
+        }
+        botao.addEventListener('click', function () {
+            if (medindo) return;
+            medindo = true; botao.disabled = true; botao.textContent = 'Medindo…';
+            barras.innerHTML = '';
+            veredito.textContent = 'Enviando 10 pedidos…';
+            var tempos = [], i = 0;
+            (function proximo() {
+                if (i >= 10) return terminar();
+                medirUm().then(function (t) {
+                    i++;
+                    var li = document.createElement('li');
+                    if (t === null) { li.className = 'perdido'; li.title = 'sem resposta'; }
+                    else {
+                        tempos.push(t);
+                        li.style.setProperty('--h', Math.max(6, R.ponteiroMedidor(t) * 100) + '%');
+                        li.title = ms(t);
+                        girar(t);
+                        campos.media.textContent = Math.round(t);
+                    }
+                    barras.appendChild(li);
+                    setTimeout(proximo, calmo() ? 0 : 180);
+                });
+            })();
+            function terminar() {
+                var e = R.estatisticasPing(tempos);
+                medindo = false; botao.disabled = false; botao.textContent = 'Medir de novo';
+                if (!e) { veredito.textContent = 'Sem resposta. Confira se você está conectado.'; return; }
+                campos.media.textContent = Math.round(e.media);
+                campos.min.textContent = ms(e.min);
+                campos.max.textContent = ms(e.max);
+                campos.jitter.textContent = ms(e.jitter);
+                girar(e.media);
+                var perdidos = 10 - e.n;
+                veredito.textContent = 'Média de ' + ms(e.media) + '. ' + e.qualidade.texto + (perdidos ? ' ' + perdidos + ' pedido(s) sem resposta.' : '');
+                veredito.dataset.nivel = e.qualidade.nivel;
+            }
+        });
     })();
 
     /* ---------- subpáginas de laboratório: navegador passo a passo + verificação detalhada ---------- */
