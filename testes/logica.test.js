@@ -108,3 +108,11 @@ test('viagem do pacote: 7 camadas na origem, 2 equipamentos, 7 no destino', () =
     assert.match(v.etapas[15].texto, /“Oi”/);
     assert.equal(v.etapas[8].pdu, 'Pacote');
 });
+
+test('siglas: só palavra inteira, termo mais longo primeiro, com acentos', () => {
+    const lista = { IP: 'Internet Protocol', DHCP: 'atribui IP', 'IPv4': 'versão 4 do IP', 'Máscara': 'm' };
+    const p = R.marcarSiglas('O DHCP dá um IPv4; PIP não é IP. Máscara!', lista);
+    assert.deepEqual(p.filter(x => x.termo).map(x => x.termo), ['DHCP', 'IPv4', 'IP', 'Máscara']);
+    assert.equal(p.map(x => x.texto || x.termo).join(''), 'O DHCP dá um IPv4; PIP não é IP. Máscara!');
+    assert.deepEqual(R.marcarSiglas('nada', {}), [{ texto: 'nada' }]);
+});

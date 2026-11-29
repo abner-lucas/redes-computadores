@@ -192,6 +192,24 @@
         return { mensagem: env.mensagem, etapas: etapas };
     }
 
+    /* ---------- Siglas: acha cada termo da lista no texto (palavra inteira, com acentos) ---------- */
+    /* devolve pedaços {texto} e {termo, significado}; a página monta os <abbr> */
+    function marcarSiglas(texto, lista) {
+        var chaves = Object.keys(lista).sort(function (a, b) { return b.length - a.length; });
+        if (!chaves.length) return [{ texto: texto }];
+        var esc = chaves.map(function (k) { return k.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&'); });
+        var re = new RegExp('(^|[^\\p{L}\\p{N}])(' + esc.join('|') + ')(?=$|[^\\p{L}\\p{N}])', 'gu');
+        var partes = [], ultimo = 0, m;
+        while ((m = re.exec(texto))) {
+            var ini = m.index + m[1].length;
+            if (ini > ultimo) partes.push({ texto: texto.slice(ultimo, ini) });
+            partes.push({ termo: m[2], significado: lista[m[2]] });
+            ultimo = ini + m[2].length;
+        }
+        if (ultimo < texto.length) partes.push({ texto: texto.slice(ultimo) });
+        return partes;
+    }
+
     function normalizar(t) {
         return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     }
@@ -200,7 +218,7 @@
         CAMADAS: CAMADAS, camada: camada, textoParaBits: textoParaBits, encapsular: encapsular,
         PADROES: PADROES, verificarSequencia: verificarSequencia, identificarPadrao: identificarPadrao, tipoCabo: tipoCabo,
         ITENS_CAMADA: ITENS_CAMADA, conferirCamada: conferirCamada, embaralhar: embaralhar,
-        normalizar: normalizar,
+        normalizar: normalizar, marcarSiglas: marcarSiglas,
         estatisticasPing: estatisticasPing, qualidadePing: qualidadePing, ponteiroMedidor: ponteiroMedidor,
         EQUIPAMENTOS: EQUIPAMENTOS, viagemPacote: viagemPacote
     };

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial do Packet Tracer · Redes de Computadores · IFPA Campus Breves</title>
+    <meta name="description" content="Como usar o Cisco Packet Tracer 8.2.2 por cliques: janela, equipamentos, cabos, configuração de PC, roteador e servidor, teste com ping e modo simulação. Com capturas reais do programa.">
+    <meta name="theme-color" content="#0a1020">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2230'/%3E%3Cpath d='M8 11h16v11h-4v3h-8v-3H8z' fill='none' stroke='%2384aee0' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12 11v4M15 11v4M18 11v4M21 11v4' stroke='%23e69a64' stroke-width='1.6'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var h = document.documentElement;
+            function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+            var tema = ler('rc:tema');
+            h.dataset.tema = (tema ? tema === 'escuro' : true) ? 'escuro' : 'claro';
+            var calmo = ler('rc:calmo');
+            h.dataset.calmo = calmo ? calmo : (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'sim' : 'nao');
+            h.dataset.texto = ler('rc:texto') || 'normal';
+            h.classList.add('js');
+            h.dataset.visitado = '';
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2026.11.29c">
+    <link rel="stylesheet" href="tutorial.css?v=2026.11.29c">
+</head>
+<body class="pagina-tutorial">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../" class="marca" aria-label="Redes de Computadores, voltar ao portal">
+                <svg class="marca-porta" viewBox="0 0 32 28" aria-hidden="true">
+                    <path class="porta-corpo" d="M3 3h26v16h-6v5H9v-5H3z" />
+                    <path class="porta-pinos" d="M9 3v6M12.5 3v6M16 3v6M19.5 3v6M23 3v6" />
+                </svg>
+                <span class="marca-texto">Redes <em>de Computadores</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Seções do tutorial">
+                <a href="#janela">Janela</a>
+                <a href="#cabos">Cabos</a>
+                <a href="#configurar">Configurar</a>
+                <a href="#testar">Testar</a>
+                <a href="#simular">Simular</a>
+                <a href="../" class="menu-pagina">Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Ativar modo claro" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="12" rx="2" /><path d="M9 17v3h6v-3" /><circle class="tema-led" cx="17" cy="8.5" r="1.8" /><path class="tema-pinos" d="M7 5v3M9.5 5v3M12 5v3" /></svg>
+                </button>
+                <button class="botao-conforto" id="botao-conforto" type="button" aria-expanded="false" aria-controls="painel-conforto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2.2" /><circle cx="10" cy="17" r="2.2" /></svg>
+                    <span>Conforto</span>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+        <div class="painel-conforto" id="painel-conforto" role="group" aria-label="Ajustes de conforto" hidden>
+            <p class="painel-titulo">Deixe a página do seu jeito</p>
+            <button type="button" class="chave" data-ajuste="calmo" aria-pressed="false"><span class="chave-trilho" aria-hidden="true"><span></span></span><span><b>Modo calmo</b><small>Desliga animações e movimentos</small></span></button>
+            <button type="button" class="chave" data-ajuste="texto" aria-pressed="false"><span class="chave-trilho" aria-hidden="true"><span></span></span><span><b>Texto maior</b><small>Aumenta letras e espaços</small></span></button>
+            <button type="button" class="chave" data-ajuste="tema" aria-pressed="false"><span class="chave-trilho" aria-hidden="true"><span></span></span><span><b>Tema escuro</b><small>Menos brilho na tela</small></span></button>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <!--
+            TUTORIAL DO CISCO PACKET TRACER 8.2.2
+            Capturas feitas no próprio programa (pasta img/). Os nomes aparecem em inglês porque a interface é em inglês.
+            Para trocar uma imagem: substitua o arquivo em img/ mantendo o nome e troque o ?v= abaixo.
+        -->
+
+        <!-- ============ ABERTURA ============ -->
+        <section class="tt-abertura" id="inicio">
+            <div class="tt-abertura-texto">
+                <p class="tt-trilha">Portal › <b>Tutorial</b> · Cisco Packet Tracer 8.2.2</p>
+                <h1 class="titulo-grande"><span class="t-linha">Packet Tracer</span> <span class="t-linha t-cor">sem mistério</span></h1>
+                <p class="lead">Monte uma rede inteira no computador: coloque os equipamentos, ligue os cabos, configure tudo por cliques e veja os pacotes viajando.</p>
+                <ol class="tt-percurso" aria-label="O que você vai aprender">
+                    <li><a href="#janela">Conhecer a janela</a></li>
+                    <li><a href="#equipamentos">Colocar equipamentos</a></li>
+                    <li><a href="#cabos">Ligar os cabos</a></li>
+                    <li><a href="#configurar">Configurar por cliques</a></li>
+                    <li><a href="#testar">Testar com ping</a></li>
+                    <li><a href="#simular">Ver os pacotes</a></li>
+                    <li><a href="#atividades">Fazer os laboratórios</a></li>
+                </ol>
+            </div>
+            <figure class="tt-abertura-figura">
+                <img src="img/topologia.png?v=2026.11.29c" width="820" height="280" alt="Rede no Packet Tracer com dois PCs, um switch 2950, um roteador 1841 e um servidor; um envelope (pacote) está chegando ao switch." data-ampliar>
+                <figcaption>Uma rede de verdade no Packet Tracer: o envelope é um pacote a caminho do servidor.</figcaption>
+            </figure>
+        </section>
+
+        <!-- ============ ANTES DE COMEÇAR ============ -->
+        <section class="secao tt-antes" id="antes" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">PT</p>
+                <h2 class="titulo-secao" data-palavras>Antes de começar</h2>
+                <p class="secao-intro">O Packet Tracer é gratuito. Você só precisa de uma conta na Cisco Networking Academy.</p>
+            </div>
+            <ol class="tt-passos">
+                <li><b>Crie a conta.</b> Acesse <a href="https://www.netacad.com/courses/getting-started-cisco-packet-tracer" target="_blank" rel="noopener noreferrer">netacad.com › Getting Started with Cisco Packet Tracer<span class="sr-only"> (abre em nova aba)</span></a>, clique em <b>Get Started</b> e faça o cadastro com seu e-mail.</li>
+                <li><b>Baixe e instale</b> a versão para o seu sistema na mesma página (botão <b>Download Packet Tracer</b>). O instalador é o de sempre: <b>Next</b> até <b>Finish</b>.</li>
+                <li><b>Abra o programa</b> e entre com a mesma conta quando ele pedir. Depois disso ele abre direto na área de trabalho vazia.</li>
+            </ol>
+            <p class="tt-nota">A interface do Packet Tracer é em inglês. Neste tutorial os nomes aparecem <b>exatamente como na tela</b>, com a tradução ao lado.</p>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ A JANELA ============ -->
+        <section class="secao" id="janela" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">UI</p>
+                <h2 class="titulo-secao" data-palavras>Conheça a janela</h2>
+                <p class="secao-intro">Toque num número para ver o que cada parte faz.</p>
+            </div>
+            <div class="tt-mapa">
+                <div class="tt-janela" aria-label="Esquema da janela do Packet Tracer com as partes reais">
+                    <div class="tt-janela-topo">
+                        <img src="img/menu-barras.png?v=2026.11.29c" width="620" height="88" alt="Menu (File, Edit, Options, View, Tools, Extensions, Window, Help) e as duas barras de ferramentas.">
+                        <a class="tt-ponto" href="#area-1" style="left:96%;top:22%">1</a>
+                        <a class="tt-ponto" href="#area-2" style="left:96%;top:72%">2</a>
+                    </div>
+                    <div class="tt-janela-vistas">
+                        <img src="img/vistas.png?v=2026.11.29c" width="290" height="30" alt="Botões Logical e Physical.">
+                        <a class="tt-ponto" href="#area-3" style="left:90%;top:50%">3</a>
+                    </div>
+                    <div class="tt-janela-area"><span>área de trabalho</span><a class="tt-ponto" href="#area-4" style="left:50%;top:24%">4</a></div>
+                    <div class="tt-janela-base">
+                        <div class="tt-janela-disp">
+                            <img src="img/dispositivos.png?v=2026.11.29c" width="800" height="115" alt="Painel de dispositivos: categorias à esquerda e modelos de roteador à direita.">
+                            <a class="tt-ponto" href="#area-5" style="left:19%;top:50%">5</a>
+                            <a class="tt-ponto" href="#area-6" style="left:52%;top:46%">6</a>
+                        </div>
+                        <div class="tt-janela-modos">
+                            <img src="img/modos.png?v=2026.11.29c" width="230" height="32" alt="Botões Realtime e Simulation.">
+                            <a class="tt-ponto" href="#area-7" style="left:50%;top:50%">7</a>
+                        </div>
+                    </div>
+                </div>
+                <ol class="tt-legenda">
+                    <li id="area-1"><b>Menu</b>: <b>File</b> (arquivo) abre e salva; os outros quase não serão usados.</li>
+                    <li id="area-2"><b>Barras de ferramentas</b>: na de baixo ficam <img class="ico" src="img/ico/selecionar.png" alt="" width="24" height="24"> <b>Select</b> (selecionar), <img class="ico" src="img/ico/apagar.png" alt="" width="26" height="24"> <b>Delete</b> (apagar) e o envelope <img class="ico" src="img/ico/pdu-simples.png" alt="" width="26" height="24"> <b>Add Simple PDU</b> (mandar um pacote de teste).</li>
+                    <li id="area-3"><b>Logical / Physical</b>: a vista lógica mostra a rede como um desenho (é a que usamos); a física mostra prédios, salas e racks.</li>
+                    <li id="area-4"><b>Área de trabalho</b> (workspace): onde você monta a rede.</li>
+                    <li id="area-5"><b>Categorias</b> de equipamentos: equipamentos de rede, dispositivos finais, conexões (cabos) e outros.</li>
+                    <li id="area-6"><b>Modelos</b> da categoria escolhida. Você arrasta daqui para a área de trabalho.</li>
+                    <li id="area-7"><b>Realtime / Simulation</b>: tempo real (tudo acontece na hora) ou simulação (os pacotes andam passo a passo).</li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ EQUIPAMENTOS ============ -->
+        <section class="secao" id="equipamentos" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">PC</p>
+                <h2 class="titulo-secao" data-palavras>Coloque os equipamentos</h2>
+                <p class="secao-intro">Todo equipamento sai do painel do canto inferior esquerdo.</p>
+            </div>
+            <figure class="tt-recorte tt-largo">
+                <img src="img/dispositivos.png?v=2026.11.29c" width="800" height="115" alt="Painel de dispositivos do Packet Tracer com a categoria de roteadores aberta: modelos 4331, 4321, 1941, 2901, 2911 e outros." loading="lazy" data-ampliar>
+                <figcaption>Painel de dispositivos. Na linha de cima, as categorias; na de baixo, os tipos; à direita, os modelos.</figcaption>
+            </figure>
+            <ol class="tt-passos">
+                <li>Clique na categoria. <img class="ico" src="img/ico/cat-rede.png" alt="" width="32" height="32"> <b>Network Devices</b> tem roteadores e switches; <img class="ico" src="img/ico/cat-finais.png" alt="" width="32" height="32"> <b>End Devices</b> tem PC, notebook e servidor.</li>
+                <li>Na linha de baixo do painel, escolha o tipo (por exemplo <b>Switches</b>) e, à direita, o modelo (por exemplo <b>2960</b>).</li>
+                <li>Clique no modelo e depois clique num lugar vazio da área de trabalho. <span class="tt-ve">Você vê: o equipamento aparece com um nome, como <b>Switch0</b> ou <b>PC0</b>.</span></li>
+                <li>Para mudar de lugar, arraste. Para apagar, use <img class="ico" src="img/ico/apagar.png" alt="" width="26" height="24"> <b>Delete</b> e clique no equipamento.</li>
+            </ol>
+            <p class="tt-nota">O nome embaixo do ícone é um rótulo e pode ser trocado em <b>Config › Display Name</b>.</p>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ CABOS ============ -->
+        <section class="secao" id="cabos" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">UTP</p>
+                <h2 class="titulo-secao" data-palavras>Ligue os cabos</h2>
+                <p class="secao-intro">Clique na categoria <img class="ico" src="img/ico/cat-conexoes.png" alt="" width="32" height="32"> <b>Connections</b> (o raio) e escolha o cabo.</p>
+            </div>
+            <figure class="tt-recorte tt-largo">
+                <img src="img/conexoes.png?v=2026.11.29c" width="800" height="115" alt="Painel de conexões: raio automático, console, cabo direto, cruzado, fibra, telefone, coaxial, seriais e outros." loading="lazy" data-ampliar>
+                <figcaption>Os cabos do painel <b>Connections</b>.</figcaption>
+            </figure>
+            <ul class="tt-cabos">
+                <li><img src="img/ico/cabo-auto.png" alt="" width="34" height="36"><b>Automatically Choose Connection Type</b><span>O raio escolhe o cabo sozinho. Bom para começar.</span></li>
+                <li><img src="img/ico/cabo-direto.png" alt="" width="34" height="36"><b>Copper Straight-Through</b><span>Cabo direto: liga equipamentos <em>diferentes</em> (PC ao switch, switch ao roteador).</span></li>
+                <li><img src="img/ico/cabo-cruzado.png" alt="" width="34" height="36"><b>Copper Cross-Over</b><span>Cabo cruzado: liga equipamentos <em>iguais</em> (switch com switch, PC com PC).</span></li>
+                <li><img src="img/ico/cabo-fibra.png" alt="" width="34" height="36"><b>Fiber</b><span>Fibra óptica, para portas de fibra.</span></li>
+                <li><img src="img/ico/cabo-console.png" alt="" width="34" height="36"><b>Console</b><span>Cabo azul claro de configuração. Nos nossos laboratórios não é usado.</span></li>
+                <li><img src="img/ico/cabo-coaxial.png" alt="" width="34" height="36"><b>Coaxial</b><span>Cabo de TV a cabo, usado com o modem do laboratório 03.</span></li>
+            </ul>
+            <ol class="tt-passos">
+                <li>Clique no cabo e depois clique no primeiro equipamento. <span class="tt-ve">Abre uma lista de portas, como <b>FastEthernet0</b>.</span></li>
+                <li>Escolha a porta, clique no segundo equipamento e escolha a porta dele.</li>
+                <li>Olhe as pontas do cabo. <span class="tt-ve">Triângulo <b class="tt-verde">verde</b>: a ligação funciona. <b class="tt-laranja">Laranja</b>: ainda está ligando (espere alguns segundos). <b class="tt-vermelho">Vermelho</b>: porta desligada ou cabo errado.</span></li>
+            </ol>
+            <p class="tt-nota">Quer treinar a ordem das cores do cabo de verdade? Use a <a href="../#lab-cabo">bancada de montagem do cabo UTP</a>.</p>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ CONFIGURAR ============ -->
+        <section class="secao" id="configurar" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">IP</p>
+                <h2 class="titulo-secao" data-palavras>Configure por cliques</h2>
+                <p class="secao-intro">Clique num equipamento: abre a janela dele com abas no topo. Tudo o que você precisa se faz nessas abas, sem digitar comandos.</p>
+            </div>
+
+            <!-- abas com os mesmos nomes do Packet Tracer -->
+            <div class="tt-abas" role="tablist" aria-label="Equipamento">
+                <button role="tab" id="tab-pc" aria-controls="painel-pc" aria-selected="true">PC</button>
+                <button role="tab" id="tab-rot" aria-controls="painel-rot" aria-selected="false" tabindex="-1">Roteador</button>
+                <button role="tab" id="tab-srv" aria-controls="painel-srv" aria-selected="false" tabindex="-1">Servidor</button>
+            </div>
+
+            <div class="tt-painel" role="tabpanel" id="painel-pc" aria-labelledby="tab-pc">
+                <div class="tt-par">
+                    <div>
+                        <h3>Dar um endereço IP ao PC</h3>
+                        <ol class="tt-passos">
+                            <li>Clique no PC e abra a aba <b>Desktop</b> (área de trabalho do PC).</li>
+                            <li>Clique em <b>IP Configuration</b>.</li>
+                            <li>Deixe marcado <b>Static</b> (fixo) e preencha <b>IPv4 Address</b>, <b>Subnet Mask</b> e <b>Default Gateway</b> com os valores do laboratório.</li>
+                            <li>Não há botão salvar: o valor vale assim que você sai do campo. <span class="tt-ve">Para conferir, feche e abra de novo: os números continuam lá.</span></li>
+                        </ol>
+                        <p class="tt-nota">Se o laboratório pedir <b>DHCP</b>, marque <b>DHCP</b> em vez de Static. <span class="tt-ve">Aparece “DHCP request successful” e os campos se preenchem sozinhos.</span></p>
+                    </div>
+                    <figure class="tt-recorte">
+                        <img src="img/pc-ip.png?v=2026.11.29c" width="875" height="250" alt="Janela IP Configuration do PC0: Static marcado, IPv4 Address 192.168.1.10, Subnet Mask 255.255.255.0, Default Gateway 192.168.1.1, DNS Server 192.168.0.2." loading="lazy" data-ampliar>
+                        <figcaption><b>Desktop › IP Configuration</b>, preenchido (valores de exemplo).</figcaption>
+                    </figure>
+                </div>
+                <figure class="tt-recorte tt-largo">
+                    <img src="img/pc-desktop.png?v=2026.11.29c" width="875" height="440" alt="Aba Desktop do PC com os ícones IP Configuration, Dial-up, Terminal, Command Prompt, Web Browser, PC Wireless e outros." loading="lazy" data-ampliar>
+                    <figcaption>A aba <b>Desktop</b>. Os que vamos usar: <b>IP Configuration</b>, <b>Command Prompt</b> (prompt de comando) e <b>Web Browser</b> (navegador).</figcaption>
+                </figure>
+            </div>
+
+            <div class="tt-painel" role="tabpanel" id="painel-rot" aria-labelledby="tab-rot" hidden>
+                <div class="tt-par">
+                    <div>
+                        <h3>Dar endereço a cada porta do roteador</h3>
+                        <ol class="tt-passos">
+                            <li>Clique no roteador e abra a aba <b>Config</b>.</li>
+                            <li>Na lista à esquerda, em <b>INTERFACE</b>, clique na porta (por exemplo <b>FastEthernet0/0</b> ou <b>GigabitEthernet0/0</b>).</li>
+                            <li><b>Marque <span class="tt-destaque">Port Status: On</span></b>. Porta de roteador vem desligada: sem isso, o cabo fica vermelho.</li>
+                            <li>Preencha <b>IPv4 Address</b> e <b>Subnet Mask</b>. Repita para a outra porta.</li>
+                        </ol>
+                        <p class="tt-nota">Embaixo da janela aparece <b>Equivalent IOS Commands</b>: são os comandos que o Packet Tracer gerou sozinho a partir dos seus cliques. Você não precisa digitar nada ali nem usar a aba <b>CLI</b>.</p>
+                    </div>
+                    <figure class="tt-recorte">
+                        <img src="img/roteador-interface.png?v=2026.11.29c" width="875" height="560" alt="Aba Config do Router0, interface FastEthernet0/0: Port Status On marcado, IPv4 Address 192.168.1.1, Subnet Mask 255.255.255.0." loading="lazy" data-ampliar>
+                        <figcaption><b>Config › FastEthernet0/0</b> com a porta ligada (On) e o endereço.</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="tt-painel" role="tabpanel" id="painel-srv" aria-labelledby="tab-srv" hidden>
+                <div class="tt-par">
+                    <div>
+                        <h3>Ligar os serviços do servidor</h3>
+                        <ol class="tt-passos">
+                            <li>Clique no servidor. Primeiro dê o IP dele em <b>Desktop › IP Configuration</b>, como no PC.</li>
+                            <li>Abra a aba <b>Services</b> (serviços). A lista à esquerda tem <b>HTTP</b>, <b>DHCP</b>, <b>DNS</b> e outros.</li>
+                            <li><b>HTTP</b>: deixe <b>On</b>. A página do site fica em <b>File Manager › index.html</b> (clique em <b>edit</b> para mudar o texto).</li>
+                            <li><b>DNS</b>: ligue <b>On</b>, escreva o nome (<b>Name</b>) e o IP (<b>Address</b>) e clique em <b>Add</b>.</li>
+                        </ol>
+                    </div>
+                    <figure class="tt-recorte">
+                        <img src="img/servidor-http.png?v=2026.11.29c" width="875" height="360" alt="Aba Services do Server0 com HTTP selecionado: HTTP On, HTTPS On e a lista de arquivos copyrights.html, helloworld.html, image.html e index.html." loading="lazy" data-ampliar>
+                        <figcaption><b>Services › HTTP</b>.</figcaption>
+                    </figure>
+                </div>
+                <div class="tt-par">
+                    <div>
+                        <h3>Servidor DHCP (entrega IP sozinho)</h3>
+                        <ol class="tt-passos">
+                            <li>Em <b>Services</b>, clique em <b>DHCP</b> e marque <b>Service: On</b>.</li>
+                            <li>Preencha <b>Default Gateway</b>, <b>DNS Server</b>, <b>Start IP Address</b> (primeiro endereço entregue), <b>Subnet Mask</b> e <b>Maximum Number of Users</b>.</li>
+                            <li>Clique em <b>Save</b>. <span class="tt-ve">A tabela embaixo mostra o pool (faixa de endereços) atualizado.</span></li>
+                        </ol>
+                    </div>
+                    <figure class="tt-recorte">
+                        <img src="img/servidor-dhcp.png?v=2026.11.29c" width="875" height="500" alt="Aba Services, DHCP: Service On, campos Pool Name, Default Gateway, DNS Server, Start IP Address, Subnet Mask, Maximum Number of Users e os botões Add, Save e Remove." loading="lazy" data-ampliar>
+                        <figcaption><b>Services › DHCP</b>.</figcaption>
+                    </figure>
+                </div>
+                <p class="tt-nota">No laboratório com roteador sem fio, o DHCP fica no próprio roteador: aba <b>GUI</b> › <b>Setup</b>, com os mesmos campos.</p>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ TESTAR ============ -->
+        <section class="secao" id="testar" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">ICMP</p>
+                <h2 class="titulo-secao" data-palavras>Teste com ping</h2>
+                <p class="secao-intro">O ping pergunta “você está aí?” e espera a resposta. É o único comando que você vai digitar.</p>
+            </div>
+            <div class="tt-par">
+                <div>
+                    <ol class="tt-passos">
+                        <li>No PC, abra <b>Desktop › Command Prompt</b>.</li>
+                        <li>Digite o comando abaixo, trocando o número pelo IP de quem você quer testar, e aperte <kbd>Enter</kbd>.</li>
+                    </ol>
+                    <div class="tt-terminal">
+                        <p class="tt-terminal-barra"><span>Command Prompt</span><button type="button" class="tt-copiar" data-copiar="ping 192.168.0.2">copiar</button></p>
+                        <pre><code>ping 192.168.0.2</code></pre>
+                    </div>
+                    <dl class="tt-partes">
+                        <div><dt><code>ping</code></dt><dd>o comando de teste</dd></div>
+                        <div><dt><code>192.168.0.2</code></dt><dd>o endereço do outro equipamento (exemplo)</dd></div>
+                    </dl>
+                    <h3>Como ler a resposta</h3>
+                    <ul class="tt-leitura">
+                        <li><b>Reply from …</b>: chegou e voltou. Deu certo.</li>
+                        <li><b>Request timed out</b> só na <b>primeira</b> linha: normal. O PC estava descobrindo o endereço físico (ARP) do caminho.</li>
+                        <li><b>Request timed out</b> em todas: não há caminho. Confira IP, máscara, gateway e se os cabos estão verdes.</li>
+                        <li><b>Lost = 0</b> na estatística final: nenhum pacote perdido.</li>
+                    </ul>
+                    <p class="tt-nota">No navegador do PC (<b>Desktop › Web Browser</b>) você também pode digitar o IP ou o nome do servidor no campo <b>URL</b> e clicar em <b>Go</b> para ver a página dele.</p>
+                </div>
+                <figure class="tt-recorte">
+                    <img src="img/pc-prompt.png?v=2026.11.29c" width="855" height="670" alt="Command Prompt do PC0 com ipconfig mostrando IPv4 192.168.1.10 e depois ping 192.168.0.2: a primeira linha Request timed out e três Reply from 192.168.0.2; Sent 4, Received 3, Lost 1." loading="lazy" data-ampliar>
+                    <figcaption><b>Command Prompt</b> de verdade: <code>ipconfig</code> mostra o IP do PC; no <code>ping</code>, a 1ª tentativa se perde e as outras respondem.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ SIMULAR ============ -->
+        <section class="secao secao-palco" id="simular" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">PDU</p>
+                <h2 class="titulo-secao" data-palavras>Veja os pacotes andando</h2>
+                <p class="secao-intro">No modo simulação o tempo para: você manda um pacote e acompanha cada salto dele.</p>
+            </div>
+            <div class="tt-par">
+                <div>
+                    <ol class="tt-passos">
+                        <li>No canto inferior direito, clique em <b>Simulation</b>. <img class="ico ico-largo" src="img/modos.png" alt="" width="230" height="32"></li>
+                        <li>Clique no envelope <img class="ico" src="img/ico/pdu-simples.png" alt="" width="26" height="24"> <b>Add Simple PDU</b> na barra de ferramentas.</li>
+                        <li>Clique no equipamento de <b>origem</b> e depois no de <b>destino</b>. <span class="tt-ve">Um envelope aparece em cima da origem.</span></li>
+                        <li>No <b>Simulation Panel</b> (à direita), clique em <b>Play</b> ▶ para andar sozinho ou em <b>Capture/Forward</b> ⏭ para avançar um salto por vez.</li>
+                        <li>Clique no quadradinho colorido de um evento na <b>Event List</b> para ver o que cada camada fez com o pacote.</li>
+                        <li>Para voltar ao normal, clique em <b>Realtime</b>.</li>
+                    </ol>
+                    <figure class="tt-recorte">
+                        <img src="img/lista-pdu.png?v=2026.11.29c" width="800" height="60" alt="Lista de PDUs: Last Status Successful, Source PC0, Destination Server0, Type ICMP." loading="lazy" data-ampliar>
+                        <figcaption>Na lista de baixo, <b>Successful</b> quer dizer que o pacote chegou e voltou.</figcaption>
+                    </figure>
+                </div>
+                <figure class="tt-recorte tt-estreito">
+                    <img src="img/painel-simulacao.png?v=2026.11.29c" width="332" height="720" alt="Simulation Panel: Event List, Reset Simulation, Constant Delay, Play Controls (voltar, play, avançar) e Event List Filters." loading="lazy" data-ampliar>
+                    <figcaption><b>Simulation Panel</b>.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ ATIVIDADES ============ -->
+        <section class="secao" id="atividades" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">PKA</p>
+                <h2 class="titulo-secao" data-palavras>Fazer os laboratórios</h2>
+                <p class="secao-intro">Os laboratórios do portal são arquivos <code>.pka</code>: atividades que conferem sozinhas o que você fez.</p>
+            </div>
+            <ol class="tt-passos">
+                <li>No portal, abra o <a href="../#packet-tracer">painel do Packet Tracer</a>, escolha o laboratório e clique em <b>Baixar .pka</b>.</li>
+                <li>Dê dois cliques no arquivo baixado, ou no Packet Tracer use <b>File › Open</b>.</li>
+                <li>Abre junto uma janela de instruções da atividade. Siga a página do laboratório no portal, etapa por etapa.</li>
+                <li>Na janela da atividade, clique em <b>Check Results</b> para ver quantos itens já estão certos.</li>
+                <li>Ao terminar, salve com <b>File › Save</b> (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e entregue o arquivo como o professor pedir.</li>
+            </ol>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ PROBLEMAS ============ -->
+        <section class="secao" id="problemas" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">ERR</p>
+                <h2 class="titulo-secao" data-palavras>Quando algo não funciona</h2>
+            </div>
+            <div class="tt-problemas">
+                <details><summary>O cabo ficou com triângulos vermelhos</summary><p>A porta está desligada ou o cabo é o errado. No roteador, abra <b>Config › a porta</b> e marque <b>Port Status: On</b>. Se ligou dois equipamentos iguais, troque por <b>Copper Cross-Over</b> ou use o raio automático.</p></details>
+                <details><summary>O ping só dá “Request timed out”</summary><p>Confira, nos dois equipamentos: o IP está na mesma rede, a máscara é igual e o <b>Default Gateway</b> é o IP da porta do roteador. Os cabos estão verdes?</p></details>
+                <details><summary>O PC não recebe IP pelo DHCP</summary><p>Veja se o serviço <b>DHCP</b> está <b>On</b> no servidor (ou no roteador sem fio) e se o pool tem endereços na mesma rede. No PC, clique em <b>Static</b> e depois em <b>DHCP</b> de novo para pedir outra vez.</p></details>
+                <details><summary>Fechei uma janela sem querer</summary><p>Clique de novo no equipamento. Tudo o que você preencheu continua lá.</p></details>
+                <details><summary>O cabo ficou laranja</summary><p>É o switch preparando a porta. Espere uns 30 segundos ou clique em ⏩ (<b>Fast Forward Time</b>, embaixo, à esquerda) para acelerar.</p></details>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ GLOSSÁRIO ============ -->
+        <section class="secao" id="glossario" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">ABC</p>
+                <h2 class="titulo-secao" data-palavras>Siglas e termos</h2>
+                <p class="secao-intro">Na página, passe o mouse ou toque numa sigla sublinhada para ver o significado.</p>
+            </div>
+            <dl class="tt-glossario" id="tt-glossario"></dl>
+            <p class="tt-fontes"><b>Fontes:</b> capturas feitas no Cisco Packet Tracer 8.2.2 (exemplo <code>FTP.pkt</code> que acompanha o programa); <a href="https://www.netacad.com/courses/getting-started-cisco-packet-tracer" target="_blank" rel="noopener noreferrer">Cisco Networking Academy<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+        </section>
+    </main>
+
+    <!-- imagem ampliada (toque numa captura para ver maior) -->
+    <dialog class="tt-zoom" id="tt-zoom" aria-label="Imagem ampliada">
+        <img alt="">
+        <button type="button" class="tt-zoom-fechar" aria-label="Fechar">×</button>
+    </dialog>
+
+
+    <!-- ============ RODAPÉ ============ -->
+    <footer class="rodape">
+        <div class="rodape-cabo" aria-hidden="true">
+            <span class="via v-bl"></span><span class="via v-l"></span><span class="via v-bv"></span><span class="via v-a"></span>
+            <span class="via v-ba"></span><span class="via v-v"></span><span class="via v-bm"></span><span class="via v-m"></span>
+        </div>
+        <div class="rodape-inner">
+            <div class="rodape-marca">
+                <svg class="rodape-porta" viewBox="0 0 32 28" aria-hidden="true">
+                    <path class="porta-corpo" d="M3 3h26v16h-6v5H9v-5H3z" />
+                    <path class="porta-pinos" d="M9 3v6M12.5 3v6M16 3v6M19.5 3v6M23 3v6" />
+                </svg>
+                <p>Redes de Computadores</p>
+            </div>
+            <dl class="rodape-dados">
+                <div><dt>Docente</dt><dd>Prof. Ábner Lucas</dd></div>
+                <div><dt>Instituição</dt><dd>IFPA Campus Breves</dd></div>
+                <div><dt>Curso</dt><dd>Técnico em Informática</dd></div>
+                                <div><dt>Código</dt><dd><a href="https://github.com/abner-lucas/redes-computadores" target="_blank" rel="noopener noreferrer">github.com/abner-lucas<span class="sr-only"> (abre em nova aba)</span></a></dd></div>
+            </dl>
+        </div>
+        <p class="rodape-serigrafia" aria-hidden="true">RC-PORTAL · T568B · MATERIAL DIDÁTICO</p>
+    </footer>
+
+    <script src="../logica.js?v=2026.11.29c"></script>
+    <script src="../script.js?v=2026.11.29c"></script>
+    <script src="tutorial.js?v=2026.11.29c"></script>
+</body>
+</html>
