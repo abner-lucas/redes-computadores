@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano da disciplina · Redes de Computadores · IFPA Campus Breves</title>
+    <meta name="description" content="Plano de referência da disciplina de Redes de Computadores (IFPA Campus Breves): ementa, unidades, aulas com tópicos e materiais, avaliação e bibliografia.">
+    <meta name="theme-color" content="#0a1020">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2230'/%3E%3Cpath d='M8 11h16v11h-4v3h-8v-3H8z' fill='none' stroke='%2384aee0' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12 11v4M15 11v4M18 11v4M21 11v4' stroke='%23e69a64' stroke-width='1.6'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var h = document.documentElement;
+            function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+            var tema = ler('rc:tema');
+            h.dataset.tema = (tema ? tema === 'escuro' : true) ? 'escuro' : 'claro';
+            var calmo = ler('rc:calmo');
+            h.dataset.calmo = calmo ? calmo : (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'sim' : 'nao');
+            h.dataset.texto = ler('rc:texto') || 'normal';
+            h.classList.add('js');
+            h.dataset.visitado = '';
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2026.11.29">
+</head>
+<body class="pagina-disciplina">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../" class="marca" aria-label="Redes de Computadores, voltar ao portal">
+                <svg class="marca-porta" viewBox="0 0 32 28" aria-hidden="true">
+                    <path class="porta-corpo" d="M3 3h26v16h-6v5H9v-5H3z" />
+                    <path class="porta-pinos" d="M9 3v6M12.5 3v6M16 3v6M19.5 3v6M23 3v6" />
+                </svg>
+                <span class="marca-texto">Redes <em>de Computadores</em></span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Seções do plano">
+                <a href="#ementa">Ementa</a>
+                <a href="#unidades">Unidades</a>
+                <a href="#aulas">Aulas</a>
+                <a href="#avaliacao">Avaliação</a>
+                <a href="#bibliografia">Bibliografia</a>
+                <a href="../" class="menu-pagina">Portal</a>
+            </nav>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Ativar modo claro" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="12" rx="2" /><path d="M9 17v3h6v-3" /><circle class="tema-led" cx="17" cy="8.5" r="1.8" /><path class="tema-pinos" d="M7 5v3M9.5 5v3M12 5v3" /></svg>
+                </button>
+                <button class="botao-conforto" id="botao-conforto" type="button" aria-expanded="false" aria-controls="painel-conforto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2.2" /><circle cx="10" cy="17" r="2.2" /></svg>
+                    <span>Conforto</span>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+            </div>
+        </div>
+        <div class="painel-conforto" id="painel-conforto" role="group" aria-label="Ajustes de conforto" hidden>
+            <p class="painel-titulo">Deixe a página do seu jeito</p>
+            <button type="button" class="chave" data-ajuste="calmo" aria-pressed="false"><span class="chave-trilho" aria-hidden="true"><span></span></span><span><b>Modo calmo</b><small>Desliga animações e movimentos</small></span></button>
+            <button type="button" class="chave" data-ajuste="texto" aria-pressed="false"><span class="chave-trilho" aria-hidden="true"><span></span></span><span><b>Texto maior</b><small>Aumenta letras e espaços</small></span></button>
+            <button type="button" class="chave" data-ajuste="tema" aria-pressed="false"><span class="chave-trilho" aria-hidden="true"><span></span></span><span><b>Tema escuro</b><small>Menos brilho na tela</small></span></button>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <!--
+            PLANO DE REFERÊNCIA GENÉRICO: sem datas, carga horária, turma ou ocorrências.
+            Ementa e bibliografia: PPC do Técnico em Informática (componente Redes de Computadores I).
+        -->
+
+        <!-- ============ EMENTA ============ -->
+        <section id="ementa" class="secao" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">PPC</p>
+                <h1 class="titulo-secao" data-palavras>Plano da disciplina</h1>
+                <p class="secao-intro">O que se estuda em Redes de Computadores, em que ordem e com quais materiais. A sequência pode mudar de uma turma para outra.</p>
+            </div>
+            <div class="ementa-grade">
+                <div class="ementa-texto">
+                    <h2 class="subtitulo-plano">Ementa</h2>
+                    <p>Introdução às Redes de Computadores. Tipos e modelos de redes de computadores. Equipamentos de Rede. Topologias de Redes. Arquitetura de redes de computadores. Formas de Transmissão de Dados. Meios de Transmissão de Dados. Interfaces de Comunicação de Dados. Tipos de ligação ao meio físico. Conceitos Fundamentais. Modelo de referência OSI da ISO. Camada Física. Camada de Enlace. Camada de Rede. Camada de Transporte. Camada de Aplicação. Protocolos de comunicação. Arquitetura TCP/IP. Tecnologias TCP/IP e Internet.</p>
+                    <p class="fonte">Fonte: Projeto Pedagógico do Curso Técnico em Informática (IFPA).</p>
+                </div>
+                <!-- etiqueta de especificação, como a colada no equipamento -->
+                <dl class="ficha-spec ficha-spec-grande">
+                    <div><dt>Componente</dt><dd>Redes de Computadores I</dd></div>
+                    <div><dt>Curso</dt><dd>Técnico em Informática</dd></div>
+                    <div><dt>Período</dt><dd>1º ano</dd></div>
+                    <div><dt>Núcleo</dt><dd>Politécnico</dd></div>
+                    <div><dt>Área</dt><dd>Tecnologias da Informação e Comunicação</dd></div>
+                    <div><dt>Docente</dt><dd>Prof. Ábner Lucas</dd></div>
+                    <div><dt>Campus</dt><dd>IFPA Breves</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ UNIDADES ============ -->
+        <section id="unidades" class="secao" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">MOD</p>
+                <h2 class="titulo-secao" data-palavras>Quatro unidades</h2>
+                <p class="secao-intro">Cada trecho do cabo tem o tamanho da unidade: quanto mais aulas, mais comprido.</p>
+            </div>
+            <!-- o script ajusta a largura de cada trecho pelo número de aulas da unidade -->
+            <ol class="mapa-unidades" id="mapa-unidades">
+                <li data-par="laranja" data-unidade="u1"><a href="#u1"><span class="mapa-trecho" aria-hidden="true"></span><b>Unidade 1</b><span>Fundamentos</span></a></li>
+                <li data-par="verde" data-unidade="u2"><a href="#u2"><span class="mapa-trecho" aria-hidden="true"></span><b>Unidade 2</b><span>Infraestrutura</span></a></li>
+                <li data-par="azul" data-unidade="u3"><a href="#u3"><span class="mapa-trecho" aria-hidden="true"></span><b>Unidade 3</b><span>Cabeamento e OSI</span></a></li>
+                <li data-par="marrom" data-unidade="u4"><a href="#u4"><span class="mapa-trecho" aria-hidden="true"></span><b>Unidade 4</b><span>Arquitetura TCP/IP</span></a></li>
+            </ol>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ AULAS ============ -->
+        <section id="aulas" class="secao" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">DOC</p>
+                <h2 class="titulo-secao" data-palavras>Aulas, tópicos e materiais</h2>
+                <p class="secao-intro">Os slides em PDF ficam na turma do Google Sala de Aula.</p>
+            </div>
+            <!--
+                COMO ADICIONAR UMA AULA
+                Copie um <li class="aula-item"> dentro da unidade. O número (A01, A02…) é gerado sozinho.
+                data-tipo: "aula", "pratica" ou "avaliacao". Material em PDF: arquivo em ../docs/ e href="../docs/Nome.pdf".
+            -->
+            <div class="unidades-aulas">
+                <section class="unidade-bloco" id="u1" data-par="laranja" aria-labelledby="u1-titulo">
+                    <h3 class="unidade-titulo" id="u1-titulo"><span>U1</span>Fundamentos</h3>
+                    <ol class="aulas-lista">
+                        <li class="aula-item" data-tipo="aula"><h4>Introdução a Redes de Computadores</h4><p>Conceitos fundamentais · evolução das redes · classificações · questões sociais</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="aula"><h4>Tipos de Redes</h4><p>Abrangência · PAN, LAN, CAN, MAN e WAN e suas versões sem fio</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="aula"><h4>Internet × Intranet × Extranet</h4><p>Diferenças · benefícios e desafios</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="aula"><h4>Modelos de redes</h4><p>Centralizado · cliente-servidor · distribuído · ponto a ponto</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="pratica"><h4>Palavras cruzadas e Teste de Einstein</h4><p>Atividade em sala com os termos da unidade</p></li>
+                    </ol>
+                </section>
+                <section class="unidade-bloco" id="u2" data-par="verde" aria-labelledby="u2-titulo">
+                    <h3 class="unidade-titulo" id="u2-titulo"><span>U2</span>Infraestrutura</h3>
+                    <ol class="aulas-lista">
+                        <li class="aula-item" data-tipo="aula"><h4>Dispositivos de interconexão</h4><p>Placa de rede · repetidor · hub · ponte · modem · switch · roteador</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="aula"><h4>Domínios e tipos de servidores</h4><p>Domínio de broadcast · domínio de colisão</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="aula"><h4>Topologias e arquiteturas</h4><p>Tipos de transmissão de dados · topologias físicas</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="pratica"><h4>A Vila Linkshire</h4><p>Atividade em sala sobre a infraestrutura de uma rede</p></li>
+                        <li class="aula-item" data-tipo="aula"><h4>Meios de transmissão</h4><p>Meios guiados (cobre e fibra óptica) · meios não guiados</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="avaliacao"><h4>Revisão e simulado</h4><p>Revisão da unidade · simulado de infraestrutura e topologias</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">revisão e simulado (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                    </ol>
+                </section>
+                <section class="unidade-bloco" id="u3" data-par="azul" aria-labelledby="u3-titulo">
+                    <h3 class="unidade-titulo" id="u3-titulo"><span>U3</span>Cabeamento e OSI</h3>
+                    <ol class="aulas-lista">
+                        <li class="aula-item" data-tipo="aula"><h4>Padrões em cabos Ethernet</h4><p>T568A e T568B · diafonia e cancelamento · cabo direto e crossover</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="pratica"><h4>Montando cabo UTP</h4><p>Confecção do cabo em sala · treine antes na <a href="../#lab-cabo">bancada do cabo</a></p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">roteiro (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="aula"><h4>Modelo teórico de redes: OSI</h4><p>Padronização · a ISO · o modelo OSI</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="aula"><h4>Camadas do modelo OSI</h4><p>Da Aplicação à Física · veja na <a href="../#lab-envio">bancada de encapsulamento</a></p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="avaliacao"><h4>Revisão: OSI e cabeamento</h4><p>Teste em sala com questionário de apoio</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">revisão (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                    </ol>
+                </section>
+                <section class="unidade-bloco" id="u4" data-par="marrom" aria-labelledby="u4-titulo">
+                    <h3 class="unidade-titulo" id="u4-titulo"><span>U4</span>Arquitetura TCP/IP</h3>
+                    <ol class="aulas-lista">
+                        <li class="aula-item" data-tipo="aula"><h4>Arquitetura TCP/IP</h4><p>Pilha de protocolos e camadas · elementos de interconexão</p><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">slides (Sala de Aula)<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="pratica"><h4>Missão OSI</h4><p>Investigar e resolver falhas de rede pelo mapa das camadas</p><a href="https://osi.profabnerlucas.com/" target="_blank" rel="noopener noreferrer">abrir a plataforma<span class="sr-only"> (abre em nova aba)</span></a></li>
+                        <li class="aula-item" data-tipo="pratica"><h4>Laboratórios no Packet Tracer</h4><p>Rede local, WAN com DNS e web, rede sem fio, servidor web e DHCP</p><a href="../#packet-tracer">abrir o painel</a></li>
+                    </ol>
+                </section>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ AVALIAÇÃO ============ -->
+        <section id="avaliacao" class="secao" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">AV</p>
+                <h2 class="titulo-secao" data-palavras>Como você é avaliado</h2>
+                <p class="secao-intro">Instrumentos usados ao longo da disciplina.</p>
+            </div>
+            <ul class="instrumentos">
+                <li><b>Provas teóricas</b><span>Testes escritos com questões de múltipla escolha e discursivas.</span></li>
+                <li><b>Trabalhos e projetos</b><span>Individuais ou em grupo, com pesquisa, análise e apresentação de temas.</span></li>
+                <li><b>Práticas e simulações</b><span>Montagem de cabos e redes no Packet Tracer, com correção automática.</span></li>
+                <li><b>Quizzes e atividades online</b><span>Revisão contínua e avaliação formativa.</span></li>
+                <li><b>Autoavaliação</b><span>Você reflete sobre o que aprendeu e o que precisa de mais atenção.</span></li>
+                <li><b>Recuperação paralela</b><span>Reforço e atividades extras nos tópicos com mais dificuldade.</span></li>
+            </ul>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ BIBLIOGRAFIA ============ -->
+        <section id="bibliografia" class="secao" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">REF</p>
+                <h2 class="titulo-secao" data-palavras>Bibliografia</h2>
+                <p class="secao-intro">Livros indicados no projeto do curso.</p>
+            </div>
+            <div class="biblio-grade">
+                <div>
+                    <h3 class="subtitulo-plano">Básica</h3>
+                    <ul class="biblio">
+                        <li>COMER, D. E. <i>Redes de Computadores e Internet</i>. 6. ed. Bookman, 2016.</li>
+                        <li>KUROSE, J. F.; ROSS, K. W. <i>Redes de Computadores e a Internet: uma abordagem top-down</i>. Tradução da 6. ed. Pearson, 2013.</li>
+                        <li>BENEDETTI, R.; ANDERSON, A. L. <i>Redes de Computadores – Use a Cabeça</i>. 1. ed. Alta Books, 2010.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="subtitulo-plano">Complementar</h3>
+                    <ul class="biblio">
+                        <li>MORAES, A. F. <i>Redes de Computadores – Fundamentos</i>. 1. ed. Érica, 2004.</li>
+                        <li>STALLINGS, W. <i>Redes e Sistemas de Comunicação de Dados</i>. Campus, 2005.</li>
+                        <li>TORRES, G. <i>Redes de Computadores</i>. 2. ed. NovaTerra, 2014.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ RODAPÉ ============ -->
+    <footer class="rodape">
+        <div class="rodape-cabo" aria-hidden="true">
+            <span class="via v-bl"></span><span class="via v-l"></span><span class="via v-bv"></span><span class="via v-a"></span>
+            <span class="via v-ba"></span><span class="via v-v"></span><span class="via v-bm"></span><span class="via v-m"></span>
+        </div>
+        <div class="rodape-inner">
+            <div class="rodape-marca">
+                <svg class="rodape-porta" viewBox="0 0 32 28" aria-hidden="true">
+                    <path class="porta-corpo" d="M3 3h26v16h-6v5H9v-5H3z" />
+                    <path class="porta-pinos" d="M9 3v6M12.5 3v6M16 3v6M19.5 3v6M23 3v6" />
+                </svg>
+                <p>Redes de Computadores</p>
+            </div>
+            <dl class="rodape-dados">
+                <div><dt>Docente</dt><dd>Prof. Ábner Lucas</dd></div>
+                <div><dt>Instituição</dt><dd>IFPA Campus Breves</dd></div>
+                <div><dt>Curso</dt><dd>Técnico em Informática</dd></div>
+                                <div><dt>Código</dt><dd><a href="https://github.com/abner-lucas/redes-computadores" target="_blank" rel="noopener noreferrer">github.com/abner-lucas<span class="sr-only"> (abre em nova aba)</span></a></dd></div>
+            </dl>
+        </div>
+        <p class="rodape-serigrafia" aria-hidden="true">RC-PORTAL · T568B · MATERIAL DIDÁTICO</p>
+    </footer>
+
+    <script src="../logica.js?v=2026.11.29"></script>
+    <script src="../script.js?v=2026.11.29"></script>
+</body>
+</html>

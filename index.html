@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Redes de Computadores · IFPA Campus Breves</title>
-    <meta name="description" content="Portal da disciplina de Redes de Computadores · Prof. Ábner Lucas · IFPA Campus Breves. Projetos e práticas da turma, laboratórios interativos de modelo OSI e cabo UTP, e biblioteca de materiais.">
+    <meta name="description" content="Portal da disciplina de Redes de Computadores · Prof. Ábner Lucas · IFPA Campus Breves. Laboratórios no Packet Tracer, bancadas interativas de modelo OSI, cabo UTP e ping, projetos da turma e o plano da disciplina.">
     <meta name="theme-color" content="#0a1020">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2230'/%3E%3Cpath d='M8 11h16v11h-4v3h-8v-3H8z' fill='none' stroke='%2384aee0' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12 11v4M15 11v4M18 11v4M21 11v4' stroke='%23e69a64' stroke-width='1.6'/%3E%3C/svg%3E">
 
@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.11.23j">
+    <link rel="stylesheet" href="style.css?v=2026.11.29">
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -47,7 +47,10 @@
         <p class="cortina-txt">estabelecendo conexão…</p>
     </div>
 
-    <!-- ============ CABEÇALHO (sempre visível: orientação previsível) ============ -->
+    <!-- Barra de progresso: o cabo vai sendo "passado" enquanto você lê -->
+    <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+
+    <!-- ============ CABEÇALHO: some ao descer e volta ao subir ============ -->
     <header class="topo" id="topo">
         <div class="topo-inner">
             <a href="#inicio" class="marca" aria-label="Redes de Computadores, voltar ao início">
@@ -58,12 +61,30 @@
                 <span class="marca-texto">Redes <em>de Computadores</em></span>
             </a>
 
+            <nav class="menu" id="menu" aria-label="Seções do portal">
+                <a href="#packet-tracer">Packet Tracer</a>
+                <a href="#laboratorio">Bancadas</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#mural">Mural</a>
+                <a href="./disciplina/" class="menu-pagina">Disciplina</a>
+            </nav>
 
-            <p class="topo-local" aria-hidden="true"><span class="topo-led"></span><span id="topo-salto">salto 1 de 5</span> · <b id="topo-nome">início</b></p>
             <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Ativar modo claro" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <!-- um LED de porta de rede: aceso no escuro, apagado no claro -->
+                        <rect x="3.5" y="5" width="17" height="12" rx="2" />
+                        <path d="M9 17v3h6v-3" />
+                        <circle class="tema-led" cx="17" cy="8.5" r="1.8" />
+                        <path class="tema-pinos" d="M7 5v3M9.5 5v3M12 5v3" />
+                    </svg>
+                </button>
                 <button class="botao-conforto" id="botao-conforto" type="button" aria-expanded="false" aria-controls="painel-conforto">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2.2" /><circle cx="10" cy="17" r="2.2" /></svg>
                     <span>Conforto</span>
+                </button>
+                <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                    <span></span><span></span>
                 </button>
             </div>
         </div>
@@ -86,22 +107,9 @@
         </div>
     </header>
 
-    <!-- ============ ROTA: navegação principal ============
-         Cada seção é um "salto" da rota. O pacote desce pela linha conforme a leitura. -->
-    <nav class="rota" id="rota" aria-label="Seções do portal">
-        <ol>
-            <li><a href="#inicio" data-salto="1"><span class="rota-no" aria-hidden="true"></span><span class="rota-num" aria-hidden="true">01</span><span class="rota-nome">Início</span></a></li>
-            <li><a href="#projetos" data-salto="2"><span class="rota-no" aria-hidden="true"></span><span class="rota-num" aria-hidden="true">02</span><span class="rota-nome">Projetos</span></a></li>
-            <li><a href="#laboratorio" data-salto="3"><span class="rota-no" aria-hidden="true"></span><span class="rota-num" aria-hidden="true">03</span><span class="rota-nome">Lab</span></a></li>
-            <li><a href="#materiais" data-salto="4"><span class="rota-no" aria-hidden="true"></span><span class="rota-num" aria-hidden="true">04</span><span class="rota-nome">Materiais</span></a></li>
-            <li><a href="#sobre" data-salto="5"><span class="rota-no" aria-hidden="true"></span><span class="rota-num" aria-hidden="true">05</span><span class="rota-nome">Sobre</span></a></li>
-        </ol>
-        <span class="rota-pacote" id="rota-pacote" aria-hidden="true"></span>
-    </nav>
-
     <main id="conteudo">
 
-        <!-- ============ ABERTURA ============ -->
+        <!-- ============ ABERTURA: a viagem do pacote em 3D ============ -->
         <section id="inicio" class="abertura">
             <div class="abertura-grade">
                 <div class="abertura-texto">
@@ -111,26 +119,176 @@
                         <span>Prof. Ábner Lucas</span>
                     </p>
                     <h1 class="titulo-grande entra" style="--atraso:.15s"><span class="t-linha">Redes de</span> <span class="t-linha t-cor"><span class="t-sublinha">Computadores</span></span></h1>
-                    <p class="lead entra" style="--atraso:.3s">Do cabo ao aplicativo: como uma mensagem sai do seu celular, atravessa a rede e chega do outro lado.</p>
+                    <p class="lead entra" style="--atraso:.3s">Do cabo ao aplicativo: acompanhe uma mensagem descer as sete camadas, cruzar o switch e o roteador e subir do outro lado.</p>
                     <div class="botoes entra" style="--atraso:.42s">
-                        <a class="botao botao-cheio" href="#projetos">Ver projetos e práticas</a>
-                        <a class="botao botao-linha" href="#materiais">Materiais</a>
+                        <a class="botao botao-cheio" href="#packet-tracer">Laboratórios no Packet Tracer</a>
+                        <a class="botao botao-linha" href="./disciplina/">Plano da disciplina</a>
                     </div>
-                    <p class="terminal-linha entra" style="--atraso:.55s" aria-hidden="true"><span class="prompt">$</span> ping ifpa-breves.edu <span class="resposta">64 bytes · ttl=64 · conectado</span></p>
                 </div>
 
-                <!-- Laboratório principal: encapsulamento passo a passo (o aluno controla o ritmo) -->
-                <div class="lab-envio entra" style="--atraso:.25s" id="lab-envio" aria-labelledby="envio-titulo">
+                <!-- Cena 3D (Three.js). Sem WebGL, aparece o desenho em SVG; no modo calmo, a cena fica parada. -->
+                <figure class="palco-3d entra" style="--atraso:.25s" id="palco-3d" aria-labelledby="palco-3d-legenda">
+                    <div class="palco-3d-tela" id="cena-3d">
+                        <svg class="cena-plano-b" viewBox="0 0 400 260" aria-hidden="true">
+                            <g class="pb-pilha"><rect x="30" y="30" width="90" height="22" /><rect x="30" y="56" width="90" height="22" /><rect x="30" y="82" width="90" height="22" /><rect x="30" y="108" width="90" height="22" /><rect x="30" y="134" width="90" height="22" /><rect x="30" y="160" width="90" height="22" /><rect x="30" y="186" width="90" height="22" /></g>
+                            <g class="pb-pilha"><rect x="280" y="30" width="90" height="22" /><rect x="280" y="56" width="90" height="22" /><rect x="280" y="82" width="90" height="22" /><rect x="280" y="108" width="90" height="22" /><rect x="280" y="134" width="90" height="22" /><rect x="280" y="160" width="90" height="22" /><rect x="280" y="186" width="90" height="22" /></g>
+                            <path class="pb-cabo" d="M75 208v28h70M190 236h30M255 236h70v-28" />
+                            <rect class="pb-eq" x="145" y="224" width="45" height="24" rx="4" /><rect class="pb-eq" x="220" y="224" width="35" height="24" rx="4" />
+                        </svg>
+                        <span class="rotulo-3d" data-rotulo="origem">Seu PC</span>
+                        <span class="rotulo-3d" data-rotulo="switch">Switch</span>
+                        <span class="rotulo-3d" data-rotulo="roteador">Roteador</span>
+                        <span class="rotulo-3d" data-rotulo="destino">Servidor</span>
+                    </div>
+                    <figcaption class="registro" id="palco-3d-legenda">
+                        <span class="registro-pdu" id="registro-pdu">Dados</span>
+                        <span class="registro-texto" id="registro-texto">Uma mensagem sai do seu PC rumo ao servidor.</span>
+                        <span class="registro-botoes">
+                            <button class="registro-botao" type="button" id="cena-passo" hidden>Próximo passo</button>
+                            <button class="registro-botao" type="button" id="cena-pausa" aria-pressed="false">Pausar</button>
+                        </span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Fita: a pilha de protocolos passando (pausa ao passar o mouse; parada no modo calmo) -->
+        <div class="fita" aria-hidden="true"><div class="fita-trilho"><span>HTTP</span><i></i><span>DNS</span><i></i><span>TLS</span><i></i><span>TCP</span><i></i><span>UDP</span><i></i><span>IP</span><i></i><span>ICMP</span><i></i><span>Ethernet</span><i></i><span>Wi-Fi</span><i></i><span>UTP</span><i></i><span>fibra óptica</span><i></i><span>switch</span><i></i><span>roteador</span><i></i><span>DHCP</span><i></i><span>HTTP</span><i></i><span>DNS</span><i></i><span>TLS</span><i></i><span>TCP</span><i></i><span>UDP</span><i></i><span>IP</span><i></i><span>ICMP</span><i></i><span>Ethernet</span><i></i><span>Wi-Fi</span><i></i><span>UTP</span><i></i><span>fibra óptica</span><i></i><span>switch</span><i></i><span>roteador</span><i></i><span>DHCP</span><i></i></div></div>
+
+        <!-- Divisor entre seções (montado pelo script): fio que cresce do centro, com o corte de um cabo UTP no meio. Sem texto. -->
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ LABORATÓRIOS NO PACKET TRACER: painel de conexão ============ -->
+        <section id="packet-tracer" class="secao" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">LAB</p>
+                <h2 class="titulo-secao" data-palavras>Laboratórios no Packet Tracer</h2>
+                <p class="secao-intro">Cada porta do painel é um laboratório. Toque numa porta: a ficha dela aparece logo abaixo, com a rede, o arquivo para baixar e o passo a passo.</p>
+            </div>
+
+            <!--
+                COMO ADICIONAR UM LABORATÓRIO
+                1. Crie a página em labs/ e coloque o arquivo .pka em labs/arquivos/.
+                2. Copie um <button class="porta"> (a porta do painel) e um <div class="ficha-lab"> (a etiqueta),
+                   trocando o número, o id (lab-NN), data-par (laranja, verde, azul, marrom ou fibra) e os textos.
+            -->
+            <div class="painel-patch">
+                <div class="patch-frente" role="tablist" aria-label="Laboratórios do Packet Tracer">
+                    <span class="patch-orelha" aria-hidden="true"></span>
+                    <button class="porta" role="tab" id="porta-01" aria-controls="ficha-01" aria-selected="true" data-par="azul"><span class="porta-buraco" aria-hidden="true"><span class="porta-led"></span></span><span class="porta-num">01</span><span class="porta-nome" aria-hidden="true">Rede local</span><span class="sr-only">Laboratório 01: Rede Física Local</span></button>
+                    <button class="porta" role="tab" id="porta-02" aria-controls="ficha-02" aria-selected="false" tabindex="-1" data-par="verde"><span class="porta-buraco" aria-hidden="true"><span class="porta-led"></span></span><span class="porta-num">02</span><span class="porta-nome" aria-hidden="true">WAN + DNS</span><span class="sr-only">Laboratório 02: Rede WAN com DNS e Web</span></button>
+                    <button class="porta" role="tab" id="porta-03" aria-controls="ficha-03" aria-selected="false" tabindex="-1" data-par="laranja"><span class="porta-buraco" aria-hidden="true"><span class="porta-led"></span></span><span class="porta-num">03</span><span class="porta-nome" aria-hidden="true">Sem fio</span><span class="sr-only">Laboratório 03: Roteador sem fio e clientes</span></button>
+                    <button class="porta" role="tab" id="porta-04" aria-controls="ficha-04" aria-selected="false" tabindex="-1" data-par="marrom"><span class="porta-buraco" aria-hidden="true"><span class="porta-led"></span></span><span class="porta-num">04</span><span class="porta-nome" aria-hidden="true">Servidor web</span><span class="sr-only">Laboratório 04: Conectar-se a um servidor web</span></button>
+                    <button class="porta" role="tab" id="porta-05" aria-controls="ficha-05" aria-selected="false" tabindex="-1" data-par="fibra"><span class="porta-buraco" aria-hidden="true"><span class="porta-led"></span></span><span class="porta-num">05</span><span class="porta-nome" aria-hidden="true">DHCP</span><span class="sr-only">Laboratório 05: DHCP em roteador wireless</span></button>
+                    <span class="patch-marca" aria-hidden="true">PATCH PANEL · CAT6 · 5 PORTAS</span>
+                    <span class="patch-orelha" aria-hidden="true"></span>
+                </div>
+
+                <div class="fichas-lab">
+                    <div class="ficha-lab" role="tabpanel" id="ficha-01" aria-labelledby="porta-01" data-par="azul">
+                        <p class="ficha-cabeca"><span>LAB 01</span><span>cabeamento estruturado</span></p>
+                        <h3>Criação de Rede Física Local</h3>
+                        <p class="ficha-texto">Cabeamento estruturado no ambiente físico: computadores nas salas, tomadas RJ45 na parede, painel de conexão e switch no rack.</p>
+                        <dl class="ficha-spec">
+                            <div><dt>Rede</dt><dd>192.168.0.0/24</dd></div>
+                            <div><dt>Equipamentos</dt><dd>4 PCs · 4 tomadas · patch panel · switch</dd></div>
+                            <div><dt>Arquivo</dt><dd>.pka com 3 etapas guiadas</dd></div>
+                        </dl>
+                        <div class="botoes">
+                            <a class="botao botao-cheio" href="./labs/rede-fisica-local.html">Abrir o passo a passo</a>
+                            <a class="botao botao-linha" href="./labs/arquivos/Laboratorio_01_Rede_Fisica_Local.pka" download>Baixar .pka</a>
+                        </div>
+                    </div>
+                    <div class="ficha-lab" role="tabpanel" id="ficha-02" aria-labelledby="porta-02" data-par="verde" hidden>
+                        <p class="ficha-cabeca"><span>LAB 02</span><span>rede WAN</span></p>
+                        <h3>Rede WAN com Servidor DNS e Web</h3>
+                        <p class="ficha-texto">Anel de 5 roteadores ligados por fibra óptica com roteamento RIP, servidor DNS, servidor web e duas redes residenciais com DHCP.</p>
+                        <dl class="ficha-spec">
+                            <div><dt>Redes</dt><dd>11.0.0.0/8 → 99.0.0.0/8</dd></div>
+                            <div><dt>Serviços</dt><dd>RIP · DNS · HTTP · DHCP</dd></div>
+                            <div><dt>Arquivo</dt><dd>.pka com 10 itens verificados</dd></div>
+                        </dl>
+                        <div class="botoes">
+                            <a class="botao botao-cheio" href="./labs/rede-wan-dns-web.html">Abrir o passo a passo</a>
+                            <a class="botao botao-linha" href="./labs/arquivos/Laboratorio_02_Rede_WAN_DNS_e_Web.pka" download>Baixar .pka</a>
+                        </div>
+                    </div>
+                    <div class="ficha-lab" role="tabpanel" id="ficha-03" aria-labelledby="porta-03" data-par="laranja" hidden>
+                        <p class="ficha-cabeca"><span>LAB 03</span><span>rede sem fio</span></p>
+                        <h3>Configurar Roteador Sem Fio e Clientes</h3>
+                        <p class="ficha-texto">Divisor coaxial, modem a cabo e roteador sem fio com SSID MyHome e WPA2 Personal, limite do DHCP e conexão dos clientes.</p>
+                        <dl class="ficha-spec">
+                            <div><dt>Rede</dt><dd>192.168.0.1/24</dd></div>
+                            <div><dt>Segurança</dt><dd>WPA2 Personal</dd></div>
+                            <div><dt>Arquivo</dt><dd>.pka com 4 etapas · 19 itens</dd></div>
+                        </dl>
+                        <div class="botoes">
+                            <a class="botao botao-cheio" href="./labs/roteador-sem-fio.html">Abrir o passo a passo</a>
+                            <a class="botao botao-linha" href="./labs/arquivos/Laboratorio_03_Roteador_Sem_Fio_e_Clientes.pka" download>Baixar .pka</a>
+                        </div>
+                    </div>
+                    <div class="ficha-lab" role="tabpanel" id="ficha-04" aria-labelledby="porta-04" data-par="marrom" hidden>
+                        <p class="ficha-cabeca"><span>LAB 04</span><span>cliente e servidor</span></p>
+                        <h3>Conectar-se a um Servidor Web</h3>
+                        <p class="ficha-texto">Teste de conectividade com ping (ICMP) e acesso por HTTP entre duas sub-redes, passando por um roteador Cisco.</p>
+                        <dl class="ficha-spec">
+                            <div><dt>Caminho</dt><dd>192.168.1.100 → 172.33.100.50</dd></div>
+                            <div><dt>Protocolos</dt><dd>ICMP · HTTP</dd></div>
+                            <div><dt>Arquivo</dt><dd>.pka com 3 itens verificados</dd></div>
+                        </dl>
+                        <div class="botoes">
+                            <a class="botao botao-cheio" href="./labs/conectar-servidor-web.html">Abrir o passo a passo</a>
+                            <a class="botao botao-linha" href="./labs/arquivos/Laboratorio_04_Conectar_Servidor_Web.pka" download>Baixar .pka</a>
+                        </div>
+                    </div>
+                    <div class="ficha-lab" role="tabpanel" id="ficha-05" aria-labelledby="porta-05" data-par="fibra" hidden>
+                        <p class="ficha-cabeca"><span>LAB 05</span><span>servidor DHCP</span></p>
+                        <h3>DHCP em um Roteador Wireless</h3>
+                        <p class="ficha-texto">Três PCs ligados a um roteador sem fio, troca da rede interna para 192.168.5.1 e faixa do DHCP ajustada para 75 clientes.</p>
+                        <dl class="ficha-spec">
+                            <div><dt>Faixa DHCP</dt><dd>192.168.5.126 → .200</dd></div>
+                            <div><dt>Clientes</dt><dd>3 PCs · até 75 endereços</dd></div>
+                            <div><dt>Arquivo</dt><dd>.pka com 6 itens verificados</dd></div>
+                        </dl>
+                        <div class="botoes">
+                            <a class="botao botao-cheio" href="./labs/configurar-dhcp-wireless.html">Abrir o passo a passo</a>
+                            <a class="botao botao-linha" href="./labs/arquivos/Laboratorio_05_Configurar_DHCP_Roteador_Sem_Fio.pka" download>Baixar .pka</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="nota-pt">Os arquivos abrem no <b>Cisco Packet Tracer</b> (gratuito, com conta da Cisco Networking Academy).</p>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ============ BANCADAS (palco escuro) ============ -->
+        <section id="laboratorio" class="secao secao-palco" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">OSI</p>
+                <h2 class="titulo-secao" data-palavras>Bancadas para praticar</h2>
+                <p class="secao-intro">Sem cronômetro e sem nota. Escolha uma bancada; erre à vontade que a página mostra onde ajustar.</p>
+            </div>
+
+            <!-- Cada aba é uma bancada. Um link para #lab-envio, #lab-cabo, #lab-camada ou #lab-ping abre a bancada certa. -->
+            <div class="abas abas-palco" role="tablist" aria-label="Bancadas">
+                <button role="tab" class="aba" id="aba-envio" aria-controls="lab-envio" aria-selected="true">Encapsulamento OSI</button>
+                <button role="tab" class="aba" id="aba-cabo" aria-controls="lab-cabo" aria-selected="false" tabindex="-1">Monte o cabo UTP</button>
+                <button role="tab" class="aba" id="aba-camada" aria-controls="lab-camada" aria-selected="false" tabindex="-1">Em qual camada?</button>
+                <button role="tab" class="aba" id="aba-ping" aria-controls="lab-ping" aria-selected="false" tabindex="-1">Teste de ping</button>
+            </div>
+
+            <!-- Bancada: encapsulamento passo a passo -->
+            <div role="tabpanel" class="lab-painel" id="lab-envio" aria-labelledby="aba-envio">
+                <div class="lab-envio">
                     <div class="lab-cabeca">
-                        <h2 id="envio-titulo" class="lab-titulo">Envie uma mensagem pela rede</h2>
+                        <h3 class="lab-titulo">Envie uma mensagem pela rede</h3>
                         <p class="lab-sub">Cada camada do modelo OSI acrescenta uma etiqueta. Avance no seu ritmo.</p>
                     </div>
-
                     <label class="campo" for="envio-texto">
                         <span>Sua mensagem</span>
                         <input id="envio-texto" type="text" maxlength="40" value="Olá, rede!" autocomplete="off">
                     </label>
-
                     <div class="envio-corpo">
                         <ol class="pilha-osi" id="pilha-osi" aria-label="Camadas do modelo OSI"></ol>
                         <div class="envelope-area">
@@ -139,7 +297,6 @@
                             <p class="envelope-explica" id="envelope-explica"></p>
                         </div>
                     </div>
-
                     <div class="lab-controles">
                         <button class="botao botao-linha botao-peq" type="button" id="envio-voltar">Subir</button>
                         <button class="botao botao-cheio botao-peq" type="button" id="envio-avancar">Descer uma camada</button>
@@ -148,267 +305,13 @@
                     <p class="sr-only" id="envio-status" aria-live="polite"></p>
                 </div>
             </div>
-        </section>
 
-        <!-- Fita: a pilha de protocolos passando (pausa ao passar o mouse; parada no modo calmo) -->
-        <div class="fita" aria-hidden="true"><div class="fita-trilho"><span>HTTP</span><i></i><span>DNS</span><i></i><span>TLS</span><i></i><span>TCP</span><i></i><span>UDP</span><i></i><span>IP</span><i></i><span>ICMP</span><i></i><span>Ethernet</span><i></i><span>Wi-Fi</span><i></i><span>UTP</span><i></i><span>fibra óptica</span><i></i><span>switch</span><i></i><span>roteador</span><i></i><span>T568B</span><i></i><span>HTTP</span><i></i><span>DNS</span><i></i><span>TLS</span><i></i><span>TCP</span><i></i><span>UDP</span><i></i><span>IP</span><i></i><span>ICMP</span><i></i><span>Ethernet</span><i></i><span>Wi-Fi</span><i></i><span>UTP</span><i></i><span>fibra óptica</span><i></i><span>switch</span><i></i><span>roteador</span><i></i><span>T568B</span><i></i></div></div>
-
-        <!-- Transição: o plugue desce e encaixa na porta da próxima seção -->
-        <div class="conexao" data-conexao aria-hidden="true">
-            <svg viewBox="0 0 120 150">
-                <path class="cx-cabo" d="M60 0v62" />
-                <g class="cx-plugue">
-                    <rect x="38" y="60" width="44" height="34" rx="4" />
-                    <path d="M44 66h32M47 66v10M52 66v10M57 66v10M62 66v10M67 66v10M72 66v10" class="cx-pinos" />
-                    <rect x="52" y="94" width="16" height="8" rx="2" />
-                </g>
-                <g class="cx-porta">
-                    <path d="M30 104h60v34H72v8H48v-8H30z" />
-                    <circle class="cx-led" cx="38" cy="112" r="3" />
-                </g>
-            </svg>
-            <span class="cx-rotulo">salto 02</span>
-        </div>
-
-        <!-- ============ PROJETOS E PRÁTICAS (vitrine) ============ -->
-        <section id="projetos" class="secao" data-cena>
-            <div class="secao-cabeca">
-                <p class="etiqueta"><span class="etiqueta-salto">salto 02</span><span class="etiqueta-ip">10.0.2.1</span><span class="etiqueta-nome">projetos</span></p>
-                <h2 class="titulo-secao" data-palavras>Projetos e práticas da turma</h2>
-                <p class="secao-intro">O que já foi construído e vivido na disciplina: plataformas, aulas práticas, jogos e desafios.</p>
-            </div>
-
-            <div class="filtros seletor" role="group" aria-label="Filtrar projetos" data-filtro-alvo="#vitrine">
-                <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
-                <span class="seletor-cursor" aria-hidden="true"></span>
-                <button type="button" class="filtro" data-filtro="plataforma" aria-pressed="false">Plataformas</button>
-                <button type="button" class="filtro" data-filtro="pratica" aria-pressed="false">Aulas práticas</button>
-                <button type="button" class="filtro" data-filtro="jogo" aria-pressed="false">Jogos e desafios</button>
-            </div>
-
-            <!--
-                COMO ADICIONAR UM PROJETO OU PRÁTICA
-                1. Copie um <article class="projeto"> e cole na ordem que quiser.
-                2. data-tipo: "plataforma", "pratica" ou "jogo" (é o que o filtro usa).
-                3. Troque a ilustração (SVG) por uma foto, se tiver: <img src="./img/nome.jpg?v=..." alt="descrição" loading="lazy">.
-                4. Troque o selo, o título, o texto e o link.
-            -->
-            <div class="vitrine" id="vitrine">
-
-                <!-- DESTAQUE -->
-                <article class="projeto projeto-destaque" data-tipo="plataforma">
-                    <div class="janela" aria-hidden="true">
-                        <p class="janela-barra"><span></span><span></span><span></span><b>osi.profabnerlucas.com</b></p>
-                        <img src="./img/missao-osi.jpg?v=2026.11.23e" alt="" loading="lazy">
-                    </div>
-                    <div class="projeto-texto">
-                        <p class="selo-projeto">plataforma · destaque</p>
-                        <h3>Missão OSI · Investigadores da Rede</h3>
-                        <p>A rede do laboratório parou de responder. Os alunos investigam as sete camadas do modelo OSI, levantam hipóteses, fazem testes e registram evidências até encontrar a falha.</p>
-                        <ul class="fatos">
-                            <li><b>8</b> missões</li>
-                            <li><b>7</b> camadas investigadas</li>
-                            <li>Atlas OSI e caderno de evidências</li>
-                        </ul>
-                        <div class="botoes">
-                            <a class="botao botao-cheio" href="https://osi.profabnerlucas.com/" target="_blank" rel="noopener noreferrer">Abrir a plataforma<span class="sr-only"> (abre em nova aba)</span></a>
-                            <a class="botao botao-linha" href="https://github.com/abner-lucas/missao-osi" target="_blank" rel="noopener noreferrer">Código no GitHub<span class="sr-only"> (abre em nova aba)</span></a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="projeto" data-tipo="pratica" data-par="azul">
-                    <div class="projeto-arte" aria-hidden="true">
-                        <svg viewBox="0 0 240 130">
-                            <g class="arte-linhas"><path d="M40 35H110M40 65H110M40 95H110M130 65H195" /></g>
-                            <g class="arte-nos"><circle cx="40" cy="35" r="8" /><circle cx="40" cy="65" r="8" /><circle cx="40" cy="95" r="8" /></g>
-                            <rect class="arte-switch" x="102" y="25" width="28" height="80" rx="4" />
-                            <rect class="arte-plugue" x="180" y="45" width="38" height="40" rx="5" />
-                        </svg>
-                    </div>
-                    <p class="selo-projeto">laboratório 01 · packet tracer</p>
-                    <h3>Criação de Rede Física Local</h3>
-                    <p>Cabeamento estruturado no ambiente físico: 4 computadores, 4 tomadas RJ45, 1 Patch Panel e 1 Switch na rede 192.168.0.0/24.</p>
-                    <a class="link-seta" href="./labs/rede-fisica-local.html">Abrir laboratório</a>
-                </article>
-
-                <article class="projeto" data-tipo="pratica" data-par="verde">
-                    <div class="projeto-arte" aria-hidden="true">
-                        <svg viewBox="0 0 240 130">
-                            <g class="arte-linhas"><path d="M85 40L155 40L170 85L120 110L70 85Z" /><path d="M35 40H85M155 40H205" /></g>
-                            <g class="arte-nos"><circle cx="85" cy="40" r="8" /><circle cx="155" cy="40" r="8" /><circle cx="170" cy="85" r="8" /><circle cx="120" cy="110" r="8" /><circle cx="70" cy="85" r="8" /></g>
-                            <rect class="arte-switch" x="18" y="26" width="24" height="28" rx="3" />
-                            <rect class="arte-switch" x="198" y="26" width="24" height="28" rx="3" />
-                        </svg>
-                    </div>
-                    <p class="selo-projeto">laboratório 02 · packet tracer</p>
-                    <h3>Rede WAN com Servidor DNS e Web</h3>
-                    <p>Anel de 5 roteadores em fibra óptica com roteamento RIP, Servidor DNS, Servidor Web HTTP e duas redes residenciais com DHCP.</p>
-                    <a class="link-seta" href="./labs/rede-wan-dns-web.html">Abrir laboratório</a>
-                </article>
-
-                <article class="projeto" data-tipo="pratica" data-par="laranja">
-                    <div class="projeto-arte" aria-hidden="true">
-                        <svg viewBox="0 0 240 130">
-                            <g class="arte-linhas"><path d="M45 65H110M130 55L190 32M130 75L190 98" /></g>
-                            <rect class="arte-switch" x="102" y="50" width="36" height="30" rx="5" />
-                            <g class="arte-nos"><circle cx="45" cy="65" r="9" /><circle cx="190" cy="32" r="9" /><circle cx="190" cy="98" r="9" /></g>
-                        </svg>
-                    </div>
-                    <p class="selo-projeto">laboratório 03 · packet tracer</p>
-                    <h3>Configurar Roteador Sem Fio e Clientes</h3>
-                    <p>Divisor coaxial, Modem a Cabo, Roteador Sem Fio (SSID MyHome com WPA2 Personal), limite DHCP e conexão de clientes.</p>
-                    <a class="link-seta" href="./labs/roteador-sem-fio.html">Abrir laboratório</a>
-                </article>
-
-                <article class="projeto" data-tipo="pratica" data-par="marrom">
-                    <div class="projeto-arte" aria-hidden="true">
-                        <svg viewBox="0 0 240 130">
-                            <g class="arte-linhas"><path d="M45 65H120M120 65H195" /></g>
-                            <g class="arte-nos"><circle cx="45" cy="65" r="10" /><circle cx="120" cy="65" r="11" /></g>
-                            <rect class="arte-switch" x="180" y="45" width="30" height="40" rx="4" />
-                        </svg>
-                    </div>
-                    <p class="selo-projeto">laboratório 04 · packet tracer</p>
-                    <h3>Conectar-se a um Servidor Web</h3>
-                    <p>Verificação de conectividade com ping (ICMP) e requisição HTTP entre sub-redes distintas através de um roteador Cisco.</p>
-                    <a class="link-seta" href="./labs/conectar-servidor-web.html">Abrir laboratório</a>
-                </article>
-
-                <article class="projeto" data-tipo="pratica" data-par="azul">
-                    <div class="projeto-arte" aria-hidden="true">
-                        <svg viewBox="0 0 240 130">
-                            <g class="arte-linhas"><path d="M65 65L175 30M65 65L175 65M65 65L175 100" /></g>
-                            <rect class="arte-switch" x="45" y="50" width="36" height="30" rx="5" />
-                            <g class="arte-nos"><circle cx="175" cy="30" r="9" /><circle cx="175" cy="65" r="9" /><circle cx="175" cy="100" r="9" /></g>
-                        </svg>
-                    </div>
-                    <p class="selo-projeto">laboratório 05 · packet tracer</p>
-                    <h3>Configuração de DHCP em Roteador Wireless</h3>
-                    <p>Conexão de 3 PCs a um roteador sem fio, mudança de sub-rede LAN (192.168.5.1) e personalização da faixa DHCP para 75 clientes.</p>
-                    <a class="link-seta" href="./labs/configurar-dhcp-wireless.html">Abrir laboratório</a>
-                </article>
-
-                <article class="projeto" data-tipo="pratica" data-par="azul">
-                    <div class="projeto-arte" aria-hidden="true">
-                        <svg viewBox="0 0 240 130">
-                            <g class="arte-fios">
-                                <path d="M0 30C70 30 90 46 150 46" stroke="#e8823a" stroke-dasharray="6 5" /><path d="M0 40C70 40 90 52 150 52" stroke="#e8823a" />
-                                <path d="M0 50C70 50 90 58 150 58" stroke="#3fa45b" stroke-dasharray="6 5" /><path d="M0 60C70 60 90 64 150 64" stroke="#3b74c9" />
-                                <path d="M0 70C70 70 90 70 150 70" stroke="#3b74c9" stroke-dasharray="6 5" /><path d="M0 80C70 80 90 76 150 76" stroke="#3fa45b" />
-                                <path d="M0 90C70 90 90 82 150 82" stroke="#a06a3d" stroke-dasharray="6 5" /><path d="M0 100C70 100 90 88 150 88" stroke="#a06a3d" />
-                            </g>
-                            <rect class="arte-plugue" x="146" y="36" width="64" height="62" rx="6" />
-                            <path class="arte-contatos" d="M200 44v46" />
-                            <rect class="arte-plugue" x="210" y="56" width="14" height="22" rx="3" />
-                        </svg>
-                    </div>
-                    <p class="selo-projeto">aula prática</p>
-                    <h3>Montagem de cabo UTP</h3>
-                    <p>Confecção de cabos de rede em sala, com conector RJ45 e os padrões de pinagem T568A e T568B.</p>
-                    <a class="link-seta" href="#laboratorio">Treine no laboratório virtual</a>
-                </article>
-
-                <article class="projeto" data-tipo="pratica" data-par="verde">
-                    <div class="projeto-arte" aria-hidden="true">
-                        <svg viewBox="0 0 240 130">
-                            <g class="arte-linhas"><path d="M60 40L120 70L180 40M120 70L70 105M120 70L175 105" /></g>
-                            <g class="arte-casas">
-                                <path d="M45 44l15-13 15 13v14H45z" /><path d="M165 44l15-13 15 13v14h-30z" />
-                                <path d="M55 109l15-13 15 13v14H55z" /><path d="M160 109l15-13 15 13v14h-30z" />
-                            </g>
-                            <rect class="arte-switch" x="102" y="60" width="36" height="20" rx="4" />
-                        </svg>
-                    </div>
-                    <p class="selo-projeto">atividade em sala</p>
-                    <h3>A Vila Linkshire</h3>
-                    <p>Atividade em sala de aula sobre a infraestrutura de uma rede: equipamentos, topologias e caminhos.</p>
-                </article>
-
-                <article class="projeto" data-tipo="jogo" data-par="laranja">
-                    <div class="projeto-arte" aria-hidden="true">
-                        <svg viewBox="0 0 240 130">
-                            <g class="arte-grade">
-                                <rect x="60" y="20" width="18" height="18" /><rect x="78" y="20" width="18" height="18" /><rect x="96" y="20" width="18" height="18" /><rect x="114" y="20" width="18" height="18" />
-                                <rect x="96" y="38" width="18" height="18" /><rect x="96" y="56" width="18" height="18" /><rect x="78" y="56" width="18" height="18" /><rect x="114" y="56" width="18" height="18" /><rect x="132" y="56" width="18" height="18" /><rect x="150" y="56" width="18" height="18" />
-                                <rect x="150" y="74" width="18" height="18" /><rect x="150" y="92" width="18" height="18" />
-                            </g>
-                            <g class="arte-letras"><text x="64" y="34">L</text><text x="82" y="34">A</text><text x="100" y="34">N</text><text x="118" y="34">S</text><text x="82" y="70">W</text><text x="100" y="70">A</text><text x="118" y="70">N</text></g>
-                        </svg>
-                    </div>
-                    <p class="selo-projeto">jogo e desafio</p>
-                    <h3>Palavras cruzadas e Teste de Einstein</h3>
-                    <p>Jogo de palavras cruzadas com os termos de fundamentos de redes e o desafio de lógica Teste de Einstein.</p>
-                </article>
-
-                <article class="projeto" data-tipo="plataforma" data-par="marrom">
-                    <div class="projeto-arte" aria-hidden="true">
-                        <svg viewBox="0 0 240 130">
-                            <g class="arte-camadas">
-                                <rect x="70" y="14" width="100" height="12" rx="3" /><rect x="70" y="29" width="100" height="12" rx="3" /><rect x="70" y="44" width="100" height="12" rx="3" />
-                                <rect x="70" y="59" width="100" height="12" rx="3" /><rect x="70" y="74" width="100" height="12" rx="3" /><rect x="70" y="89" width="100" height="12" rx="3" /><rect x="70" y="104" width="100" height="12" rx="3" />
-                            </g>
-                            <rect class="arte-pacote" x="176" y="59" width="16" height="12" rx="3" />
-                        </svg>
-                    </div>
-                    <p class="selo-projeto">interativo · neste portal</p>
-                    <h3>Laboratórios da disciplina</h3>
-                    <p>Envie uma mensagem pelas camadas do OSI, monte um cabo UTP e descubra em qual camada trabalha cada coisa.</p>
-                    <a class="link-seta" href="#laboratorio">Abrir o laboratório</a>
-                </article>
-
-                <article class="projeto" data-tipo="jogo" data-par="verde">
-                    <div class="projeto-arte" aria-hidden="true">
-                        <svg viewBox="0 0 240 130">
-                            <g class="arte-linhas"><path d="M120 65L60 30M120 65L180 30M120 65L60 100M120 65L180 100M120 65V18" /></g>
-                            <g class="arte-nos"><circle cx="60" cy="30" r="9" /><circle cx="180" cy="30" r="9" /><circle cx="60" cy="100" r="9" /><circle cx="180" cy="100" r="9" /><circle cx="120" cy="18" r="9" /></g>
-                            <rect class="arte-switch" x="104" y="55" width="32" height="20" rx="4" />
-                        </svg>
-                    </div>
-                    <p class="selo-projeto">simulado</p>
-                    <h3>Simulado · Infraestrutura e Topologias</h3>
-                    <p>Questões de revisão sobre dispositivos, domínios, topologias e meios de transmissão.</p>
-                    <a class="link-seta" href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">Na Sala de Aula<span class="sr-only"> (abre em nova aba)</span></a>
-                </article>
-            </div>
-        </section>
-
-        <!-- Transição: o plugue desce e encaixa na porta da próxima seção -->
-        <div class="conexao" data-conexao aria-hidden="true">
-            <svg viewBox="0 0 120 150">
-                <path class="cx-cabo" d="M60 0v62" />
-                <g class="cx-plugue">
-                    <rect x="38" y="60" width="44" height="34" rx="4" />
-                    <path d="M44 66h32M47 66v10M52 66v10M57 66v10M62 66v10M67 66v10M72 66v10" class="cx-pinos" />
-                    <rect x="52" y="94" width="16" height="8" rx="2" />
-                </g>
-                <g class="cx-porta">
-                    <path d="M30 104h60v34H72v8H48v-8H30z" />
-                    <circle class="cx-led" cx="38" cy="112" r="3" />
-                </g>
-            </svg>
-            <span class="cx-rotulo">salto 03</span>
-        </div>
-
-        <!-- ============ LABORATÓRIO (palco escuro) ============ -->
-        <section id="laboratorio" class="secao secao-palco" data-cena>
-            <div class="secao-cabeca">
-                <p class="etiqueta"><span class="etiqueta-salto">salto 03</span><span class="etiqueta-ip">10.0.3.1</span><span class="etiqueta-nome">laboratório</span></p>
-                <h2 class="titulo-secao" data-palavras>Pratique sem pressa</h2>
-                <p class="secao-intro">Sem cronômetro e sem nota. Erre à vontade: a página mostra onde ajustar.</p>
-            </div>
-
-            <div class="abas abas-palco" role="tablist" aria-label="Laboratórios">
-                <button role="tab" class="aba" id="aba-cabo" aria-controls="lab-cabo" aria-selected="true">Monte o cabo UTP</button>
-                <button role="tab" class="aba" id="aba-camada" aria-controls="lab-camada" aria-selected="false" tabindex="-1">Em qual camada?</button>
-            </div>
-
-            <!-- Lab 1: cabo UTP -->
-            <div role="tabpanel" class="lab-painel" id="lab-cabo" aria-labelledby="aba-cabo">
+            <!-- Bancada: cabo UTP -->
+            <div role="tabpanel" class="lab-painel" id="lab-cabo" aria-labelledby="aba-cabo" hidden>
                 <div class="cabo-grade">
                     <div class="cabo-instrucoes">
                         <p class="passo"><b>1.</b> Escolha o padrão:</p>
-                        <div class="seletor" role="radiogroup" aria-label="Padrão da ponta A">
+                        <div class="seletor seletor-radio" role="radiogroup" aria-label="Padrão da ponta A">
                             <label><input type="radio" name="padrao" value="T568B" checked> T568B</label>
                             <label><input type="radio" name="padrao" value="T568A"> T568A</label>
                         </div>
@@ -420,7 +323,6 @@
                             <button class="botao botao-texto botao-peq" type="button" id="cabo-dica" aria-pressed="false">Mostrar a ordem</button>
                         </div>
                     </div>
-
                     <div class="conector-area">
                         <p class="conector-legenda">Conector RJ45 com os contatos para cima, a trava para baixo e o cabo vindo na sua direção: o pino 1 fica à esquerda.</p>
                         <ol class="conector" id="conector" aria-label="Pinos do conector RJ45"></ol>
@@ -438,7 +340,7 @@
                 </div>
             </div>
 
-            <!-- Lab 2: em qual camada? -->
+            <!-- Bancada: em qual camada? -->
             <div role="tabpanel" class="lab-painel" id="lab-camada" aria-labelledby="aba-camada" hidden>
                 <div class="quiz">
                     <p class="quiz-progresso" id="quiz-progresso">Item 1 de 14 · 0 acertos</p>
@@ -452,154 +354,156 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Bancada: teste de ping ao vivo (mede o tempo de ida e volta até o servidor deste portal) -->
+            <div role="tabpanel" class="lab-painel" id="lab-ping" aria-labelledby="aba-ping" hidden>
+                <div class="ping-grade">
+                    <div class="medidor" aria-hidden="true">
+                        <svg viewBox="0 0 240 150">
+                            <path class="medidor-trilho" d="M30 130a90 90 0 0 1 180 0" />
+                            <path class="medidor-faixa f-otima" d="M30 130a90 90 0 0 1 26.4-63.6" />
+                            <path class="medidor-faixa f-boa" d="M56.4 66.4a90 90 0 0 1 63.6-26.4" />
+                            <path class="medidor-faixa f-regular" d="M120 40a90 90 0 0 1 63.6 26.4" />
+                            <path class="medidor-faixa f-lenta" d="M183.6 66.4a90 90 0 0 1 26.4 63.6" />
+                            <g class="medidor-ponteiro" id="medidor-ponteiro"><path d="M120 130L120 52" /><circle cx="120" cy="130" r="7" /></g>
+                            <text x="30" y="146">0</text><text x="200" y="146">400+ ms</text>
+                        </svg>
+                        <p class="medidor-valor"><b id="ping-media">--</b><small>ms</small></p>
+                    </div>
+                    <div class="ping-lado">
+                        <h3 class="lab-titulo">Quanto tempo a rede leva para responder?</h3>
+                        <p class="lab-sub">O navegador manda 10 pedidos pequenos ao servidor deste portal e mede o tempo de ida e volta de cada um, como o comando <code>ping</code>.</p>
+                        <ol class="ping-barras" id="ping-barras" aria-hidden="true"></ol>
+                        <dl class="ping-numeros">
+                            <div><dt>mínimo</dt><dd id="ping-min">--</dd></div>
+                            <div><dt>máximo</dt><dd id="ping-max">--</dd></div>
+                            <div><dt>jitter</dt><dd id="ping-jitter">--</dd></div>
+                        </dl>
+                        <p class="ping-veredito" id="ping-veredito" aria-live="polite">Toque em “Medir” para começar.</p>
+                        <div class="lab-controles">
+                            <button class="botao botao-cheio botao-peq" type="button" id="ping-medir">Medir</button>
+                        </div>
+                        <p class="ping-nota"><b>Jitter</b> é o quanto o tempo varia de um pedido para o outro. Quanto menor, mais estável é a conexão.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <!-- Transição: o plugue desce e encaixa na porta da próxima seção -->
-        <div class="conexao" data-conexao aria-hidden="true">
-            <svg viewBox="0 0 120 150">
-                <path class="cx-cabo" d="M60 0v62" />
-                <g class="cx-plugue">
-                    <rect x="38" y="60" width="44" height="34" rx="4" />
-                    <path d="M44 66h32M47 66v10M52 66v10M57 66v10M62 66v10M67 66v10M72 66v10" class="cx-pinos" />
-                    <rect x="52" y="94" width="16" height="8" rx="2" />
-                </g>
-                <g class="cx-porta">
-                    <path d="M30 104h60v34H72v8H48v-8H30z" />
-                    <circle class="cx-led" cx="38" cy="112" r="3" />
-                </g>
-            </svg>
-            <span class="cx-rotulo">salto 04</span>
-        </div>
+        <div class="divisor" aria-hidden="true"></div>
 
-        <!-- ============ MATERIAIS (biblioteca por tema) ============ -->
-        <section id="materiais" class="secao" data-cena>
+        <!-- ============ PROJETOS E ATIVIDADES ============ -->
+        <section id="projetos" class="secao" data-cena>
             <div class="secao-cabeca">
-                <p class="etiqueta"><span class="etiqueta-salto">salto 04</span><span class="etiqueta-ip">10.0.4.1</span><span class="etiqueta-nome">materiais</span></p>
-                <h2 class="titulo-secao" data-palavras>Biblioteca de materiais</h2>
-                <p class="secao-intro">Slides e revisões organizados por tema. Escolha um tema para ver menos itens de uma vez.</p>
+                <p class="numero-vazado" aria-hidden="true">LAN</p>
+                <h2 class="titulo-secao" data-palavras>Projetos e atividades da turma</h2>
+                <p class="secao-intro">O que já foi construído e vivido na disciplina.</p>
             </div>
 
-            <div class="filtros seletor" role="group" aria-label="Filtrar materiais por tema" data-filtro-alvo="#biblioteca">
-                <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
-                <span class="seletor-cursor" aria-hidden="true"></span>
-                <button type="button" class="filtro" data-filtro="fundamentos" aria-pressed="false" data-par="laranja"><span class="filtro-cor" aria-hidden="true"></span>Fundamentos</button>
-                <button type="button" class="filtro" data-filtro="infraestrutura" aria-pressed="false" data-par="verde"><span class="filtro-cor" aria-hidden="true"></span>Infraestrutura</button>
-                <button type="button" class="filtro" data-filtro="cabeamento" aria-pressed="false" data-par="azul"><span class="filtro-cor" aria-hidden="true"></span>Cabeamento</button>
-                <button type="button" class="filtro" data-filtro="modelos" aria-pressed="false" data-par="marrom"><span class="filtro-cor" aria-hidden="true"></span>OSI e TCP/IP</button>
-            </div>
+            <article class="projeto-destaque">
+                <div class="janela" aria-hidden="true">
+                    <p class="janela-barra"><span></span><span></span><span></span><b>osi.profabnerlucas.com</b></p>
+                    <img src="./img/missao-osi.jpg?v=2026.11.29" alt="" loading="lazy">
+                </div>
+                <div class="projeto-texto">
+                    <p class="ficha-cabeca"><span>plataforma</span><span>destaque</span></p>
+                    <h3>Missão OSI · Investigadores da Rede</h3>
+                    <p>A rede do laboratório parou de responder. Os alunos investigam as sete camadas do modelo OSI, levantam hipóteses, fazem testes e registram evidências até encontrar a falha.</p>
+                    <dl class="ficha-spec">
+                        <div><dt>Missões</dt><dd>8</dd></div>
+                        <div><dt>Camadas</dt><dd>7 investigadas</dd></div>
+                        <div><dt>Apoio</dt><dd>Atlas OSI · caderno de evidências</dd></div>
+                    </dl>
+                    <div class="botoes">
+                        <a class="botao botao-cheio" href="https://osi.profabnerlucas.com/" target="_blank" rel="noopener noreferrer">Abrir a plataforma<span class="sr-only"> (abre em nova aba)</span></a>
+                        <a class="botao botao-linha" href="https://github.com/abner-lucas/missao-osi" target="_blank" rel="noopener noreferrer">Código no GitHub<span class="sr-only"> (abre em nova aba)</span></a>
+                    </div>
+                </div>
+            </article>
 
             <!--
-                COMO ADICIONAR UM MATERIAL
-                1. PDF: coloque o arquivo em docs/ e use href="./docs/NomeDoArquivo.pdf".
-                   Enquanto o arquivo estiver só na Sala de Aula, o link aponta para lá.
-                2. Copie um <li class="doc">; data-tipo = tema do filtro; data-par = cor do tema
-                   (fundamentos=laranja, infraestrutura=verde, cabeamento=azul, modelos=marrom).
+                COMO ADICIONAR UMA ATIVIDADE
+                Copie um <li> do log. data-estado="ok" (feita) ou "agora" (em andamento).
+                O texto entre colchetes é gerado pelo CSS.
             -->
-            <ul class="biblioteca" id="biblioteca">
-                <li class="doc" data-tipo="fundamentos" data-par="laranja"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Introdução às Redes</b><small>conceitos, evolução e classificações</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="fundamentos" data-par="laranja"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Tipos de Redes</b><small>PAN, LAN, CAN, MAN e WAN</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="fundamentos" data-par="laranja"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Internet, Intranet e Extranet</b><small>diferenças, benefícios e desafios</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="fundamentos" data-par="laranja"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Modelos de Redes</b><small>centralizado, cliente-servidor, distribuído, P2P</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="infraestrutura" data-par="verde"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Dispositivos de interconexão</b><small>placa de rede, hub, switch, roteador</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="infraestrutura" data-par="verde"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Domínios em redes</b><small>broadcast e colisão</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="infraestrutura" data-par="verde"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Topologias</b><small>tipos de transmissão e topologias físicas</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="infraestrutura" data-par="verde"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Meios de transmissão</b><small>cobre, fibra óptica e sem fio</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="infraestrutura" data-par="verde"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">REV</span><b>Revisão · Infraestrutura</b><small>resumo do tema para estudar</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="cabeamento" data-par="azul"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Padrões em cabos Ethernet</b><small>T568A, T568B, direto e crossover</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="cabeamento" data-par="azul"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Montando cabo UTP</b><small>roteiro da aula prática</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="modelos" data-par="marrom"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Modelo teórico de redes</b><small>padronização, ISO e modelo OSI</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="modelos" data-par="marrom"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Camadas do modelo OSI</b><small>da Aplicação à Física</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="modelos" data-par="marrom"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">PDF</span><b>Modelo TCP/IP</b><small>pilha de protocolos e interconexão</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-                <li class="doc" data-tipo="modelos cabeamento" data-par="marrom"><a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><span class="doc-formato">REV</span><b>Revisão · OSI e Cabeamento</b><small>modelo OSI e cabeamento Ethernet</small><span class="sr-only"> (abre a Sala de Aula em nova aba)</span></a></li>
-            </ul>
-            <p class="nota-biblioteca">Os arquivos ficam na turma do Google Sala de Aula. Livro de referência: TORRES, Gabriel. <i>Redes de computadores</i>. 2. ed. Clube do Hardware, 2019.</p>
+            <div class="terminal terminal-boot">
+                <p class="terminal-barra" aria-hidden="true"><span></span><span></span><span></span><b>atividades.log</b></p>
+                <ol class="boot" id="boot">
+                    <li data-estado="ok"><b>Montagem de cabo UTP</b><span>Aula prática: cabos de rede com conector RJ45 nos padrões T568A e T568B.</span><a href="#lab-cabo">treinar na bancada</a></li>
+                    <li data-estado="ok"><b>A Vila Linkshire</b><span>Atividade em sala sobre a infraestrutura de uma rede: equipamentos, topologias e caminhos.</span></li>
+                    <li data-estado="ok"><b>Palavras cruzadas e Teste de Einstein</b><span>Jogo com os termos de fundamentos de redes e um desafio de lógica.</span></li>
+                    <li data-estado="ok"><b>Simulado · Infraestrutura e Topologias</b><span>Revisão de dispositivos, domínios, topologias e meios de transmissão.</span></li>
+                    <li data-estado="agora"><b>Laboratórios no Packet Tracer</b><span>Cinco redes para montar e configurar, com correção automática.</span><a href="#packet-tracer">abrir o painel</a></li>
+                </ol>
+            </div>
         </section>
 
-        <!-- Transição: o plugue desce e encaixa na porta da próxima seção -->
-        <div class="conexao" data-conexao aria-hidden="true">
-            <svg viewBox="0 0 120 150">
-                <path class="cx-cabo" d="M60 0v62" />
-                <g class="cx-plugue">
-                    <rect x="38" y="60" width="44" height="34" rx="4" />
-                    <path d="M44 66h32M47 66v10M52 66v10M57 66v10M62 66v10M67 66v10M72 66v10" class="cx-pinos" />
-                    <rect x="52" y="94" width="16" height="8" rx="2" />
-                </g>
-                <g class="cx-porta">
-                    <path d="M30 104h60v34H72v8H48v-8H30z" />
-                    <circle class="cx-led" cx="38" cy="112" r="3" />
-                </g>
-            </svg>
-            <span class="cx-rotulo">salto 05</span>
-        </div>
+        <div class="divisor" aria-hidden="true"></div>
 
-        <!-- ============ SOBRE A DISCIPLINA ============ -->
-        <section id="sobre" class="secao" data-cena>
+        <!-- ============ MURAL ============ -->
+        <section id="mural" class="secao" data-cena>
             <div class="secao-cabeca">
-                <p class="etiqueta"><span class="etiqueta-salto">salto 05</span><span class="etiqueta-ip">10.0.5.1</span><span class="etiqueta-nome">sobre</span></p>
-                <h2 class="titulo-secao" data-palavras>Sobre a disciplina</h2>
-                <p class="secao-intro">Para quem está chegando: do que trata a disciplina e o que você vai estudar.</p>
+                <p class="numero-vazado" aria-hidden="true">LOG</p>
+                <h2 class="titulo-secao" data-palavras>Mural da turma</h2>
+                <p class="secao-intro">Avisos, o acesso à Sala de Aula e o plano completo da disciplina.</p>
             </div>
 
-            <div class="sobre-grade">
-                <div class="ementa">
-                    <h3>Ementa</h3>
-                    <p>Fundamentos das redes de computadores: tipos, modelos, topologias e equipamentos. Arquiteturas de rede, com os modelos OSI e TCP/IP e as funções de cada camada. Transmissão de dados, meios e interfaces de comunicação. Prática de montagem, configuração e solução de problemas básicos em redes.</p>
-                    <dl class="ficha">
-                        <div><dt>Código</dt><dd>TIINF1647</dd></div>
-                        <div><dt>Carga horária</dt><dd>67 h</dd></div>
-                        <div><dt>Curso</dt><dd>Técnico em Informática</dd></div>
-                        <div><dt>Docente</dt><dd>Prof. Ábner Lucas</dd></div>
-                        <div><dt>Campus</dt><dd>IFPA Breves</dd></div>
-                    </dl>
-                </div>
-
-                <div class="terminal" id="trilha-lista">
-                    <p class="terminal-barra" aria-hidden="true"><span></span><span></span><span></span><b>o que você vai estudar</b></p>
-                    <p class="terminal-cmd" aria-hidden="true"><span class="prompt">$</span> traceroute redes-de-computadores</p>
-                    <ol class="traceroute">
-                        <li data-par="laranja"><span class="tr-num" aria-hidden="true">1</span><div><h3>Fundamentos</h3><p>O que é uma rede, tipos (PAN, LAN, MAN, WAN), Internet, Intranet e Extranet, modelos de rede.</p></div></li>
-                        <li data-par="verde"><span class="tr-num" aria-hidden="true">2</span><div><h3>Infraestrutura</h3><p>Hub, switch e roteador, domínios de colisão e broadcast, topologias e meios de transmissão.</p></div></li>
-                        <li data-par="azul"><span class="tr-num" aria-hidden="true">3</span><div><h3>Cabeamento</h3><p>Padrões T568A e T568B, cabo direto e crossover, montagem do cabo UTP.</p></div></li>
-                        <li data-par="marrom"><span class="tr-num" aria-hidden="true">4</span><div><h3>Modelos OSI e TCP/IP</h3><p>As 7 camadas do OSI, a pilha TCP/IP e como uma mensagem atravessa a rede.</p></div></li>
-                    </ol>
-                    <p class="terminal-fim" aria-hidden="true">destino alcançado · 4 saltos<span class="cursor"></span></p>
-                </div>
-            </div>
-
-            <h3 class="subtitulo">Mural da turma</h3>
-            <div class="mural">
-                <!-- Troque o código abaixo a cada nova turma -->
-                <article class="painel-agora painel-destaque">
-                    <p class="painel-rotulo">Google Sala de Aula</p>
-                    <p class="painel-valor painel-codigo"><code id="codigo-sala">g4nkpcli</code></p>
-                    <p class="painel-detalhe">Código da turma. Os slides ficam lá.</p>
-                    <div class="painel-acoes">
-                        <button class="botao botao-linha botao-peq" type="button" id="copiar-codigo">Copiar código</button>
-                        <a class="link-seta" href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">Abrir<span class="sr-only"> o Google Sala de Aula (abre em nova aba)</span></a>
-                    </div>
-                    <p class="sr-only" id="copiar-status" aria-live="polite"></p>
-                </article>
+            <div class="mural-grade">
                 <!--
                     COMO ADICIONAR UM AVISO
-                    Copie um <li class="aviso"> para o topo. data-tipo: "info", "prazo" ou "ok".
+                    Copie um <li class="aviso"> para o TOPO. data-tipo: "info", "prazo" ou "ok".
                     Mantenha no máximo 3 avisos.
                 -->
-                <ul class="avisos">
-                    <li class="aviso" data-tipo="ok">
-                        <span class="aviso-tipo">liberado</span>
-                        <div>
-                            <h4>Missão OSI</h4>
-                            <p>A plataforma está aberta. <a href="https://osi.profabnerlucas.com/" target="_blank" rel="noopener noreferrer">Começar a investigação<span class="sr-only"> (abre em nova aba)</span></a></p>
+                <div class="terminal terminal-log">
+                    <p class="terminal-barra" aria-hidden="true"><span></span><span></span><span></span><b>tail -f avisos.log</b></p>
+                    <ul class="avisos">
+                        <li class="aviso" data-tipo="ok">
+                            <span class="aviso-tipo">OK</span>
+                            <div>
+                                <h3>Laboratórios no Packet Tracer</h3>
+                                <p>Os cinco arquivos .pka estão no painel. <a href="#packet-tracer">Ver o painel</a></p>
+                            </div>
+                        </li>
+                        <li class="aviso" data-tipo="ok">
+                            <span class="aviso-tipo">OK</span>
+                            <div>
+                                <h3>Missão OSI</h3>
+                                <p>A plataforma está aberta. <a href="https://osi.profabnerlucas.com/" target="_blank" rel="noopener noreferrer">Começar a investigação<span class="sr-only"> (abre em nova aba)</span></a></p>
+                            </div>
+                        </li>
+                        <li class="aviso" data-tipo="info">
+                            <span class="aviso-tipo">INFO</span>
+                            <div>
+                                <h3>Use o painel Conforto</h3>
+                                <p>No topo da página dá para desligar as animações, aumentar o texto e trocar o tema.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <p class="terminal-fim" aria-hidden="true">aguardando novos avisos<span class="cursor"></span></p>
+                </div>
+
+                <div class="mural-lado">
+                    <!-- Troque o código abaixo a cada nova turma -->
+                    <div class="adesivo">
+                        <p class="adesivo-topo">Google Sala de Aula</p>
+                        <p class="adesivo-codigo"><code id="codigo-sala">g4nkpcli</code></p>
+                        <p class="adesivo-texto">Código da turma. Os slides de cada aula ficam lá.</p>
+                        <div class="painel-acoes">
+                            <button class="botao botao-linha botao-peq" type="button" id="copiar-codigo">Copiar código</button>
+                            <a class="link-seta" href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">Abrir<span class="sr-only"> o Google Sala de Aula (abre em nova aba)</span></a>
                         </div>
-                    </li>
-                    <li class="aviso" data-tipo="info">
-                        <span class="aviso-tipo">dica</span>
-                        <div>
-                            <h4>Use o painel Conforto</h4>
-                            <p>No topo da página dá para desligar as animações, aumentar o texto e trocar o tema.</p>
-                        </div>
-                    </li>
-                </ul>
+                        <p class="sr-only" id="copiar-status" aria-live="polite"></p>
+                    </div>
+
+                    <!-- Cupom: atalho para o plano da disciplina -->
+                    <a class="cupom" href="./disciplina/">
+                        <span class="cupom-cab">REDES DE COMPUTADORES<br>plano da disciplina</span>
+                        <span class="cupom-linha"><span>U1</span><span>Fundamentos</span></span>
+                        <span class="cupom-linha"><span>U2</span><span>Infraestrutura</span></span>
+                        <span class="cupom-linha"><span>U3</span><span>Cabeamento e OSI</span></span>
+                        <span class="cupom-linha"><span>U4</span><span>Arquitetura TCP/IP</span></span>
+                        <span class="cupom-total"><span>ementa · aulas · bibliografia</span><span>abrir →</span></span>
+                    </a>
+                </div>
             </div>
         </section>
     </main>
@@ -629,7 +533,8 @@
         <p class="rodape-serigrafia" aria-hidden="true">RC-PORTAL · T568B · MATERIAL DIDÁTICO</p>
     </footer>
 
-    <script src="logica.js?v=2026.11.23j"></script>
-    <script src="script.js?v=2026.11.23j"></script>
+    <script src="logica.js?v=2026.11.29"></script>
+    <script src="script.js?v=2026.11.29"></script>
+    <script type="module" src="cena3d.js?v=2026.11.29"></script>
 </body>
 </html>
