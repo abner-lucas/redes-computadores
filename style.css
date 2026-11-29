@@ -641,8 +641,8 @@ html[data-visitado] .t-sublinha::after { animation-delay: .9s; }
 .topo.escondido { transform: translateY(-100%); }
 
 /* títulos palavra a palavra */
-.palavra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
-.palavra > span { display: inline-block; transform: translateY(105%); transition: transform .9s var(--easing); transition-delay: calc(var(--i, 0) * 60ms); }
+.palavra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .16em; margin-bottom: -.16em; }
+.palavra > span { display: inline-block; transform: translateY(115%); transition: transform .9s var(--easing); transition-delay: calc(var(--i, 0) * 60ms); }
 .visivel .palavra > span, html:not(.js) .palavra > span { transform: none; }
 
 /* fita da pilha de protocolos */
@@ -837,13 +837,13 @@ html.sem-transicao *, html.sem-transicao *::before, html.sem-transicao *::after 
 
 /* ---------- número gigante vazado atrás do título (no lugar da pílula) ---------- */
 .secao-cabeca { position: relative; }
-.numero-vazado { position: absolute; left: -.06em; top: -.42em; z-index: -1; margin: 0; pointer-events: none;
+.numero-vazado { position: absolute; left: -.04em; top: -.12em; z-index: -1; margin: 0; pointer-events: none;
     font: 700 clamp(6rem, 15vw, 11rem) / 1 var(--fonte-titulo); letter-spacing: -.05em; color: transparent;
     -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fibra) 32%, transparent); opacity: .8; }
 .secao-palco .numero-vazado { -webkit-text-stroke-color: rgba(127, 214, 255, .28); left: -.02em; }
 .secao-palco { isolation: isolate; overflow: hidden; }
 .secao { isolation: isolate; }
-.titulo-secao { margin-top: 0; padding-top: 1.55em; }
+.titulo-secao { margin-top: 0; padding-top: 1.45em; }
 /* etiquetas antigas (subpáginas): sem pílula, só texto técnico */
 .etiqueta-salto { background: none !important; color: var(--fibra) !important; padding: 0; border-radius: 0; font-weight: 500; }
 .etiqueta-salto::after { content: ' ·'; color: var(--tinta-suave); }
@@ -1034,7 +1034,7 @@ html.sem-transicao *, html.sem-transicao *::before, html.sem-transicao *::after 
     .boot li { grid-template-columns: minmax(0, 1fr); }
     .boot li::before { grid-row: auto; }
     .boot span, .boot a { grid-column: 1; grid-row: auto; }
-    .numero-vazado { font-size: 5.5rem; top: -.3em; }
+    .numero-vazado { font-size: 5.5rem; top: -.08em; }
 }
 
 

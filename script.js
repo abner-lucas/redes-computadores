@@ -128,7 +128,7 @@
             var q = 1 - p;
             alvo.style.clipPath = palco
                 ? 'inset(' + (4 * q) + '% ' + (5 * q) + '% 0% ' + (5 * q) + '% round ' + (28 + 20 * q) + 'px)'
-                : 'inset(' + (3 * q) + '% ' + (2 * q) + '% 0% ' + (2 * q) + '% round ' + (40 * q) + 'px)';
+                : '';
             alvo.style.transform = 'translateY(' + (48 * q) + 'px)';
             alvo.style.opacity = String(0.7 + 0.3 * Math.min(1, p / 0.4));
         });
