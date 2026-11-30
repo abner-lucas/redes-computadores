@@ -58,7 +58,6 @@
         'URL': 'o endereço digitado no navegador',
         'CLI': 'Command Line Interface: configuração por comandos (não usamos)',
         'UTP': 'Unshielded Twisted Pair: cabo de par trançado sem blindagem',
-        'pka': 'arquivo de atividade do Packet Tracer, que confere sozinho o que você fez',
         'gateway': 'a porta do roteador por onde o PC sai para outras redes',
         'máscara': 'diz qual parte do IP é a rede e qual é o equipamento (ex.: 255.255.255.0)',
         'pool': 'a faixa de endereços que o DHCP pode entregar'

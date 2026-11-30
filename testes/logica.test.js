@@ -116,3 +116,52 @@ test('siglas: só palavra inteira, termo mais longo primeiro, com acentos', () =
     assert.equal(p.map(x => x.texto || x.termo).join(''), 'O DHCP dá um IPv4; PIP não é IP. Máscara!');
     assert.deepEqual(R.marcarSiglas('nada', {}), [{ texto: 'nada' }]);
 });
+
+/* ---------- atividade avaliativa (gerador de arquivo + auditoria) ---------- */
+const AV = require('../labs/avaliativo.js');
+const PKA = require('../labs/pka.js');
+const zlibT = require('zlib');
+
+test('pka: Twofish confere com o vetor oficial e abrir(fechar(x)) devolve x', () => {
+    assert.equal(Buffer.from(PKA.twofish(new Uint8Array(16))(new Uint8Array(16))).toString('hex').toUpperCase(), '9F589F5CF6122C32B6BFEC2F2AE8C35A');
+    const dados = new Uint8Array([0, 0, 0, 5, 120, 156, 1, 2, 3]);
+    assert.deepEqual(Array.from(PKA.abrir(PKA.fechar(dados))), Array.from(dados));
+});
+
+test('avaliativo: mesmo aluno → mesmo código; dupla independe da ordem; alunos diferentes → redes diferentes', async () => {
+    const a = await AV.codigo({ modo: 'individual', pessoas: [{ nome: 'Ana Souza', matricula: '2026001' }] });
+    const a2 = await AV.codigo({ modo: 'individual', pessoas: [{ nome: '  ana  SOUZA ', matricula: '2026001' }] });
+    const b = await AV.codigo({ modo: 'individual', pessoas: [{ nome: 'Bia Lima', matricula: '2026002' }] });
+    assert.equal(a.codigo, a2.codigo);
+    assert.notEqual(a.parametros.PC_IP + a.parametros.SRV_IP, b.parametros.PC_IP + b.parametros.SRV_IP);
+    const d1 = await AV.codigo({ modo: 'dupla', pessoas: [{ nome: 'Ana Souza', matricula: '2026001' }, { nome: 'Bia Lima', matricula: '2026002' }] });
+    const d2 = await AV.codigo({ modo: 'dupla', pessoas: [{ nome: 'Bia Lima', matricula: '2026002' }, { nome: 'Ana Souza', matricula: '2026001' }] });
+    assert.equal(d1.codigo, d2.codigo);
+    assert.notEqual(d1.codigo, a.codigo);
+    assert.match(a.parametros.RT_EST, /^192\.168\.\d+\.1$/);
+    assert.match(a.parametros.SRV_IP, /^172\.(1[6-9]|2\d|3[01])\.\d+\.\d+$/);
+});
+
+test('avaliativo: validação dos nomes e matrículas', () => {
+    assert.equal(AV.validar({ modo: 'individual', pessoas: [{ nome: 'Ana Souza', matricula: '2026001' }] }).length, 0);
+    assert.ok(AV.validar({ modo: 'individual', pessoas: [{ nome: 'A', matricula: '' }] }).length >= 2);
+    assert.ok(AV.validar({ modo: 'dupla', pessoas: [{ nome: 'Ana Souza', matricula: '2026001' }, { nome: 'Bia Lima', matricula: '2026001' }] }).some(e => /iguais/.test(e)));
+    assert.equal(AV.limpar('Ana <b>"x"</b>'), 'Ana bxb');
+});
+
+test('avaliativo: arquivo gerado tem assinatura válida, gabarito do aluno e começa com 0 itens', async () => {
+    const modelo = zlibT.inflateSync(require('fs').readFileSync(__dirname + '/../labs/arquivos/avaliativo-modelo.bin')).toString('utf8');
+    const id = { modo: 'individual', pessoas: [{ nome: 'Ana Souza', matricula: '2026001' }] };
+    const r = await AV.codigo(id);
+    const xml = AV.preencher(modelo, id, r);
+    assert.ok(!/§[A-Z_]+§/.test(xml));
+    const aud = await AV.auditar(xml);
+    assert.deepEqual(aud.conferencias.filter(c => !c.ok).map(c => c.texto), []);
+    assert.equal(aud.certos, 0);
+    assert.equal(aud.total, 13);
+    // fraude: trocar o nome no perfil sem refazer o código
+    const fraude = xml.replace('<NAME>Ana Souza</NAME>', '<NAME>Outra Pessoa</NAME>').replace('|Ana Souza:2026001', '|Outra Pessoa:2026001');
+    const af = await AV.auditar(fraude);
+    assert.ok(af.conferencias.some(c => !c.ok));
+    assert.equal(AV.md5('abc'), '900150983CD24FB0D6963F7D28E17F72');
+});

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade avaliativa · Rádio Comunitária Marajó · Redes de Computadores</title>
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Atividade avaliativa no Cisco Packet Tracer: ligar o estúdio e o servidor de uma rádio comunitária por um roteador, com endereços próprios para cada aluno ou dupla.">
+    <meta name="theme-color" content="#0a1020">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2230'/%3E%3Cpath d='M8 11h16v11h-4v3h-8v-3H8z' fill='none' stroke='%2384aee0' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12 11v4M15 11v4M18 11v4M21 11v4' stroke='%23e69a64' stroke-width='1.6'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var h = document.documentElement;
+            function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+            var tema = ler('rc:tema');
+            h.dataset.tema = (tema ? tema === 'escuro' : true) ? 'escuro' : 'claro';
+            var calmo = ler('rc:calmo');
+            h.dataset.calmo = calmo ? calmo : (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'sim' : 'nao');
+            h.dataset.texto = ler('rc:texto') || 'normal';
+            h.classList.add('js');
+            h.dataset.visitado = '';
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2026.11.29d">
+</head>
+<body class="pagina-lab" data-par="marrom">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../index.html#packet-tracer" class="lab-topo-voltar" aria-label="Voltar ao portal principal">← Voltar ao portal</a>
+            <a href="../index.html" class="marca" aria-label="Redes de Computadores">
+                <svg class="marca-porta" viewBox="0 0 32 28" aria-hidden="true">
+                    <path class="porta-corpo" d="M3 3h26v16h-6v5H9v-5H3z" />
+                    <path class="porta-pinos" d="M9 3v6M12.5 3v6M16 3v6M19.5 3v6M23 3v6" />
+                </svg>
+                <span class="marca-texto">Redes <em>de Computadores</em></span>
+            </a>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Ativar modo claro" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="12" rx="2" /><path d="M9 17v3h6v-3" /><circle class="tema-led" cx="17" cy="8.5" r="1.8" /><path class="tema-pinos" d="M7 5v3M9.5 5v3M12 5v3" /></svg>
+                </button>
+                <button class="botao-conforto" id="botao-conforto" type="button" aria-expanded="false" aria-controls="painel-conforto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2.2" /><circle cx="10" cy="17" r="2.2" /></svg>
+                    <span>Conforto</span>
+                </button>
+            </div>
+        </div>
+        <div class="painel-conforto" id="painel-conforto" role="group" aria-label="Ajustes de conforto" hidden>
+            <p class="painel-titulo">Deixe a página do seu jeito</p>
+            <button type="button" class="chave" data-ajuste="calmo" aria-pressed="false">
+                <span class="chave-trilho" aria-hidden="true"><span></span></span>
+                <span><b>Modo calmo</b><small>Desliga animações e movimentos</small></span>
+            </button>
+            <button type="button" class="chave" data-ajuste="texto" aria-pressed="false">
+                <span class="chave-trilho" aria-hidden="true"><span></span></span>
+                <span><b>Texto maior</b><small>Aumenta letras e espaços</small></span>
+            </button>
+            <button type="button" class="chave" data-ajuste="tema" aria-pressed="false">
+                <span class="chave-trilho" aria-hidden="true"><span></span></span>
+                <span><b>Tema escuro</b><small>Menos brilho na tela</small></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <!--
+            ATIVIDADE AVALIATIVA · Rádio Comunitária Marajó no ar
+            Cada aluno ou dupla recebe redes próprias, calculadas a partir de nomes e matrículas (labs/avaliativo.js).
+            O arquivo é montado no navegador a partir de arquivos/avaliativo-modelo.bin (ferramentas/modelo-avaliativo.cjs).
+            Os valores marcados com data-v="..." são preenchidos depois da identificação.
+        -->
+        <section class="lab-hero">
+            <div class="lab-hero-grade">
+                <div>
+                    <p class="etiqueta"><span class="etiqueta-salto">atividade avaliativa</span><span class="etiqueta-ip">duas redes · um roteador</span><span class="etiqueta-nome">roteamento e serviços</span></p>
+                    <h1 class="titulo-secao">Rádio Comunitária Marajó no ar</h1>
+                    <p class="secao-intro">A rádio comunitária de Breves vai transmitir pela internet. O <b>estúdio</b> e a <b>sala do servidor</b> ficam em redes diferentes, e o <b>roteador</b> precisa ligar as duas. Sua missão: configurar tudo e colocar a página da rádio no ar.</p>
+                    <ul class="av-requisitos">
+                        <li>Tudo é feito por cliques, sem digitar comandos no roteador.</li>
+                        <li>Cada aluno ou dupla recebe <b>endereços próprios</b>: o arquivo de um colega não serve para você.</li>
+                        <li>Use o que você praticou nos laboratórios 01 a 05: endereço IP, máscara, gateway, DNS e ping.</li>
+                    </ul>
+                </div>
+
+                <!-- Identificação e download -->
+                <aside class="cartao-download av-identificacao" aria-labelledby="av-id-titulo">
+                    <h2 id="av-id-titulo">Quem vai fazer?</h2>
+                    <form id="av-form" novalidate>
+                        <div class="av-modo" role="radiogroup" aria-label="Individual ou em dupla">
+                            <label><input type="radio" name="modo" value="individual" checked> Individual</label>
+                            <label><input type="radio" name="modo" value="dupla"> Em dupla</label>
+                        </div>
+                        <fieldset class="av-pessoa">
+                            <legend>Pessoa 1</legend>
+                            <label>Nome completo<input type="text" name="nome1" autocomplete="name" maxlength="60" required></label>
+                            <label>Matrícula<input type="text" name="mat1" inputmode="numeric" maxlength="30" required></label>
+                        </fieldset>
+                        <fieldset class="av-pessoa" id="av-pessoa2" hidden>
+                            <legend>Pessoa 2</legend>
+                            <label>Nome completo<input type="text" name="nome2" maxlength="60"></label>
+                            <label>Matrícula<input type="text" name="mat2" inputmode="numeric" maxlength="30"></label>
+                        </fieldset>
+                        <p class="av-erros" id="av-erros" role="alert" hidden></p>
+                        <div class="botoes">
+                            <button class="botao botao-cheio" type="submit" id="av-baixar">Baixar arquivo</button>
+                        </div>
+                        <p class="av-codigo" id="av-codigo" aria-live="polite">Escreva o nome e a matrícula exatamente como no SIGAA. O arquivo sai com essa identificação gravada.</p>
+                    </form>
+                </aside>
+            </div>
+
+            <!-- Diagrama da topologia (os endereços aparecem depois da identificação) -->
+            <div class="diagrama-caixa">
+                <div class="diagrama-cabeca">
+                    <h3>A rede da rádio · Estúdio → Roteador → Servidor</h3>
+                    <span id="av-diagrama-sub">Preencha a identificação para ver os seus endereços</span>
+                </div>
+                <svg class="diagrama-svg" viewBox="0 0 920 300" role="img" aria-labelledby="av-diag-desc">
+                    <desc id="av-diag-desc">PC-Estudio ligado ao Switch-Estudio, que se liga à porta FastEthernet0/1 do Roteador-Radio; a porta FastEthernet0/0 do roteador se liga ao Switch-Servidor e ao Servidor-Radio. O roteador e os dois switches ficam dentro da nuvem Sala-de-Equipamentos.</desc>
+                    <rect x="230" y="26" width="460" height="200" rx="18" fill="none" stroke="#3a4e7c" stroke-width="1.5" stroke-dasharray="6 6"/>
+                    <text x="460" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#a3b3cf">nuvem Sala-de-Equipamentos</text>
+                    <g stroke-width="3" class="cabo-animado">
+                        <line x1="190" y1="150" x2="262" y2="150" stroke="#f0a067"/>
+                        <line x1="358" y1="150" x2="408" y2="150" stroke="#f0a067"/>
+                        <line x1="512" y1="150" x2="562" y2="150" stroke="#7fd6ff"/>
+                        <line x1="658" y1="150" x2="730" y2="150" stroke="#7fd6ff"/>
+                    </g>
+                    <circle r="6" fill="#ffd479" class="av-pacote"><animateMotion dur="5s" repeatCount="indefinite" path="M190 150 H730"/></circle>
+                    <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#e8eef8">
+                        <rect x="20" y="104" width="170" height="92" rx="12" fill="#16213d" stroke="#f0a067" stroke-width="2"/>
+                        <text x="34" y="130" font-weight="700" fill="#fff">PC-Estudio</text>
+                        <text x="34" y="152" fill="#f0a067" data-v="PC_IP">IP · ?</text>
+                        <text x="34" y="172" fill="#a3b3cf" data-v="GW_PC">gateway · ?</text>
+                        <text x="34" y="190" fill="#a3b3cf" data-v="DNS_PC">DNS · ?</text>
+
+                        <rect x="262" y="128" width="96" height="44" rx="8" fill="#111a30" stroke="#7fd39c" stroke-width="1.6"/>
+                        <text x="310" y="155" text-anchor="middle" font-size="11" fill="#fff">Switch-Estudio</text>
+
+                        <rect x="408" y="104" width="104" height="92" rx="12" fill="#111a30" stroke="#ffd479" stroke-width="2"/>
+                        <text x="460" y="128" text-anchor="middle" font-weight="700" fill="#fff">Roteador</text>
+                        <text x="460" y="146" text-anchor="middle" font-weight="700" fill="#fff">-Radio</text>
+                        <text x="404" y="222" text-anchor="end" fill="#f0a067">Fa0/1 · <tspan data-v="RT_EST">?</tspan></text>
+                        <text x="516" y="222" fill="#7fd6ff">Fa0/0 · <tspan data-v="RT_SRV">?</tspan></text>
+
+                        <rect x="562" y="128" width="96" height="44" rx="8" fill="#111a30" stroke="#7fd39c" stroke-width="1.6"/>
+                        <text x="610" y="155" text-anchor="middle" font-size="11" fill="#fff">Switch-Servidor</text>
+
+                        <rect x="730" y="104" width="170" height="92" rx="12" fill="#16213d" stroke="#7fd6ff" stroke-width="2"/>
+                        <text x="744" y="130" font-weight="700" fill="#fff">Servidor-Radio</text>
+                        <text x="744" y="152" fill="#7fd6ff" data-v="SRV_IP">IP · ?</text>
+                        <text x="744" y="172" fill="#a3b3cf" data-v="GW_SRV">gateway · ?</text>
+
+                        <text x="105" y="250" text-anchor="middle" fill="#f0a067">estúdio</text>
+                        <text x="105" y="268" text-anchor="middle" fill="#a3b3cf" data-v="REDE_EST_TXT">rede ?</text>
+                        <text x="815" y="250" text-anchor="middle" fill="#7fd6ff">servidor</text>
+                        <text x="815" y="268" text-anchor="middle" fill="#a3b3cf" data-v="REDE_SRV_TXT">rede ?</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- ROTEIRO PASSO A PASSO NAVEGÁVEL (o script cria as pílulas Etapa 1, Etapa 2…) -->
+        <section class="secao" id="roteiro" data-roteiro="avaliativo-radio">
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">AV</p>
+                <h2 class="titulo-secao" data-palavras>Coloque a rádio no ar</h2>
+                <p class="secao-intro">Faça uma etapa por vez no Packet Tracer. Os valores abaixo são os seus: eles também aparecem na janela de orientações dentro do programa.</p>
+            </div>
+
+            <div class="progresso-barra-env" aria-live="polite">
+                <div class="progresso-info"><span id="lab-progresso-texto">0 de 4 etapas cumpridas (0%)</span></div>
+                <div class="progresso-trilho"><div class="progresso-preenchimento" id="lab-progresso-barra"></div></div>
+                <button type="button" class="botao botao-texto botao-peq" id="lab-progresso-limpar">Reiniciar progresso</button>
+            </div>
+
+            <ol class="roteiro-lista">
+                <li class="etapa-card">
+                    <div class="etapa-cabeca">
+                        <label class="etapa-check"><input type="checkbox" data-etapa="1"><span>Ligar o roteador às duas redes</span></label>
+                        <span class="etapa-num">Etapa 1</span>
+                    </div>
+                    <div class="etapa-grade">
+                        <div class="etapa-corpo">
+                            <ol>
+                                <li>Clique na nuvem <b>Sala-de-Equipamentos</b> para entrar nela.</li>
+                                <li>Clique no <b>Roteador-Radio</b> e abra a aba <b>Config</b>.</li>
+                                <li>Em <b>INTERFACE</b>, clique em <b>FastEthernet0/1</b> (lado do estúdio): marque <b>Port Status: On</b>, digite <b>IPv4 Address</b> <code data-v="RT_EST">?</code> e <b>Subnet Mask</b> <code>255.255.255.0</code>.</li>
+                                <li>Clique em <b>FastEthernet0/0</b> (lado do servidor): marque <b>On</b>, <b>IPv4 Address</b> <code data-v="RT_SRV">?</code> e <b>Subnet Mask</b> <code>255.255.255.0</code>.</li>
+                                <li>Feche a janela e use a seta <b>Back</b> (canto superior direito da área de trabalho) para sair da nuvem.</li>
+                            </ol>
+                            <p class="av-ve">→ Os triângulos das pontas dos cabos ficam verdes.</p>
+                        </div>
+                        <div class="etapa-tela" aria-hidden="true">
+                            <div class="etapa-tela-barra"><span>Roteador-Radio · Config · FastEthernet0/1</span><b>6 itens</b></div>
+                            <svg viewBox="0 0 420 155"><g font-family="IBM Plex Mono, monospace" font-size="11" fill="#e8eef8">
+                                <rect x="14" y="14" width="392" height="128" rx="8" fill="#16213d" stroke="#3a4e7c"/>
+                                <text x="28" y="40">Port Status</text><rect x="330" y="29" width="14" height="14" rx="3" fill="#1d5fa8"/><text x="350" y="40" fill="#7fd39c">On</text>
+                                <text x="28" y="76">IPv4 Address</text><rect x="170" y="62" width="222" height="22" rx="4" fill="#0a1020" stroke="#f0a067"/><text x="178" y="78" fill="#f0a067" data-v="RT_EST">?</text>
+                                <text x="28" y="112">Subnet Mask</text><rect x="170" y="98" width="222" height="22" rx="4" fill="#0a1020" stroke="#3a4e7c"/><text x="178" y="114">255.255.255.0</text>
+                            </g></svg>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="etapa-card">
+                    <div class="etapa-cabeca">
+                        <label class="etapa-check"><input type="checkbox" data-etapa="2"><span>Endereçar o servidor da rádio</span></label>
+                        <span class="etapa-num">Etapa 2</span>
+                    </div>
+                    <div class="etapa-grade">
+                        <div class="etapa-corpo">
+                            <ol>
+                                <li>Clique no <b>Servidor-Radio</b> → aba <b>Desktop</b> → <b>IP Configuration</b>, com <b>Static</b> marcado.</li>
+                                <li><b>IPv4 Address</b>: <code data-v="SRV_IP">?</code></li>
+                                <li><b>Subnet Mask</b>: <code>255.255.255.0</code></li>
+                                <li><b>Default Gateway</b>: <code data-v="RT_SRV">?</code> (a porta do roteador do lado do servidor)</li>
+                            </ol>
+                            <p class="av-ve">→ Não há botão salvar: o valor vale assim que você sai do campo.</p>
+                        </div>
+                        <div class="etapa-tela" aria-hidden="true">
+                            <div class="etapa-tela-barra"><span>Servidor-Radio · Desktop · IP Configuration</span><b>3 itens</b></div>
+                            <svg viewBox="0 0 420 155"><g font-family="IBM Plex Mono, monospace" font-size="11" fill="#e8eef8">
+                                <rect x="14" y="14" width="392" height="128" rx="8" fill="#16213d" stroke="#3a4e7c"/>
+                                <text x="28" y="44">IPv4 Address</text><rect x="170" y="30" width="222" height="22" rx="4" fill="#0a1020" stroke="#7fd6ff"/><text x="178" y="46" fill="#7fd6ff" data-v="SRV_IP">?</text>
+                                <text x="28" y="80">Subnet Mask</text><rect x="170" y="66" width="222" height="22" rx="4" fill="#0a1020" stroke="#3a4e7c"/><text x="178" y="82">255.255.255.0</text>
+                                <text x="28" y="116">Default Gateway</text><rect x="170" y="102" width="222" height="22" rx="4" fill="#0a1020" stroke="#7fd6ff"/><text x="178" y="118" fill="#7fd6ff" data-v="RT_SRV">?</text>
+                            </g></svg>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="etapa-card">
+                    <div class="etapa-cabeca">
+                        <label class="etapa-check"><input type="checkbox" data-etapa="3"><span>Endereçar o computador do estúdio</span></label>
+                        <span class="etapa-num">Etapa 3</span>
+                    </div>
+                    <div class="etapa-grade">
+                        <div class="etapa-corpo">
+                            <ol>
+                                <li>Clique no <b>PC-Estudio</b> → aba <b>Desktop</b> → <b>IP Configuration</b>, com <b>Static</b> marcado.</li>
+                                <li><b>IPv4 Address</b>: <code data-v="PC_IP">?</code></li>
+                                <li><b>Subnet Mask</b>: <code>255.255.255.0</code></li>
+                                <li><b>Default Gateway</b>: <code data-v="RT_EST">?</code> (a porta do roteador do lado do estúdio)</li>
+                                <li><b>DNS Server</b>: <code data-v="SRV_IP">?</code> (o servidor da rádio)</li>
+                            </ol>
+                        </div>
+                        <div class="etapa-tela" aria-hidden="true">
+                            <div class="etapa-tela-barra"><span>PC-Estudio · Desktop · IP Configuration</span><b>4 itens</b></div>
+                            <svg viewBox="0 0 420 155"><g font-family="IBM Plex Mono, monospace" font-size="11" fill="#e8eef8">
+                                <rect x="14" y="10" width="392" height="136" rx="8" fill="#16213d" stroke="#3a4e7c"/>
+                                <text x="28" y="38">IPv4 Address</text><rect x="170" y="24" width="222" height="22" rx="4" fill="#0a1020" stroke="#f0a067"/><text x="178" y="40" fill="#f0a067" data-v="PC_IP">?</text>
+                                <text x="28" y="68">Subnet Mask</text><rect x="170" y="54" width="222" height="22" rx="4" fill="#0a1020" stroke="#3a4e7c"/><text x="178" y="70">255.255.255.0</text>
+                                <text x="28" y="98">Default Gateway</text><rect x="170" y="84" width="222" height="22" rx="4" fill="#0a1020" stroke="#f0a067"/><text x="178" y="100" fill="#f0a067" data-v="RT_EST">?</text>
+                                <text x="28" y="128">DNS Server</text><rect x="170" y="114" width="222" height="22" rx="4" fill="#0a1020" stroke="#7fd6ff"/><text x="178" y="130" fill="#7fd6ff" data-v="SRV_IP">?</text>
+                            </g></svg>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="etapa-card">
+                    <div class="etapa-cabeca">
+                        <label class="etapa-check"><input type="checkbox" data-etapa="4"><span>Testar e entregar</span></label>
+                        <span class="etapa-num">Etapa 4</span>
+                    </div>
+                    <div class="etapa-grade">
+                        <div class="etapa-corpo">
+                            <ol>
+                                <li>No <b>PC-Estudio</b>, abra <b>Desktop → Command Prompt</b> e digite <code>ping <span data-v="SRV_IP">?</span></code>. A primeira resposta pode falhar; as outras mostram <b>Reply from</b>.</li>
+                                <li>Abra <b>Desktop → Web Browser</b>, digite <code data-v="SRV_IP">?</code> no campo <b>URL</b> e clique em <b>Go</b>: a página do servidor aparece.</li>
+                                <li>Na janela de orientações, clique em <b>Check Results</b>. O total deve chegar a 100%.</li>
+                                <li>Salve com <b>File → Save</b> (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e entregue o arquivo na Sala de Aula.</li>
+                            </ol>
+                            <p class="av-ve">→ Entregue o arquivo que você baixou e salvou. Arquivo de outro colega, mesmo renomeado, continua com o nome dele gravado dentro.</p>
+                        </div>
+                        <div class="etapa-tela" aria-hidden="true">
+                            <div class="etapa-tela-barra"><span>PC-Estudio · Command Prompt</span><b>13 itens · 100%</b></div>
+                            <svg viewBox="0 0 420 155"><g font-family="IBM Plex Mono, monospace" font-size="11" fill="#e8eef8">
+                                <rect x="14" y="14" width="392" height="128" rx="8" fill="#050912" stroke="#1c2a48"/>
+                                <text x="28" y="40" fill="#7fd39c">C:\&gt; <tspan fill="#e8eef8">ping </tspan><tspan fill="#e8eef8" data-v="SRV_IP">?</tspan></text>
+                                <text x="28" y="66" fill="#a3b3cf">Request timed out.</text>
+                                <text x="28" y="86">Reply from <tspan data-v="SRV_IP">?</tspan>: bytes=32</text>
+                                <text x="28" y="106">Reply from <tspan data-v="SRV_IP">?</tspan>: bytes=32</text>
+                                <text x="28" y="126" fill="#7fd39c">Lost = 1 (25% loss)</text>
+                            </g></svg>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <section class="secao" id="ajuda" data-cena>
+            <div class="secao-cabeca">
+                <p class="numero-vazado" aria-hidden="true">?</p>
+                <h2 class="titulo-secao" data-palavras>Se algo não funcionar</h2>
+            </div>
+            <div class="tt-problemas">
+                <details><summary>O cabo do roteador continua vermelho</summary><p>A porta está desligada. Abra <b>Config → a porta</b> e marque <b>Port Status: On</b>.</p></details>
+                <details><summary>O ping só dá “Request timed out”</summary><p>Confira no PC o <b>Default Gateway</b> (deve ser o endereço da porta Fa0/1) e no servidor o gateway (o endereço da Fa0/0). As máscaras são todas <code>255.255.255.0</code>.</p></details>
+                <details><summary>Não acho o roteador</summary><p>Ele fica dentro da nuvem <b>Sala-de-Equipamentos</b>. Clique nela para entrar e use <b>Back</b> para voltar.</p></details>
+                <details><summary>Baixei de novo o arquivo</summary><p>Sem problema: com os mesmos nomes e matrículas, os endereços são sempre os mesmos. Só lembre de entregar o arquivo que você configurou e salvou.</p></details>
+            </div>
+            <p class="nota-pt">Primeira vez no Packet Tracer? Veja o <a href="../tutorial-packet-tracer/">tutorial</a>.</p>
+        </section>
+    </main>
+
+
+    <footer class="rodape">
+        <div class="rodape-cabo" aria-hidden="true">
+            <span class="via v-bl"></span><span class="via v-l"></span><span class="via v-bv"></span><span class="via v-a"></span>
+            <span class="via v-ba"></span><span class="via v-v"></span><span class="via v-bm"></span><span class="via v-m"></span>
+        </div>
+        <div class="rodape-inner">
+            <div class="rodape-marca">
+                <svg class="rodape-porta" viewBox="0 0 32 28" aria-hidden="true">
+                    <path class="porta-corpo" d="M3 3h26v16h-6v5H9v-5H3z" />
+                    <path class="porta-pinos" d="M9 3v6M12.5 3v6M16 3v6M19.5 3v6M23 3v6" />
+                </svg>
+                <p>Redes de Computadores</p>
+            </div>
+            <dl class="rodape-dados">
+                <div><dt>Docente</dt><dd>Prof. Ábner Lucas</dd></div>
+                <div><dt>Instituição</dt><dd>IFPA Campus Breves</dd></div>
+                <div><dt>Curso</dt><dd>Técnico em Informática</dd></div>
+                <div><dt>Disciplina</dt><dd>TIINF1647 · 67 h</dd></div>
+            </dl>
+        </div>
+        <p class="rodape-serigrafia" aria-hidden="true">RC-PORTAL · ATIVIDADE AVALIATIVA · RÁDIO COMUNITÁRIA</p>
+    </footer>
+
+    <script src="../logica.js?v=2026.11.29d"></script>
+    <script src="../script.js?v=2026.11.29d"></script>
+    <script src="pka.js?v=2026.11.29d"></script>
+    <script src="avaliativo.js?v=2026.11.29d"></script>
+    <script src="avaliativo-pagina.js?v=2026.11.29d"></script>
+</body>
+</html>

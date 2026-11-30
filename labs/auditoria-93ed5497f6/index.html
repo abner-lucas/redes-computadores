@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="data:,">
+    <title>Auditoria · Atividade avaliativa · Redes de Computadores</title>
+    <script>
+        (function () {
+            var h = document.documentElement;
+            function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+            var tema = ler('rc:tema');
+            h.dataset.tema = (tema ? tema === 'escuro' : true) ? 'escuro' : 'claro';
+            h.dataset.calmo = ler('rc:calmo') || 'nao';
+            h.dataset.texto = ler('rc:texto') || 'normal';
+            h.classList.add('js'); h.dataset.visitado = '';
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css?v=2026.11.29d">
+    <style>
+        .aud { max-width: 1100px; margin: 0 auto; padding: 40px 20px 80px; }
+        .aud h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 8px 0 6px; }
+        .aud-zona { display: block; margin-top: 24px; border: 2px dashed var(--linha-forte); border-radius: 16px; padding: 34px 20px; text-align: center; cursor: pointer; }
+        .aud-zona.sobre { border-color: var(--fibra); background: color-mix(in srgb, var(--fibra) 8%, transparent); }
+        .aud-zona input { display: none; }
+        .aud-lista { margin-top: 26px; display: grid; gap: 22px; }
+        .aud-cartao { border-top: 1px solid var(--linha); padding-top: 18px; }
+        .aud-topo { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; justify-content: space-between; }
+        .aud-topo h2 { font-size: 1.3rem; margin: 0; }
+        .aud-nota { font: 700 1.6rem var(--fonte-titulo); }
+        .aud-selo { font: 500 .8rem var(--fonte-mono); padding: 3px 10px; border-radius: 999px; }
+        .aud-selo.ok { background: color-mix(in srgb, #7fd39c 25%, transparent); color: var(--tinta); }
+        .aud-selo.ruim { background: color-mix(in srgb, #f2a7a0 35%, transparent); color: var(--tinta); }
+        .aud table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .95rem; }
+        .aud th, .aud td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+        .aud th { font: 500 .8rem var(--fonte-mono); color: var(--tinta-suave); }
+        .aud td.ok::before { content: '✓ '; color: #2f8a53; font-weight: 700; }
+        .aud td.nao::before { content: '✗ '; color: #c23b30; font-weight: 700; }
+        [data-tema="escuro"] .aud td.ok::before { color: #7fd39c; } [data-tema="escuro"] .aud td.nao::before { color: #f2a7a0; }
+        .aud code { font-size: .88rem; }
+        .aud-conf { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; font-size: .95rem; }
+        .aud-dup { margin-top: 26px; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, #f2a7a0 18%, transparent); }
+        @media (max-width: 640px) { .aud table, .aud thead, .aud tbody, .aud tr, .aud td, .aud th { display: block; } .aud thead { display: none; } .aud td { border: 0; padding: 2px 0; } .aud tr { border-bottom: 1px solid var(--linha); padding: 8px 0; } }
+    </style>
+</head>
+<body>
+    <!--
+        PÁGINA DO PROFESSOR (oculta): não há link para ela no portal.
+        Os arquivos são lidos só neste navegador; nada é enviado para a internet.
+    -->
+    <main class="aud" id="conteudo">
+        <p class="etiqueta"><span class="etiqueta-salto">auditoria</span><span class="etiqueta-nome">Rádio Comunitária Marajó no ar</span></p>
+        <h1>Conferir os arquivos entregues</h1>
+        <p class="secao-intro">Arraste os arquivos dos alunos para cá (vários de uma vez). Para cada um, a página confere a assinatura gravada dentro do arquivo e corrige os 13 itens com os endereços daquele aluno. Nada sai deste computador.</p>
+
+        <label class="aud-zona" id="aud-zona">
+            <input type="file" id="aud-arquivos" multiple accept=".pka,.pkt">
+            <b>Clique para escolher ou arraste os arquivos aqui</b>
+        </label>
+        <p id="aud-resumo" class="nota-pt" aria-live="polite"></p>
+        <div id="aud-dup"></div>
+        <div class="aud-lista" id="aud-lista"></div>
+    </main>
+
+    <script src="../pka.js?v=2026.11.29d"></script>
+    <script src="../avaliativo.js?v=2026.11.29d"></script>
+    <script>
+    (function () {
+        'use strict';
+        var zona = document.getElementById('aud-zona'), entrada = document.getElementById('aud-arquivos'),
+            lista = document.getElementById('aud-lista'), resumo = document.getElementById('aud-resumo'), dupEl = document.getElementById('aud-dup');
+        var vistos = [];
+        function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+        function bytes(stream) { return new Response(stream).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
+
+        function lerXml(buf) {
+            var z = PKA.abrir(new Uint8Array(buf));
+            return bytes(new Blob([z.subarray(4)]).stream().pipeThrough(new DecompressionStream('deflate'))).then(function (x) { return new TextDecoder().decode(x); });
+        }
+
+        function cartao(nomeArquivo, r) {
+            var c = el('section', 'aud-cartao');
+            var topo = el('div', 'aud-topo');
+            if (r.erro) {
+                topo.appendChild(el('h2', '', nomeArquivo));
+                topo.appendChild(el('span', 'aud-selo ruim', 'inválido'));
+                c.appendChild(topo); c.appendChild(el('p', '', r.erro)); return c;
+            }
+            var quem = r.identidade.pessoas.map(function (p) { return p.nome + ' (' + p.matricula + ')'; }).join(' e ');
+            var integro = r.conferencias.every(function (x) { return x.ok; });
+            topo.appendChild(el('h2', '', quem));
+            topo.appendChild(el('span', 'aud-selo ' + (integro ? 'ok' : 'ruim'), integro ? 'assinatura íntegra' : 'assinatura alterada'));
+            topo.appendChild(el('span', 'aud-nota', r.certos + ' / ' + r.total));
+            c.appendChild(topo);
+            c.appendChild(el('p', 'nota-pt', 'Arquivo: ' + nomeArquivo + ' · ' + (r.identidade.modo === 'dupla' ? 'dupla' : 'individual') + ' · código ' + r.identidade.codigo + ' · estúdio ' + r.parametros.REDE_EST + '/24 · servidor ' + r.parametros.REDE_SRV + '/24'));
+            var ul = el('ul', 'aud-conf');
+            r.conferencias.forEach(function (x) { ul.appendChild(el('li', '', (x.ok ? '✓ ' : '✗ ') + x.texto)); });
+            c.appendChild(ul);
+            var t = el('table'); var th = el('thead'); var tr = el('tr');
+            ['Item', 'Equipamento', 'Esperado', 'No arquivo'].forEach(function (h) { tr.appendChild(el('th', '', h)); });
+            th.appendChild(tr); t.appendChild(th);
+            var tb = el('tbody');
+            r.itens.forEach(function (i) {
+                var linha = el('tr');
+                linha.appendChild(el('td', i.ok ? 'ok' : 'nao', i.item));
+                linha.appendChild(el('td', '', i.dispositivo));
+                var e1 = el('td'); e1.appendChild(el('code', '', i.esperado)); linha.appendChild(e1);
+                var e2 = el('td'); e2.appendChild(el('code', '', i.encontrado)); linha.appendChild(e2);
+                tb.appendChild(linha);
+            });
+            t.appendChild(tb); c.appendChild(t);
+            return c;
+        }
+
+        function processar(arquivos) {
+            var fila = Array.prototype.slice.call(arquivos);
+            resumo.textContent = 'Conferindo ' + fila.length + ' arquivo(s)…';
+            Promise.all(fila.map(function (f) {
+                return f.arrayBuffer().then(lerXml).then(Avaliativo.auditar)
+                    .catch(function () { return { erro: 'Não foi possível abrir: o arquivo não é do Packet Tracer ou está corrompido.' }; })
+                    .then(function (r) { return { nome: f.name, r: r }; });
+            })).then(function (res) {
+                res.forEach(function (x) { lista.appendChild(cartao(x.nome, x.r)); if (!x.r.erro) vistos.push({ arquivo: x.nome, codigo: x.r.identidade.codigo }); });
+                resumo.textContent = vistos.length + ' arquivo(s) conferido(s) nesta sessão.';
+                // o mesmo código em arquivos diferentes = mesmo arquivo entregue mais de uma vez
+                var por = {}; vistos.forEach(function (v) { (por[v.codigo] = por[v.codigo] || []).push(v.arquivo); });
+                dupEl.textContent = '';
+                Object.keys(por).filter(function (k) { return por[k].length > 1; }).forEach(function (k) {
+                    dupEl.appendChild(el('p', 'aud-dup', 'Atenção: o código ' + k + ' aparece em mais de um arquivo (' + por[k].join(', ') + '). É a mesma atividade entregue por pessoas diferentes ou enviada duas vezes.'));
+                });
+            });
+        }
+        entrada.addEventListener('change', function () { processar(entrada.files); entrada.value = ''; });
+        ['dragover', 'dragenter'].forEach(function (t) { zona.addEventListener(t, function (e) { e.preventDefault(); zona.classList.add('sobre'); }); });
+        ['dragleave', 'drop'].forEach(function (t) { zona.addEventListener(t, function () { zona.classList.remove('sobre'); }); });
+        zona.addEventListener('drop', function (e) { e.preventDefault(); processar(e.dataTransfer.files); });
+    })();
+    </script>
+</body>
+</html>

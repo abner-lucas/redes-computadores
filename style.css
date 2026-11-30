@@ -1217,3 +1217,26 @@ body { overflow-x: clip; }
 .abertura-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .palco-3d { margin-left: -40px; }
 .abertura .titulo-grande { font-size: clamp(2.6rem, 4.7vw, 4.3rem); }
+
+/* ---------- atividade avaliativa ---------- */
+.av-requisitos { margin: 18px 0 0; padding-left: 1.1em; display: grid; gap: 6px; color: var(--tinta-suave); }
+.av-identificacao::before { content: none !important; }
+.av-modo { display: flex; gap: 8px; flex-wrap: wrap; }
+.av-modo label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--rack-linha); border-radius: 999px; cursor: pointer; font-weight: 700; color: var(--rack-texto); }
+.av-modo label:has(input:checked) { border-color: #7fd6ff; background: rgba(127, 214, 255, .12); }
+.av-pessoa { border: 0; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.av-pessoa legend { font: 500 .78rem var(--fonte-mono); color: var(--rack-suave); margin-bottom: 4px; }
+.av-pessoa label { display: grid; gap: 4px; font-size: .92rem; color: var(--rack-texto); }
+.av-pessoa input { font: 1rem var(--fonte-texto); min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--rack-linha); background: var(--rack-2); color: var(--rack-texto); }
+.av-pessoa input:focus-visible { outline: 3px solid #ffd479; outline-offset: 2px; }
+.av-pessoa[hidden] { display: none; }
+.av-erros { color: #f2a7a0; font-weight: 700; }
+.av-codigo { font-size: .88rem; color: var(--rack-suave); }
+.av-ve { margin-top: 10px; color: var(--tinta-suave); }
+:root[data-calmo="sim"] .av-pacote { display: none; }
+@media (prefers-reduced-motion: reduce) { .av-pacote { display: none; } }
+
+.porta-breve:not([aria-selected="true"]) { opacity: .7; }
+.carimbo { justify-self: start; width: max-content; margin-top: 16px; padding: 6px 16px; border: 3px solid currentColor; border-radius: 8px; color: #c4611f; font: 700 1rem var(--fonte-mono); text-transform: uppercase; letter-spacing: .12em; transform: rotate(-4deg); }
+[data-tema="escuro"] .carimbo { color: #f0a067; }
+@media (max-width: 760px) { .pagina-lab .diagrama-caixa { overflow-x: auto; } .pagina-lab .diagrama-caixa .diagrama-svg { min-width: 680px; } }
