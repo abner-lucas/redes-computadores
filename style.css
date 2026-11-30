@@ -1299,3 +1299,57 @@ body { overflow-x: clip; }
 @keyframes pt-tri2 { 0%, 31% { opacity: 0; } 33%, 100% { opacity: 1; } }
 @keyframes pt-verm { 0%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
 @keyframes pt-verde { 0%, 44% { opacity: 0; } 47%, 100% { opacity: 1; } }
+
+/* ---------- réplicas em SVG das telas do Packet Tracer (atividade avaliativa) ---------- */
+.tela-pt image { outline: none; }
+.tela-pt text { font: 12.5px "Segoe UI", Arial, Helvetica, sans-serif; fill: #111; }
+.tela-pt .alvo-num { font: 700 13px var(--fonte-mono); fill: #08101f; text-anchor: middle; }
+.tela-pt .tp-janela { fill: #f0f0f0; stroke: #8a94a3; }
+.tela-pt .tp-barra-tit { fill: #fff; }
+.tela-pt .tp-tit { font-size: 14px; }
+.tela-pt .tp-ctl { fill: none; stroke: #333; stroke-width: 1.2; }
+.tela-pt .tp-abas { fill: #fff; }
+.tela-pt .tp-aba { font-size: 13px; }
+.tela-pt .tp-aba-sel { fill: #1c3f6e; }
+.tela-pt .tp-lista, .tela-pt .tp-quadro { fill: #fff; stroke: #6b7480; }
+.tela-pt .tp-quadro { fill: #f0f0f0; }
+.tela-pt .tp-item { fill: #fff; stroke: #b9c2cf; }
+.tela-pt .tp-item.sel { fill: #dbe9f9; stroke: #5b8fd0; }
+.tela-pt .tp-item-txt { text-anchor: middle; font-size: 12px; }
+.tela-pt .tp-item-txt.cab { font-weight: 700; }
+.tela-pt .tp-sub { text-anchor: middle; }
+.tela-pt .tp-sub-esq { font-size: 11.5px; fill: #444; }
+.tela-pt .tp-div { stroke: #b9c2cf; }
+.tela-pt .tp-campo { fill: #fff; stroke: #c5ccd6; }
+.tela-pt .tp-campo-txt { font-size: 12.5px; }
+.tela-pt .tp-cinza { fill: #8a929c; }
+.tela-pt .tp-seta { fill: none; stroke: #444; stroke-width: 1.3; }
+.tela-pt .tp-check { fill: #1f6fd1; }
+.tela-pt .tp-check-v { fill: none; stroke: #fff; stroke-width: 2; }
+.tela-pt .tp-check-vazio { fill: #fff; stroke: #666; }
+.tela-pt .tp-radio { fill: #fff; stroke: #666; stroke-width: 1.2; }
+.tela-pt .tp-radio.on { stroke: #1f6fd1; stroke-width: 2; }
+.tela-pt .tp-radio-pt { fill: #1f6fd1; }
+.tela-pt .tp-grupo { fill: none; stroke: #c5ccd6; }
+.tela-pt .tp-botao { fill: #13294b; }
+.tela-pt .tp-botao-txt { fill: #fff; text-anchor: middle; font-size: 12.5px; }
+.tela-pt .tp-painel { fill: #fff; stroke: #8a94a3; }
+.tela-pt .tp-tile { fill: #e9edf1; stroke: #b5bcc5; }
+.tela-pt .tp-rodape { text-anchor: middle; font-size: 12px; }
+.tela-pt .tp-area { fill: #fff; stroke: #8a94a3; }
+.tela-pt .tp-fantasma { fill: rgba(224, 162, 0, .08); stroke: #c2410c; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.tela-pt .tp-nome { text-anchor: middle; font-size: 12px; }
+.tela-pt .tp-menu { fill: #f7f7f7; stroke: #a9b0b9; filter: drop-shadow(1px 2px 2px rgba(0,0,0,.18)); }
+.tela-pt .tp-porta-eth { fill: #f2c230; stroke: #8a6d00; }
+.tela-pt .tp-porta-out { fill: #2f3338; stroke: #111; }
+.tela-pt .tp-desk { fill: #0f2342; }
+.tela-pt .tp-app { fill: #fff; text-anchor: middle; font-size: 12px; }
+.tela-pt .tp-azul { fill: #1414f0; }
+.tela-pt .tp-azul-txt { fill: #fff; font-size: 12.5px; }
+.tela-pt .tp-x { fill: #fff; stroke: #888; }
+.tela-pt .tp-cmd { fill: #000; }
+.tela-pt .tp-mono { font: 12px Consolas, "Courier New", monospace; fill: #f2f2f2; }
+.tela-pt .tp-nota { margin: 6px 0 0; font-size: .92rem; }
+.etapa-alvos:has(.tela-pt) { display: flex; flex-wrap: wrap; gap: 26px 32px; align-items: flex-start; }
+.etapa-alvos .tela-pt { flex: 0 1 auto; max-width: 100%; }
+.tela-pt figcaption { max-width: 600px; }
