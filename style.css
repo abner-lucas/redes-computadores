@@ -1257,3 +1257,45 @@ body { overflow-x: clip; }
 .alvo figcaption b:first-child { color: var(--tinta); }
 .alvo figcaption ol { margin: 6px 0 0; padding-left: 1.3em; display: grid; gap: 2px; }
 .alvo figcaption ol li::marker { color: #e0a200; font-weight: 700; }
+
+/* ---------- diagrama da atividade avaliativa com cara de Packet Tracer ----------
+   Área branca, ícones originais do PT, cabos pretos e triângulos de estado das portas.
+   Um único laço de 12 s: o PC aparece, os cabos são puxados, a porta do roteador liga, um ping vai e volta.
+   Sem animação (modo calmo / movimento reduzido) fica o estado final. */
+.diagrama-pt .pt-area { fill: #fff; }
+.diagrama-pt .pt-barra { fill: #0f3c7a; }
+.diagrama-pt .pt-barra-txt { fill: #fff; font: 600 12px Arial, Helvetica, sans-serif; }
+.diagrama-pt .pt-cabo { stroke: #111; stroke-width: 2; }
+.diagrama-pt .tri-ok, .diagrama-pt .tri-verde { fill: #3cb043; }
+.diagrama-pt .tri-verm, .diagrama-pt .tri-verm-fixo { fill: #e3262a; }
+.diagrama-pt .tri-verm { opacity: 0; }
+.diagrama-pt .pt-nome { font: 12px Arial, Helvetica, sans-serif; fill: #111; text-anchor: middle; }
+.diagrama-pt .pt-porta { font: 10px Arial, Helvetica, sans-serif; fill: #555; text-anchor: middle; }
+.diagrama-pt .pt-nota text { font: 11.5px Arial, Helvetica, sans-serif; fill: #222; }
+.diagrama-pt .pt-dados text { font: 600 12px var(--fonte-mono, monospace); fill: #475569; }
+.diagrama-pt .pt-dados .d-ip, .diagrama-pt .pt-dados .d-est { fill: #c2410c; }
+.diagrama-pt .pt-dados .d-ip-srv, .diagrama-pt .pt-dados .d-srv { fill: #0369a1; }
+.diagrama-pt .pt-novo-aviso { font: 600 11px var(--fonte-mono, monospace); fill: #c2410c; text-anchor: middle; }
+.diagrama-pt .pt-novo image { outline: none; }
+.diagrama-pt .pt-legenda text { font: 11px Arial, Helvetica, sans-serif; fill: #444; }
+.diagrama-pt .pt-ping rect { fill: #fff7d6; stroke: #b7791f; stroke-width: 1.4; }
+.diagrama-pt .pt-ping path { fill: none; stroke: #b7791f; stroke-width: 1.4; }
+.diagrama-pt .pt-ping { opacity: 0; }
+:root[data-calmo="sim"] .diagrama-pt .pt-ping { display: none; }
+@media (prefers-reduced-motion: reduce) { .diagrama-pt .pt-ping { display: none; } }
+
+.js:not([data-calmo="sim"]) .diagrama-pt .pt-novo, .js:not([data-calmo="sim"]) .diagrama-pt .pt-novo-aviso { animation: pt-surge 12s infinite; }
+.js:not([data-calmo="sim"]) .diagrama-pt .pt-cabo.c1 { stroke-dasharray: var(--L); animation: pt-puxa1 12s infinite; }
+.js:not([data-calmo="sim"]) .diagrama-pt .pt-cabo.c2 { stroke-dasharray: var(--L); animation: pt-puxa2 12s infinite; }
+.js:not([data-calmo="sim"]) .diagrama-pt .c1.pt-tri, .js:not([data-calmo="sim"]) .diagrama-pt .pt-porta.c1 { animation: pt-tri1 12s infinite; }
+.js:not([data-calmo="sim"]) .diagrama-pt g.c2.pt-tri, .js:not([data-calmo="sim"]) .diagrama-pt .pt-porta.c2 { animation: pt-tri2 12s infinite; }
+.js:not([data-calmo="sim"]) .diagrama-pt .c2 .tri-verm { animation: pt-verm 12s infinite; }
+.js:not([data-calmo="sim"]) .diagrama-pt .c2 .tri-verde { animation: pt-verde 12s infinite; }
+@media (prefers-reduced-motion: reduce) { .diagrama-pt * { animation: none !important; } }
+@keyframes pt-surge { 0%, 3% { opacity: 0; } 9%, 100% { opacity: 1; } }
+@keyframes pt-puxa1 { 0%, 10% { stroke-dashoffset: var(--L); } 20%, 100% { stroke-dashoffset: 0; } }
+@keyframes pt-puxa2 { 0%, 22% { stroke-dashoffset: var(--L); } 32%, 100% { stroke-dashoffset: 0; } }
+@keyframes pt-tri1 { 0%, 19% { opacity: 0; } 21%, 100% { opacity: 1; } }
+@keyframes pt-tri2 { 0%, 31% { opacity: 0; } 33%, 100% { opacity: 1; } }
+@keyframes pt-verm { 0%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
+@keyframes pt-verde { 0%, 44% { opacity: 0; } 47%, 100% { opacity: 1; } }

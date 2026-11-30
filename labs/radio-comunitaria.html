@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=2026.11.30c">
+    <link rel="stylesheet" href="../style.css?v=2026.11.30e">
 </head>
 <body class="pagina-lab" data-par="marrom">
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -119,44 +119,23 @@
                     <h3>A rede da rádio · Estúdio → Roteador → Servidor</h3>
                     <span id="av-diagrama-sub">Preencha a identificação para ver os seus endereços</span>
                 </div>
-                <svg class="diagrama-svg" viewBox="0 0 920 300" role="img" aria-labelledby="av-diag-desc">
-                    <desc id="av-diag-desc">PC-Estudio (adicionado pelo aluno) ligado à porta FastEthernet0/1 do Switch-Estudio; a porta FastEthernet0/2 do switch se liga à FastEthernet0/1 do Roteador-Radio; a FastEthernet0/0 do roteador se liga ao Switch-Servidor e ao Servidor-Radio.</desc>
-                    <g stroke-width="3" class="cabo-animado">
-                        <line x1="190" y1="150" x2="262" y2="150" stroke="#f0a067"/>
-                        <line x1="358" y1="150" x2="408" y2="150" stroke="#f0a067"/>
-                        <line x1="512" y1="150" x2="562" y2="150" stroke="#7fd6ff"/>
-                        <line x1="658" y1="150" x2="730" y2="150" stroke="#7fd6ff"/>
-                    </g>
-                    <circle r="6" fill="#ffd479" class="av-pacote"><animateMotion dur="5s" repeatCount="indefinite" path="M190 150 H730"/></circle>
-                    <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#e8eef8">
-                        <rect x="20" y="104" width="170" height="92" rx="12" fill="#16213d" stroke="#f0a067" stroke-width="2" stroke-dasharray="7 5"/><text x="105" y="94" text-anchor="middle" fill="#f0a067" font-size="11">você adiciona</text>
-                        <text x="34" y="130" font-weight="700" fill="#fff">PC-Estudio</text>
-                        <text x="34" y="152" fill="#f0a067" data-v="PC_IP">IP · ?</text>
-                        <text x="34" y="172" fill="#a3b3cf" data-v="GW_PC">gateway · ?</text>
-                        <text x="34" y="190" fill="#a3b3cf" data-v="DNS_PC">DNS · ?</text>
-
-                        <rect x="262" y="128" width="96" height="44" rx="8" fill="#111a30" stroke="#7fd39c" stroke-width="1.6"/>
-                        <text x="310" y="155" text-anchor="middle" font-size="11" fill="#fff">Switch-Estudio</text>
-
-                        <rect x="408" y="104" width="104" height="92" rx="12" fill="#111a30" stroke="#ffd479" stroke-width="2"/>
-                        <text x="460" y="128" text-anchor="middle" font-weight="700" fill="#fff">Roteador</text>
-                        <text x="460" y="146" text-anchor="middle" font-weight="700" fill="#fff">-Radio</text>
-                        <text x="404" y="222" text-anchor="end" fill="#f0a067">Fa0/1 · <tspan data-v="RT_EST">?</tspan></text>
-                        <text x="516" y="222" fill="#7fd6ff">Fa0/0 · <tspan data-v="RT_SRV">?</tspan></text>
-
-                        <rect x="562" y="128" width="96" height="44" rx="8" fill="#111a30" stroke="#7fd39c" stroke-width="1.6"/>
-                        <text x="610" y="155" text-anchor="middle" font-size="11" fill="#fff">Switch-Servidor</text>
-
-                        <rect x="730" y="104" width="170" height="92" rx="12" fill="#16213d" stroke="#7fd6ff" stroke-width="2"/>
-                        <text x="744" y="130" font-weight="700" fill="#fff">Servidor-Radio</text>
-                        <text x="744" y="152" fill="#7fd6ff" data-v="SRV_IP">IP · ?</text>
-                        <text x="744" y="172" fill="#a3b3cf" data-v="GW_SRV">gateway · ?</text>
-
-                        <text x="105" y="250" text-anchor="middle" fill="#f0a067">estúdio</text>
-                        <text x="105" y="268" text-anchor="middle" fill="#a3b3cf" data-v="REDE_EST_TXT">rede ?</text>
-                        <text x="815" y="250" text-anchor="middle" fill="#7fd6ff">servidor</text>
-                        <text x="815" y="268" text-anchor="middle" fill="#a3b3cf" data-v="REDE_SRV_TXT">rede ?</text>
-                    </g>
+                <svg class="diagrama-svg diagrama-pt" viewBox="0 0 920 290" role="img" aria-labelledby="av-diag-desc">
+                    <desc id="av-diag-desc">Como a rede aparece no Packet Tracer depois da etapa 1: PC-Estudio (que você adiciona) ligado à porta FastEthernet0/1 do Switch-Estudio; a FastEthernet0/2 do switch se liga à FastEthernet0/1 do Roteador-Radio; a FastEthernet0/0 do roteador se liga à FastEthernet0/1 do Switch-Servidor, e o Servidor-Radio se liga à FastEthernet0/2 desse switch.</desc>
+                    <rect class="pt-area" x="0" y="0" width="920" height="290" rx="10"/>
+                    <rect class="pt-barra" x="0" y="0" width="920" height="26" rx="10"/><rect class="pt-barra" x="0" y="14" width="920" height="12"/>
+                    <text class="pt-barra-txt" x="14" y="18">Logical</text><text class="pt-barra-txt" x="906" y="18" text-anchor="end">Root</text>
+                    <g class="pt-cabos"><line class="pt-cabo c1" x1="95" y1="112" x2="285" y2="112" style="--L:190"/><line class="pt-cabo c2" x1="285" y1="112" x2="490" y2="112" style="--L:205"/><line class="pt-cabo c3" x1="490" y1="112" x2="690" y2="112" style="--L:200"/><line class="pt-cabo c4" x1="860" y1="112" x2="690" y2="112" style="--L:170"/></g>
+                    <g><polygon class="pt-tri tri-ok c1" points="128,116 138,116 133,107"/><polygon class="pt-tri tri-ok c1" points="238,116 248,116 243,107"/><g class="pt-tri c2"><polygon class="tri-verm" points="322,108 332,108 327,117"/><polygon class="tri-verde" points="322,116 332,116 327,107"/></g><g class="pt-tri c2"><polygon class="tri-verm" points="445,108 455,108 450,117"/><polygon class="tri-verde" points="445,116 455,116 450,107"/></g><polygon class="pt-tri tri-ok c3" points="525,116 535,116 530,107"/><polygon class="pt-tri tri-ok c3" points="643,116 653,116 648,107"/><polygon class="pt-tri tri-ok c4" points="823,116 833,116 828,107"/><polygon class="pt-tri tri-ok c4" points="727,116 737,116 732,107"/></g>
+                    <g><text class="pt-porta c1" x="147" y="103">Fa0</text><text class="pt-porta c1" x="229" y="103">Fa0/1</text><text class="pt-porta c2" x="341" y="103">Fa0/2</text><text class="pt-porta c2" x="436" y="103">Fa0/1</text><text class="pt-porta c3" x="544" y="103">Fa0/0</text><text class="pt-porta c3" x="634" y="103">Fa0/1</text><text class="pt-porta c4" x="814" y="103">Fa0</text><text class="pt-porta c4" x="746" y="103">Fa0/2</text></g>
+                    <g><g class="pt-disp pt-novo"><image href="img/av/pt-pc.png?v=2026.11.30e" x="72.5" y="93.3" width="45" height="37.5"/><text class="pt-nome" x="95" y="144.8">PC-Estudio</text></g><g class="pt-disp"><image href="img/av/pt-switch.png?v=2026.11.30e" x="260" y="99.8" width="50" height="24.5"/><text class="pt-nome" x="285" y="138.3">Switch-Estudio</text></g><g class="pt-disp"><image href="img/av/pt-roteador.png?v=2026.11.30e" x="467.5" y="96.5" width="45" height="31"/><text class="pt-nome" x="490" y="141.5">Roteador-Radio</text></g><g class="pt-disp"><image href="img/av/pt-switch.png?v=2026.11.30e" x="665" y="99.8" width="50" height="24.5"/><text class="pt-nome" x="690" y="138.3">Switch-Servidor</text></g><g class="pt-disp"><image href="img/av/pt-servidor.png?v=2026.11.30e" x="844" y="85.8" width="32" height="52.5"/><text class="pt-nome" x="860" y="152.3">Servidor-Radio</text></g></g>
+                    <text class="pt-novo-aviso" x="95" y="82">você adiciona</text>
+                    <g class="pt-nota" transform="translate(205 182)"><text y="0">Estudio da Radio Comunitaria Marajo</text><text y="15" data-v="NOTA_EST">Rede do estudio: ?</text></g>
+                    <g class="pt-nota" transform="translate(905 182)" text-anchor="end"><text y="0">Servidor-Radio</text><text y="15" data-v="NOTA_SRV">Rede do servidor: ?</text></g>
+                    <g class="pt-dados" transform="translate(30 182)"><text y="0" class="d-ip" data-v="PC_IP">IP · ?</text><text y="17" data-v="GW_PC">gateway · ?</text><text y="34" data-v="DNS_PC">DNS · ?</text></g>
+                    <g class="pt-dados" transform="translate(490 182)"><text y="0" text-anchor="middle" class="d-est">Fa0/1 · <tspan data-v="RT_EST">?</tspan></text><text y="17" text-anchor="middle" class="d-srv">Fa0/0 · <tspan data-v="RT_SRV">?</tspan></text></g>
+                    <g class="pt-dados" transform="translate(905 230)" text-anchor="end"><text y="0" class="d-ip-srv" data-v="SRV_IP">IP · ?</text><text y="17" data-v="GW_SRV">gateway · ?</text></g>
+                    <g class="pt-legenda" transform="translate(16 272)"><polygon class="tri-ok" points="0,4 10,4 5,-5"/><text x="16" y="3">porta ligada</text><polygon class="tri-verm-fixo" points="110,-4 120,-4 115,5"/><text x="126" y="3">porta desligada (o cabo do roteador fica assim até a etapa 2)</text></g>
+                    <g class="av-pacote pt-ping"><rect x="-8" y="-6" width="16" height="12" rx="1.5"/><path d="M-8 -6 L0 1 L8 -6"/><animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;0;0" keyTimes="0;0.56;0.74;0.92;1" path="M95 112 L285 112 L490 112 L690 112 L860 112"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.55;0.57;0.91;0.93;1"/></g>
                 </svg>
             </div>
         </section>
@@ -357,6 +336,6 @@
     <script src="../script.js?v=2026.11.30c"></script>
     <script src="pka.js?v=2026.11.30c"></script>
     <script src="avaliativo.js?v=2026.11.30c"></script>
-    <script src="avaliativo-pagina.js?v=2026.11.30d"></script>
+    <script src="avaliativo-pagina.js?v=2026.11.30e"></script>
 </body>
 </html>

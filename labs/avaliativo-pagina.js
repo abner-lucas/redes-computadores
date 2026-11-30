@@ -19,7 +19,8 @@
         var v = {
             PC_IP: p.PC_IP, SRV_IP: p.SRV_IP, RT_EST: p.RT_EST, RT_SRV: p.RT_SRV,
             GW_PC: 'gateway · ' + p.RT_EST, DNS_PC: 'DNS · ' + p.SRV_IP, GW_SRV: 'gateway · ' + p.RT_SRV,
-            REDE_EST_TXT: 'rede ' + p.REDE_EST + '/24', REDE_SRV_TXT: 'rede ' + p.REDE_SRV + '/24'
+            REDE_EST_TXT: 'rede ' + p.REDE_EST + '/24', REDE_SRV_TXT: 'rede ' + p.REDE_SRV + '/24',
+            NOTA_EST: 'Rede do estudio: ' + p.REDE_EST + '/24', NOTA_SRV: 'Rede do servidor: ' + p.REDE_SRV + '/24'
         };
         document.querySelectorAll('[data-v]').forEach(function (el) {
             var k = el.dataset.v; if (!(k in v)) return;
