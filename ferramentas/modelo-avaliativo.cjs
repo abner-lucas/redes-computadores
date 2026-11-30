@@ -21,6 +21,8 @@ troca('Roteador-Central', 'Roteador-Radio');
 troca('PC-Cliente', 'PC-Estudio');
 troca('Servidor-Web', 'Servidor-Radio');
 xml = xml.replace(/>Switch0</g, '>Switch-Estudio<').replace(/>Switch1</g, '>Switch-Servidor<');
+// itens de ligação do gabarito levam o nome do vizinho ("Link to Switch0")
+xml = xml.replace(/Link to Switch0\b/g, 'Link to Switch-Estudio').replace(/Link to Switch1\b/g, 'Link to Switch-Servidor');
 
 /* 2. valores do lab 04 viram marcadores (em todo o arquivo) */
 troca('172.33.100.50', '§SRV_IP§');
@@ -70,15 +72,53 @@ editarRede(1, semConfiguracao);
     xml = xml.slice(0, a) + ini + xml.slice(b);
 }
 
+/* 3b. sem nuvem: tudo na área principal, em linha */
+xml = xml.replace(/<DEVCLUSTERID>2-1#1<\/DEVCLUSTERID>/g, '<DEVCLUSTERID>1-1</DEVCLUSTERID>')
+    .replace(/<CLUSTER>\s*<NAME translate="true">Internet<\/NAME>[\s\S]*?<\/CLUSTER>/g, '');
+const POS = { 'PC-Estudio': 120, 'Switch-Estudio': 300, 'Roteador-Radio': 480, 'Switch-Servidor': 660, 'Servidor-Radio': 840 };
+xml = xml.replace(/<DEVICE>[\s\S]*?<\/DEVICE>/g, (d) => {
+    const nome = (d.match(/<NAME[^>]*>([^<]*)/) || [])[1];
+    if (!(nome in POS)) return d;
+    return d.replace(/(<WORKSPACE>\s*<LOGICAL>\s*<X>)[^<]*(<\/X>\s*<Y>)[^<]*(<\/Y>)/, '$1' + POS[nome] + '$2' + 200 + '$3');
+});
+
+/* 3c. arquivo do aluno: sem o PC-Estudio e sem os cabos do estúdio (o aluno adiciona e liga) */
+function semEstudio(rede) {
+    const devs = rede.split('<DEVICE>');
+    let refPc = '', refSw = '', refRt = '';
+    const ficam = [devs[0]];
+    devs.slice(1).forEach((d) => {
+        const nome = (d.match(/<NAME[^>]*>([^<]*)/) || [])[1], ref = (d.match(/<SAVE_REF_ID>([^<]*)/) || [])[1];
+        if (nome === 'Switch-Estudio') refSw = ref;
+        if (nome === 'Roteador-Radio') refRt = ref;
+        if (nome === 'PC-Estudio') { refPc = ref; const fim = d.indexOf('</DEVICE>') + '</DEVICE>'.length; ficam.push(d.slice(fim)); return; }
+        ficam.push('<DEVICE>' + d);
+    });
+    if (!refPc || !refSw || !refRt) throw new Error('equipamentos não encontrados na rede');
+    rede = ficam.join('');
+    const tira = (a, b) => (l) => {
+        const f = (l.match(/<FROM>([^<]*)/) || [])[1], t = (l.match(/<TO>([^<]*)/) || [])[1];
+        return [a, b].includes(f) && [a, b].includes(t) || (a === b && (f === a || t === a));
+    };
+    const sairPc = (l) => new RegExp(refPc).test(l);
+    const sairSwRt = tira(refSw, refRt);
+    rede = rede.replace(/<LINK>[\s\S]*?<\/LINK>/g, (l) => sairPc(l) || sairSwRt(l) ? '' : l);
+    if (rede.includes(refPc)) throw new Error('sobrou referência ao PC-Estudio');
+    return rede;
+}
+editarRede(0, semEstudio);
+editarRede(1, semEstudio);
+
 /* 4. notas na topologia (as 3 redes): só português, com a assinatura */
 xml = xml.replace(/<NOTES>([\s\S]*?)<\/NOTES>/g, (bloco) => {
-    let n = 0;
+    let n = 0, k = 0;
+    bloco = bloco.replace(/<X>[^<]*<\/X>\s*<Y>[^<]*<\/Y>/g, () => (k++ === 0 ? '<X>790</X>\n     <Y>250</Y>' : '<X>60</X>\n     <Y>250</Y>'));
     return bloco.replace(/<TEXT translate="true">[\s\S]*?<\/TEXT>/g, () => (n++ === 0
         ? '<TEXT translate="true">Servidor-Radio\nRede do servidor: §REDE_SRV§/24</TEXT>'
         : '<TEXT translate="true">Estudio da Radio Comunitaria Marajo\nRede do estudio: §REDE_EST§/24\nAtividade de: §ALUNO§</TEXT>'));
 });
 
-/* 5. gabarito: 13 itens, com nomes em português */
+/* 5. gabarito: 15 itens, com nomes em português */
 const ALVOS = [
     ['Roteador-Radio', 'Ports', 'FastEthernet0/0', 'Power', 'Porta ligada (servidor)'],
     ['Roteador-Radio', 'Ports', 'FastEthernet0/0', 'IP Address', 'Endereço IP (servidor)'],
@@ -92,7 +132,9 @@ const ALVOS = [
     ['PC-Estudio', 'Ports', 'FastEthernet0', 'IP Address', 'Endereço IP'],
     ['PC-Estudio', 'Ports', 'FastEthernet0', 'Subnet Mask', 'Máscara de sub-rede'],
     ['PC-Estudio', 'Default Gateway', 'Gateway padrão'],
-    ['PC-Estudio', 'DNS Server', 'Servidor DNS']
+    ['PC-Estudio', 'DNS Server', 'Servidor DNS'],
+    ['PC-Estudio', 'Ports', 'FastEthernet0', 'Link to Switch-Estudio', 'Connects to FastEthernet0/1', 'Cabo até o Switch-Estudio (Fa0/1)'],
+    ['Roteador-Radio', 'Ports', 'FastEthernet0/1', 'Link to Switch-Estudio', 'Connects to FastEthernet0/2', 'Cabo até o Switch-Estudio (Fa0/2)']
 ];
 const NOMES_PAIS = { 'Network': 'Rede', 'Ports': 'Portas' };
 {
@@ -136,34 +178,41 @@ function pagina(n, titulo, corpo, verif) {
     return '<PAGE translate="true" tabify="0" title=""><![CDATA[<html><head><meta charset="utf-8">' + css + '</head><body>'
         + '<p class="k">IFPA Campus Breves · Redes de Computadores · Atividade avaliativa</p>'
         + '<h1>Rádio Comunitária Marajó no ar</h1>'
-        + '<div class="e">Etapa ' + n + ' de 4 · ' + titulo + '</div>' + corpo
+        + '<div class="e">Etapa ' + n + ' de 5 · ' + titulo + '</div>' + corpo
         + (verif ? '<div class="v"><b>Verificação desta etapa:</b> em <b>Check Results → Assessment Items</b>, confira: ' + verif + '</div>' : '')
         + '<p class="a">Atividade de <b>§ALUNO§</b></p></body></html>]]></PAGE>';
 }
 const PAGINAS = [
-    pagina(1, 'Ligar o roteador às duas redes',
+    pagina(1, 'Montar o estúdio: computador e cabos',
         '<p><b>Dica:</b> marque a caixa <b>Dock</b>, embaixo desta janela, para encaixar as orientações ao lado da rede.</p>'
-        + '<p>O <b>Roteador-Radio</b> liga o estúdio à sala do servidor. Ele fica dentro da nuvem <b>Sala-de-Equipamentos</b>: clique na nuvem para entrar e, depois de configurar, use a seta <b>Back</b> (canto superior direito) para voltar.</p>'
-        + '<p>Clique no <b>Roteador-Radio</b> e abra a aba <b>Config</b>.</p><ol>'
+        + '<p>O estúdio ainda não tem computador nem cabos. Monte assim:</p><ol>'
+        + '<li>No canto inferior esquerdo, clique em <b>End Devices</b>, depois em <b>PC</b>, e clique na área de trabalho, à esquerda do <b>Switch-Estudio</b>.</li>'
+        + '<li>Clique no PC novo → aba <b>Config</b> → em <b>Display Name</b> escreva <code>PC-Estudio</code> (exatamente assim) e feche.</li>'
+        + '<li>Clique em <b>Connections</b> (o raio) → <b>Copper Straight-Through</b> (linha preta contínua).</li>'
+        + '<li>Clique no <b>PC-Estudio</b> → <b>FastEthernet0</b>; depois no <b>Switch-Estudio</b> → <b>FastEthernet0/1</b>.</li>'
+        + '<li>Outro <b>Copper Straight-Through</b>: <b>Switch-Estudio</b> → <b>FastEthernet0/2</b>; depois <b>Roteador-Radio</b> → <b>FastEthernet0/1</b>.</li></ol>',
+        'os 2 itens de cabo (<b>Cabo até o Switch-Estudio</b>).'),
+    pagina(2, 'Ligar o roteador às duas redes',
+        '<p>Clique no <b>Roteador-Radio</b> e abra a aba <b>Config</b>.</p><ol>'
         + '<li>Em <b>INTERFACE</b>, clique em <b>FastEthernet0/1</b> (estúdio): marque <b>Port Status: On</b>, <b>IPv4 Address</b> <code>§RT_EST§</code>, <b>Subnet Mask</b> <code>255.255.255.0</code>.</li>'
         + '<li>Clique em <b>FastEthernet0/0</b> (servidor): marque <b>On</b>, <b>IPv4 Address</b> <code>§RT_SRV§</code>, <b>Subnet Mask</b> <code>255.255.255.0</code>.</li></ol>',
         'os 6 itens do <b>Roteador-Radio</b>.'),
-    pagina(2, 'Endereçar o servidor da rádio',
+    pagina(3, 'Endereçar o servidor da rádio',
         '<p>Clique no <b>Servidor-Radio</b> → aba <b>Desktop</b> → <b>IP Configuration</b>, modo <b>Static</b>:</p><ol>'
         + '<li><b>IPv4 Address</b>: <code>§SRV_IP§</code></li><li><b>Subnet Mask</b>: <code>255.255.255.0</code></li>'
         + '<li><b>Default Gateway</b>: <code>§RT_SRV§</code></li></ol>',
         'os 3 itens do <b>Servidor-Radio</b>.'),
-    pagina(3, 'Endereçar o computador do estúdio',
+    pagina(4, 'Endereçar o computador do estúdio',
         '<p>Clique no <b>PC-Estudio</b> → aba <b>Desktop</b> → <b>IP Configuration</b>, modo <b>Static</b>:</p><ol>'
         + '<li><b>IPv4 Address</b>: <code>§PC_IP§</code></li><li><b>Subnet Mask</b>: <code>255.255.255.0</code></li>'
         + '<li><b>Default Gateway</b>: <code>§RT_EST§</code></li><li><b>DNS Server</b>: <code>§SRV_IP§</code></li></ol>',
-        'os 4 itens do <b>PC-Estudio</b>.'),
-    pagina(4, 'Testar e entregar',
+        'os 4 itens de endereço do <b>PC-Estudio</b>.'),
+    pagina(5, 'Testar e entregar',
         '<ol><li>No <b>PC-Estudio</b>, abra <b>Desktop → Command Prompt</b> e digite <code>ping §SRV_IP§</code>. A primeira resposta pode falhar; as outras devem mostrar <b>Reply from</b>.</li>'
         + '<li>Abra <b>Desktop → Web Browser</b>, digite <code>§SRV_IP§</code> em <b>URL</b> e clique em <b>Go</b>: a página do servidor aparece.</li>'
         + '<li>Clique em <b>Check Results</b>: o total deve chegar a 100%.</li>'
         + '<li>Salve com <b>File → Save</b> e entregue o arquivo como o professor pedir.</li></ol>',
-        'os 13 itens, com 100% de conclusão.')
+        'os 15 itens, com 100% de conclusão.')
 ];
 xml = xml.replace(/<INSTRUCTIONS([^>]*)>[\s\S]*?<\/INSTRUCTIONS>/, (m, at) => '<INSTRUCTIONS' + at + '>' + PAGINAS.join('') + '</INSTRUCTIONS>');
 xml = xml.replace(/<USER_PROFILE>\s*<NAME>[^<]*<\/NAME>\s*<EMAIL>[^<]*<\/EMAIL>\s*<ADDITIONAL_INFO>[^<]*<\/ADDITIONAL_INFO>\s*<\/USER_PROFILE>/g,
@@ -183,10 +232,6 @@ xml = xml.replace(/<USER_NOTES([^>]*)><!\[CDATA\[[\s\S]*?\]\]><\/USER_NOTES>/g, 
 xml = xml.replace(/<CLUSTER>(\s*)<NAME translate="true">Internet<\/NAME>/g, '<CLUSTER>$1<NAME translate="true">Sala-de-Equipamentos</NAME>')
     .replace(/<ID>Internet<\/ID>(\s*)<TEXT translate="true">Internet<\/TEXT>/g, '<ID>Sala-de-Equipamentos</ID>$1<TEXT translate="true">Sala-de-Equipamentos</TEXT>');
 
-// dentro da nuvem, espalha os três equipamentos (no lab 04 os nomes ficavam encavalados)
-for (const [nome, x] of [['Switch-Estudio', 220], ['Roteador-Radio', 460], ['Switch-Servidor', 700]]) {
-    xml = xml.replace(new RegExp('(>' + nome + '<[\\s\\S]*?<WORKSPACE>\\s*<LOGICAL>\\s*<X>)[^<]*(</X>\\s*<Y>)[^<]*(</Y>)', 'g'), '$1' + x + '$2' + 220 + '$3');
-}
 
 // cabeçalho de versão antigo: o Packet Tracer recusa arquivos marcados com versão mais nova que a dele
 xml = xml.replace(/<VERSION>8\.1\.1\.0022<\/VERSION>/g, '<VERSION>7.2.2.0418</VERSION>');

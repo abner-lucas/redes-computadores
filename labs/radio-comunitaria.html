@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=2026.11.30">
+    <link rel="stylesheet" href="../style.css?v=2026.11.30c">
 </head>
 <body class="pagina-lab" data-par="marrom">
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -81,7 +81,7 @@
                     <p class="secao-intro">A rádio comunitária de Breves vai transmitir pela internet. O <b>estúdio</b> e a <b>sala do servidor</b> ficam em redes diferentes, e o <b>roteador</b> precisa ligar as duas. Sua missão: configurar tudo e colocar a página da rádio no ar.</p>
                     <ul class="av-requisitos">
                         <li>Tudo é feito por cliques, sem digitar comandos no roteador.</li>
-                        <li>Cada aluno ou dupla recebe <b>endereços próprios</b>: o arquivo de um colega não serve para você.</li>
+                        <li>Você <b>adiciona o computador e liga os cabos</b> do estúdio, e cada aluno ou dupla recebe <b>endereços próprios</b>: o arquivo de um colega não serve para você.</li>
                         <li>Use o que você praticou nos laboratórios 01 a 05: endereço IP, máscara, gateway, DNS e ping.</li>
                     </ul>
                 </div>
@@ -120,9 +120,7 @@
                     <span id="av-diagrama-sub">Preencha a identificação para ver os seus endereços</span>
                 </div>
                 <svg class="diagrama-svg" viewBox="0 0 920 300" role="img" aria-labelledby="av-diag-desc">
-                    <desc id="av-diag-desc">PC-Estudio ligado ao Switch-Estudio, que se liga à porta FastEthernet0/1 do Roteador-Radio; a porta FastEthernet0/0 do roteador se liga ao Switch-Servidor e ao Servidor-Radio. O roteador e os dois switches ficam dentro da nuvem Sala-de-Equipamentos.</desc>
-                    <rect x="230" y="26" width="460" height="200" rx="18" fill="none" stroke="#3a4e7c" stroke-width="1.5" stroke-dasharray="6 6"/>
-                    <text x="460" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#a3b3cf">nuvem Sala-de-Equipamentos</text>
+                    <desc id="av-diag-desc">PC-Estudio (adicionado pelo aluno) ligado à porta FastEthernet0/1 do Switch-Estudio; a porta FastEthernet0/2 do switch se liga à FastEthernet0/1 do Roteador-Radio; a FastEthernet0/0 do roteador se liga ao Switch-Servidor e ao Servidor-Radio.</desc>
                     <g stroke-width="3" class="cabo-animado">
                         <line x1="190" y1="150" x2="262" y2="150" stroke="#f0a067"/>
                         <line x1="358" y1="150" x2="408" y2="150" stroke="#f0a067"/>
@@ -131,7 +129,7 @@
                     </g>
                     <circle r="6" fill="#ffd479" class="av-pacote"><animateMotion dur="5s" repeatCount="indefinite" path="M190 150 H730"/></circle>
                     <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#e8eef8">
-                        <rect x="20" y="104" width="170" height="92" rx="12" fill="#16213d" stroke="#f0a067" stroke-width="2"/>
+                        <rect x="20" y="104" width="170" height="92" rx="12" fill="#16213d" stroke="#f0a067" stroke-width="2" stroke-dasharray="7 5"/><text x="105" y="94" text-anchor="middle" fill="#f0a067" font-size="11">você adiciona</text>
                         <text x="34" y="130" font-weight="700" fill="#fff">PC-Estudio</text>
                         <text x="34" y="152" fill="#f0a067" data-v="PC_IP">IP · ?</text>
                         <text x="34" y="172" fill="#a3b3cf" data-v="GW_PC">gateway · ?</text>
@@ -174,7 +172,7 @@
             </div>
 
             <div class="progresso-barra-env" aria-live="polite">
-                <div class="progresso-info"><span id="lab-progresso-texto">0 de 4 etapas cumpridas (0%)</span></div>
+                <div class="progresso-info"><span id="lab-progresso-texto">0 de 5 etapas cumpridas (0%)</span></div>
                 <div class="progresso-trilho"><div class="progresso-preenchimento" id="lab-progresso-barra"></div></div>
                 <button type="button" class="botao botao-texto botao-peq" id="lab-progresso-limpar">Reiniciar progresso</button>
             </div>
@@ -182,36 +180,60 @@
             <ol class="roteiro-lista">
                 <li class="etapa-card">
                     <div class="etapa-cabeca">
-                        <label class="etapa-check"><input type="checkbox" data-etapa="1"><span>Ligar o roteador às duas redes</span></label>
+                        <label class="etapa-check"><input type="checkbox" data-etapa="1"><span>Montar o estúdio: computador e cabos</span></label>
                         <span class="etapa-num">Etapa 1</span>
                     </div>
                     <div class="etapa-grade">
                         <div class="etapa-corpo">
+                            <p>O estúdio chega sem computador e sem cabos. Você monta:</p>
                             <ol>
-                                <li>Clique na nuvem <b>Sala-de-Equipamentos</b> para entrar nela.</li>
-                                <li>Clique no <b>Roteador-Radio</b> e abra a aba <b>Config</b>.</li>
-                                <li>Em <b>INTERFACE</b>, clique em <b>FastEthernet0/1</b> (lado do estúdio): marque <b>Port Status: On</b>, digite <b>IPv4 Address</b> <code data-v="RT_EST">?</code> e <b>Subnet Mask</b> <code>255.255.255.0</code>.</li>
-                                <li>Clique em <b>FastEthernet0/0</b> (lado do servidor): marque <b>On</b>, <b>IPv4 Address</b> <code data-v="RT_SRV">?</code> e <b>Subnet Mask</b> <code>255.255.255.0</code>.</li>
-                                <li>Feche a janela e use a seta <b>Back</b> (canto superior direito da área de trabalho) para sair da nuvem.</li>
+                                <li>No painel do canto inferior esquerdo, clique em <b>End Devices</b> e depois em <b>PC</b>. Clique na área de trabalho, à esquerda do <b>Switch-Estudio</b>.</li>
+                                <li>Clique no PC novo → aba <b>Config</b> → em <b>Display Name</b> escreva <code>PC-Estudio</code>, exatamente assim, e feche a janela.</li>
+                                <li>Clique em <b>Connections</b> (o raio) → <b>Copper Straight-Through</b>. Clique no <b>PC-Estudio</b> e escolha <b>FastEthernet0</b>; clique no <b>Switch-Estudio</b> e escolha <b>FastEthernet0/1</b>.</li>
+                                <li>De novo <b>Copper Straight-Through</b>: <b>Switch-Estudio</b> → <b>FastEthernet0/2</b>; depois <b>Roteador-Radio</b> → <b>FastEthernet0/1</b>.</li>
                             </ol>
-                            <p class="av-ve">→ Os triângulos das pontas dos cabos ficam verdes.</p>
+                            <p class="av-ve">→ O cabo do PC fica com triângulos verdes. O cabo do roteador fica vermelho até a etapa 2: é normal, a porta dele ainda está desligada.</p>
                         </div>
-                        <div class="etapa-tela" aria-hidden="true">
-                            <div class="etapa-tela-barra"><span>Roteador-Radio · Config · FastEthernet0/1</span><b>6 itens</b></div>
-                            <svg viewBox="0 0 420 155"><g font-family="IBM Plex Mono, monospace" font-size="11" fill="#e8eef8">
-                                <rect x="14" y="14" width="392" height="128" rx="8" fill="#16213d" stroke="#3a4e7c"/>
-                                <text x="28" y="40">Port Status</text><rect x="330" y="29" width="14" height="14" rx="3" fill="#1d5fa8"/><text x="350" y="40" fill="#7fd39c">On</text>
-                                <text x="28" y="76">IPv4 Address</text><rect x="170" y="62" width="222" height="22" rx="4" fill="#0a1020" stroke="#f0a067"/><text x="178" y="78" fill="#f0a067" data-v="RT_EST">?</text>
-                                <text x="28" y="112">Subnet Mask</text><rect x="170" y="98" width="222" height="22" rx="4" fill="#0a1020" stroke="#3a4e7c"/><text x="178" y="114">255.255.255.0</text>
-                            </g></svg>
+                        <div class="etapa-alvos">
+                            <figure class="alvo">
+                                <svg viewBox="-14 -26 828 155" width="828" height="155" role="img" aria-label="Painel de conexões do Packet Tracer"><image href="../tutorial-packet-tracer/img/conexoes.png?v=2026.11.30c" width="800" height="115"/><g class="alvo-marca" style="--i:0"><circle class="alvo-anel" cx="123" cy="27" r="18"/><circle class="alvo-num-fundo" cx="145" cy="7" r="11"/><text class="alvo-num" x="145" y="11">1</text></g><g class="alvo-marca" style="--i:1"><circle class="alvo-anel" cx="311" cy="22" r="18"/><circle class="alvo-num-fundo" cx="333" cy="2" r="11"/><text class="alvo-num" x="333" y="6">2</text></g></svg>
+                                <figcaption><b>Painel do canto inferior esquerdo · Connections</b><ol><li>Clique no raio (<b>Connections</b>).</li><li>Escolha <b>Copper Straight-Through</b> (linha preta contínua).</li></ol></figcaption>
+                            </figure>
                         </div>
                     </div>
                 </li>
 
                 <li class="etapa-card">
                     <div class="etapa-cabeca">
-                        <label class="etapa-check"><input type="checkbox" data-etapa="2"><span>Endereçar o servidor da rádio</span></label>
+                        <label class="etapa-check"><input type="checkbox" data-etapa="2"><span>Ligar o roteador às duas redes</span></label>
                         <span class="etapa-num">Etapa 2</span>
+                    </div>
+                    <div class="etapa-grade">
+                        <div class="etapa-corpo">
+                            <ol>
+                                <li>Clique no <b>Roteador-Radio</b> e abra a aba <b>Config</b>.</li>
+                                <li>Em <b>INTERFACE</b>, clique em <b>FastEthernet0/1</b> (lado do estúdio): marque <b>Port Status: On</b>, digite <b>IPv4 Address</b> <code data-v="RT_EST">?</code> e <b>Subnet Mask</b> <code>255.255.255.0</code>.</li>
+                                <li>Clique em <b>FastEthernet0/0</b> (lado do servidor): marque <b>On</b>, <b>IPv4 Address</b> <code data-v="RT_SRV">?</code> e <b>Subnet Mask</b> <code>255.255.255.0</code>.</li>
+                            </ol>
+                            <p class="av-ve">→ Os triângulos das pontas dos cabos ficam verdes.</p>
+                        </div>
+                        <div class="etapa-alvos">
+                            <figure class="alvo">
+                                <svg viewBox="-14 -26 228 340" width="228" height="340" role="img" aria-label="Janela do roteador"><image href="img/av/rot-config.png?v=2026.11.30c" width="200" height="300"/><g class="alvo-marca" style="--i:0"><circle class="alvo-anel" cx="115" cy="22" r="18"/><circle class="alvo-num-fundo" cx="137" cy="2" r="11"/><text class="alvo-num" x="137" y="6">1</text></g><g class="alvo-marca" style="--i:1"><circle class="alvo-anel" cx="92" cy="279" r="18"/><circle class="alvo-num-fundo" cx="114" cy="259" r="11"/><text class="alvo-num" x="114" y="263">2</text></g><g class="alvo-marca" style="--i:2"><circle class="alvo-anel" cx="92" cy="257" r="14"/><circle class="alvo-num-fundo" cx="110" cy="241" r="11"/><text class="alvo-num" x="110" y="245">3</text></g></svg>
+                                <figcaption><b>Janela do roteador</b><ol><li>Aba <b>Config</b>.</li><li><b>FastEthernet0/1</b> (estúdio).</li><li>Depois, <b>FastEthernet0/0</b> (servidor).</li></ol></figcaption>
+                            </figure>
+                            <figure class="alvo">
+                                <svg viewBox="-14 -26 693 280" width="693" height="280" role="img" aria-label="Configuração da porta (valores de exemplo)"><image href="img/av/rot-porta.png?v=2026.11.30c" width="665" height="240"/><g class="alvo-marca" style="--i:0"><circle class="alvo-anel" cx="623" cy="46" r="14"/><circle class="alvo-num-fundo" cx="641" cy="30" r="11"/><text class="alvo-num" x="641" y="34">1</text></g><g class="alvo-marca" style="--i:1"><circle class="alvo-anel" cx="480" cy="159" r="18"/><circle class="alvo-num-fundo" cx="502" cy="139" r="11"/><text class="alvo-num" x="502" y="143">2</text></g><g class="alvo-marca" style="--i:2"><circle class="alvo-anel" cx="480" cy="184" r="18"/><circle class="alvo-num-fundo" cx="502" cy="164" r="11"/><text class="alvo-num" x="502" y="168">3</text></g></svg>
+                                <figcaption><b>Configuração da porta (valores de exemplo)</b><ol><li>Marque <b>On</b> em Port Status.</li><li>Digite o <b>IPv4 Address</b>.</li><li>Digite a <b>Subnet Mask</b>.</li></ol></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="etapa-card">
+                    <div class="etapa-cabeca">
+                        <label class="etapa-check"><input type="checkbox" data-etapa="3"><span>Endereçar o servidor da rádio</span></label>
+                        <span class="etapa-num">Etapa 3</span>
                     </div>
                     <div class="etapa-grade">
                         <div class="etapa-corpo">
@@ -223,22 +245,19 @@
                             </ol>
                             <p class="av-ve">→ Não há botão salvar: o valor vale assim que você sai do campo.</p>
                         </div>
-                        <div class="etapa-tela" aria-hidden="true">
-                            <div class="etapa-tela-barra"><span>Servidor-Radio · Desktop · IP Configuration</span><b>3 itens</b></div>
-                            <svg viewBox="0 0 420 155"><g font-family="IBM Plex Mono, monospace" font-size="11" fill="#e8eef8">
-                                <rect x="14" y="14" width="392" height="128" rx="8" fill="#16213d" stroke="#3a4e7c"/>
-                                <text x="28" y="44">IPv4 Address</text><rect x="170" y="30" width="222" height="22" rx="4" fill="#0a1020" stroke="#7fd6ff"/><text x="178" y="46" fill="#7fd6ff" data-v="SRV_IP">?</text>
-                                <text x="28" y="80">Subnet Mask</text><rect x="170" y="66" width="222" height="22" rx="4" fill="#0a1020" stroke="#3a4e7c"/><text x="178" y="82">255.255.255.0</text>
-                                <text x="28" y="116">Default Gateway</text><rect x="170" y="102" width="222" height="22" rx="4" fill="#0a1020" stroke="#7fd6ff"/><text x="178" y="118" fill="#7fd6ff" data-v="RT_SRV">?</text>
-                            </g></svg>
+                        <div class="etapa-alvos">
+                            <figure class="alvo">
+                                <svg viewBox="-14 -26 1028 260" width="1028" height="260" role="img" aria-label="Servidor-Radio · IP Configuration (valores de exemplo)"><image href="img/av/srv-ip.png?v=2026.11.30c" width="1000" height="220"/><g class="alvo-marca" style="--i:0"><circle class="alvo-anel" cx="255" cy="14" r="18"/><circle class="alvo-num-fundo" cx="277" cy="-6" r="11"/><text class="alvo-num" x="277" y="-2">1</text></g><g class="alvo-marca" style="--i:1"><circle class="alvo-anel" cx="662" cy="105" r="13"/><circle class="alvo-num-fundo" cx="679" cy="90" r="11"/><text class="alvo-num" x="679" y="94">2</text></g><g class="alvo-marca" style="--i:2"><circle class="alvo-anel" cx="800" cy="138" r="18"/><circle class="alvo-num-fundo" cx="822" cy="118" r="11"/><text class="alvo-num" x="822" y="122">3</text></g><g class="alvo-marca" style="--i:3"><circle class="alvo-anel" cx="800" cy="169" r="18"/><circle class="alvo-num-fundo" cx="822" cy="149" r="11"/><text class="alvo-num" x="822" y="153">4</text></g><g class="alvo-marca" style="--i:4"><circle class="alvo-anel" cx="800" cy="200" r="18"/><circle class="alvo-num-fundo" cx="822" cy="180" r="11"/><text class="alvo-num" x="822" y="184">5</text></g></svg>
+                                <figcaption><b>Servidor-Radio · IP Configuration (valores de exemplo)</b><ol><li>Aba <b>Desktop</b> → <b>IP Configuration</b>.</li><li>Marque <b>Static</b>.</li><li><b>IPv4 Address</b>.</li><li><b>Subnet Mask</b>.</li><li><b>Default Gateway</b>.</li></ol></figcaption>
+                            </figure>
                         </div>
                     </div>
                 </li>
 
                 <li class="etapa-card">
                     <div class="etapa-cabeca">
-                        <label class="etapa-check"><input type="checkbox" data-etapa="3"><span>Endereçar o computador do estúdio</span></label>
-                        <span class="etapa-num">Etapa 3</span>
+                        <label class="etapa-check"><input type="checkbox" data-etapa="4"><span>Endereçar o computador do estúdio</span></label>
+                        <span class="etapa-num">Etapa 4</span>
                     </div>
                     <div class="etapa-grade">
                         <div class="etapa-corpo">
@@ -250,23 +269,23 @@
                                 <li><b>DNS Server</b>: <code data-v="SRV_IP">?</code> (o servidor da rádio)</li>
                             </ol>
                         </div>
-                        <div class="etapa-tela" aria-hidden="true">
-                            <div class="etapa-tela-barra"><span>PC-Estudio · Desktop · IP Configuration</span><b>4 itens</b></div>
-                            <svg viewBox="0 0 420 155"><g font-family="IBM Plex Mono, monospace" font-size="11" fill="#e8eef8">
-                                <rect x="14" y="10" width="392" height="136" rx="8" fill="#16213d" stroke="#3a4e7c"/>
-                                <text x="28" y="38">IPv4 Address</text><rect x="170" y="24" width="222" height="22" rx="4" fill="#0a1020" stroke="#f0a067"/><text x="178" y="40" fill="#f0a067" data-v="PC_IP">?</text>
-                                <text x="28" y="68">Subnet Mask</text><rect x="170" y="54" width="222" height="22" rx="4" fill="#0a1020" stroke="#3a4e7c"/><text x="178" y="70">255.255.255.0</text>
-                                <text x="28" y="98">Default Gateway</text><rect x="170" y="84" width="222" height="22" rx="4" fill="#0a1020" stroke="#f0a067"/><text x="178" y="100" fill="#f0a067" data-v="RT_EST">?</text>
-                                <text x="28" y="128">DNS Server</text><rect x="170" y="114" width="222" height="22" rx="4" fill="#0a1020" stroke="#7fd6ff"/><text x="178" y="130" fill="#7fd6ff" data-v="SRV_IP">?</text>
-                            </g></svg>
+                        <div class="etapa-alvos">
+                            <figure class="alvo">
+                                <svg viewBox="-14 -26 903 260" width="903" height="260" role="img" aria-label="PC-Estudio · aba Desktop"><image href="img/av/pc-desktop.png?v=2026.11.30c" width="875" height="220"/><g class="alvo-marca" style="--i:0"><circle class="alvo-anel" cx="180" cy="22" r="18"/><circle class="alvo-num-fundo" cx="202" cy="2" r="11"/><text class="alvo-num" x="202" y="6">1</text></g><g class="alvo-marca" style="--i:1"><circle class="alvo-anel" cx="102" cy="103" r="40"/><circle class="alvo-num-fundo" cx="146" cy="61" r="11"/><text class="alvo-num" x="146" y="65">2</text></g></svg>
+                                <figcaption><b>PC-Estudio · aba Desktop</b><ol><li>Aba <b>Desktop</b>.</li><li><b>IP Configuration</b>.</li></ol></figcaption>
+                            </figure>
+                            <figure class="alvo">
+                                <svg viewBox="-14 -26 903 290" width="903" height="290" role="img" aria-label="PC-Estudio · IP Configuration (valores de exemplo)"><image href="img/av/pc-ip.png?v=2026.11.30c" width="875" height="250"/><g class="alvo-marca" style="--i:0"><circle class="alvo-anel" cx="311" cy="100" r="13"/><circle class="alvo-num-fundo" cx="328" cy="85" r="11"/><text class="alvo-num" x="328" y="89">1</text></g><g class="alvo-marca" style="--i:1"><circle class="alvo-anel" cx="570" cy="132" r="18"/><circle class="alvo-num-fundo" cx="592" cy="112" r="11"/><text class="alvo-num" x="592" y="116">2</text></g><g class="alvo-marca" style="--i:2"><circle class="alvo-anel" cx="570" cy="163" r="18"/><circle class="alvo-num-fundo" cx="592" cy="143" r="11"/><text class="alvo-num" x="592" y="147">3</text></g><g class="alvo-marca" style="--i:3"><circle class="alvo-anel" cx="570" cy="194" r="18"/><circle class="alvo-num-fundo" cx="592" cy="174" r="11"/><text class="alvo-num" x="592" y="178">4</text></g><g class="alvo-marca" style="--i:4"><circle class="alvo-anel" cx="570" cy="225" r="18"/><circle class="alvo-num-fundo" cx="592" cy="205" r="11"/><text class="alvo-num" x="592" y="209">5</text></g></svg>
+                                <figcaption><b>PC-Estudio · IP Configuration (valores de exemplo)</b><ol><li>Marque <b>Static</b>.</li><li><b>IPv4 Address</b>.</li><li><b>Subnet Mask</b>.</li><li><b>Default Gateway</b>.</li><li><b>DNS Server</b>.</li></ol></figcaption>
+                            </figure>
                         </div>
                     </div>
                 </li>
 
                 <li class="etapa-card">
                     <div class="etapa-cabeca">
-                        <label class="etapa-check"><input type="checkbox" data-etapa="4"><span>Testar e entregar</span></label>
-                        <span class="etapa-num">Etapa 4</span>
+                        <label class="etapa-check"><input type="checkbox" data-etapa="5"><span>Testar e entregar</span></label>
+                        <span class="etapa-num">Etapa 5</span>
                     </div>
                     <div class="etapa-grade">
                         <div class="etapa-corpo">
@@ -278,16 +297,15 @@
                             </ol>
                             <p class="av-ve">→ Entregue o arquivo que você baixou e salvou. Arquivo de outro colega, mesmo renomeado, continua com o nome dele gravado dentro.</p>
                         </div>
-                        <div class="etapa-tela" aria-hidden="true">
-                            <div class="etapa-tela-barra"><span>PC-Estudio · Command Prompt</span><b>13 itens · 100%</b></div>
-                            <svg viewBox="0 0 420 155"><g font-family="IBM Plex Mono, monospace" font-size="11" fill="#e8eef8">
-                                <rect x="14" y="14" width="392" height="128" rx="8" fill="#050912" stroke="#1c2a48"/>
-                                <text x="28" y="40" fill="#7fd39c">C:\&gt; <tspan fill="#e8eef8">ping </tspan><tspan fill="#e8eef8" data-v="SRV_IP">?</tspan></text>
-                                <text x="28" y="66" fill="#a3b3cf">Request timed out.</text>
-                                <text x="28" y="86">Reply from <tspan data-v="SRV_IP">?</tspan>: bytes=32</text>
-                                <text x="28" y="106">Reply from <tspan data-v="SRV_IP">?</tspan>: bytes=32</text>
-                                <text x="28" y="126" fill="#7fd39c">Lost = 1 (25% loss)</text>
-                            </g></svg>
+                        <div class="etapa-alvos">
+                            <figure class="alvo">
+                                <svg viewBox="-14 -26 903 260" width="903" height="260" role="img" aria-label="PC-Estudio · aba Desktop"><image href="img/av/pc-desktop.png?v=2026.11.30c" width="875" height="220"/><g class="alvo-marca" style="--i:0"><circle class="alvo-anel" cx="587" cy="103" r="40"/><circle class="alvo-num-fundo" cx="631" cy="61" r="11"/><text class="alvo-num" x="631" y="65">1</text></g><g class="alvo-marca" style="--i:1"><circle class="alvo-anel" cx="748" cy="103" r="40"/><circle class="alvo-num-fundo" cx="792" cy="61" r="11"/><text class="alvo-num" x="792" y="65">2</text></g></svg>
+                                <figcaption><b>PC-Estudio · aba Desktop</b><ol><li><b>Command Prompt</b> para o ping.</li><li><b>Web Browser</b> para abrir a página.</li></ol></figcaption>
+                            </figure>
+                            <figure class="alvo">
+                                <svg viewBox="-14 -26 678 70" width="678" height="70" role="img" aria-label="Rodapé da janela de orientações"><image href="img/av/check.png?v=2026.11.30c" width="650" height="30"/><g class="alvo-marca" style="--i:0"><circle class="alvo-anel" cx="64" cy="15" r="14"/><circle class="alvo-num-fundo" cx="82" cy="-1" r="11"/><text class="alvo-num" x="82" y="3">1</text></g><g class="alvo-marca" style="--i:1"><circle class="alvo-anel" cx="169" cy="15" r="16"/><circle class="alvo-num-fundo" cx="189" cy="-3" r="11"/><text class="alvo-num" x="189" y="1">2</text></g><g class="alvo-marca" style="--i:2"><circle class="alvo-anel" cx="624" cy="15" r="14"/><circle class="alvo-num-fundo" cx="642" cy="-1" r="11"/><text class="alvo-num" x="642" y="3">3</text></g></svg>
+                                <figcaption><b>Rodapé da janela de orientações</b><ol><li><b>Dock</b>: encaixa as orientações ao lado da rede.</li><li><b>Check Results</b>: mostra quanto já está certo.</li><li><b>Next</b>: próxima página das orientações.</li></ol></figcaption>
+                            </figure>
                         </div>
                     </div>
                 </li>
@@ -304,7 +322,6 @@
             <div class="tt-problemas">
                 <details><summary>O cabo do roteador continua vermelho</summary><p>A porta está desligada. Abra <b>Config → a porta</b> e marque <b>Port Status: On</b>.</p></details>
                 <details><summary>O ping só dá “Request timed out”</summary><p>Confira no PC o <b>Default Gateway</b> (deve ser o endereço da porta Fa0/1) e no servidor o gateway (o endereço da Fa0/0). As máscaras são todas <code>255.255.255.0</code>.</p></details>
-                <details><summary>Não acho o roteador</summary><p>Ele fica dentro da nuvem <b>Sala-de-Equipamentos</b>. Clique nela para entrar e use <b>Back</b> para voltar.</p></details>
                 <details><summary>Baixei de novo o arquivo</summary><p>Sem problema: com os mesmos nomes e matrículas, os endereços são sempre os mesmos. Só lembre de entregar o arquivo que você configurou e salvou.</p></details>
             </div>
             <p class="nota-pt">Primeira vez no Packet Tracer? Veja o <a href="../tutorial-packet-tracer/">tutorial</a>.</p>
@@ -335,10 +352,10 @@
         <p class="rodape-serigrafia" aria-hidden="true">RC-PORTAL · ATIVIDADE AVALIATIVA · RÁDIO COMUNITÁRIA</p>
     </footer>
 
-    <script src="../logica.js?v=2026.11.30"></script>
-    <script src="../script.js?v=2026.11.30"></script>
-    <script src="pka.js?v=2026.11.30"></script>
-    <script src="avaliativo.js?v=2026.11.30"></script>
-    <script src="avaliativo-pagina.js?v=2026.11.30"></script>
+    <script src="../logica.js?v=2026.11.30c"></script>
+    <script src="../script.js?v=2026.11.30c"></script>
+    <script src="pka.js?v=2026.11.30c"></script>
+    <script src="avaliativo.js?v=2026.11.30c"></script>
+    <script src="avaliativo-pagina.js?v=2026.11.30c"></script>
 </body>
 </html>

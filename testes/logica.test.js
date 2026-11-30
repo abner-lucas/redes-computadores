@@ -158,7 +158,7 @@ test('avaliativo: arquivo gerado tem assinatura válida, gabarito do aluno e com
     const aud = await AV.auditar(xml);
     assert.deepEqual(aud.conferencias.filter(c => !c.ok).map(c => c.texto), []);
     assert.equal(aud.certos, 0);
-    assert.equal(aud.total, 13);
+    assert.equal(aud.total, 15);
     // fraude: trocar o nome no perfil sem refazer o código
     const fraude = xml.replace('<NAME>Ana Souza</NAME>', '<NAME>Outra Pessoa</NAME>').replace('|Ana Souza:2026001', '|Outra Pessoa:2026001');
     const af = await AV.auditar(fraude);

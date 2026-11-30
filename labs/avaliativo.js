@@ -2,7 +2,7 @@
  * avaliativo.js · atividade avaliativa "Rádio Comunitária Marajó no ar"
  * - codigo(): SHA-256 da identificação (modo + nomes + matrículas) → código e parâmetros exclusivos
  * - preencher(): troca os marcadores §…§ do modelo pelos valores do aluno/dupla
- * - auditar(): lê o XML de um arquivo entregue, confere a assinatura e corrige os 13 itens
+ * - auditar(): lê o XML de um arquivo entregue, confere a assinatura e corrige os 15 itens
  * Funciona no navegador (window.Avaliativo) e no Node (require), com crypto.subtle nos dois.
  */
 (function (raiz, fabrica) {
@@ -121,7 +121,20 @@
         var rt = dispositivo(rede, 'Roteador-Radio'), pc = dispositivo(rede, 'PC-Estudio'), sv = dispositivo(rede, 'Servidor-Radio');
         var pr = portas(rt), pp = portas(pc)[0] || '', ps = portas(sv)[0] || '';
         var dnsPc = (pc.match(/<DNS_CLIENT>[\s\S]*?<SERVER_IP>([^<]*)<\/SERVER_IP>/) || [])[1] || campo(pp, 'PORT_DNS');
+        // cabos: "save-ref-id" de cada equipamento → nome; cada ligação vira "A:porta|B:porta"
+        var refs = {};
+        rede.split('<DEVICE>').slice(1).forEach(function (d) {
+            var n = (d.match(/<NAME[^>]*>([^<]*)<\/NAME>/) || [])[1], r = (d.match(/<SAVE_REF_ID>([^<]*)<\/SAVE_REF_ID>/) || [])[1];
+            if (n && r) refs[r] = n;
+        });
+        var cabos = [];
+        (rede.match(/<LINK>[\s\S]*?<\/LINK>/g) || []).forEach(function (l) {
+            var m = l.match(/<FROM>([^<]*)<\/FROM>\s*<PORT>([^<]*)<\/PORT>\s*<TO>([^<]*)<\/TO>\s*<PORT>([^<]*)<\/PORT>/);
+            if (m) cabos.push([(refs[m[1]] || '?') + ':' + m[2], (refs[m[3]] || '?') + ':' + m[4]].sort().join('|'));
+        });
+        function ligado(a, b) { return cabos.indexOf([a, b].sort().join('|')) >= 0; }
         return {
+            cabos: { pcSw: ligado('PC-Estudio:FastEthernet0', 'Switch-Estudio:FastEthernet0/1'), swRt: ligado('Switch-Estudio:FastEthernet0/2', 'Roteador-Radio:FastEthernet0/1') },
             existe: { rt: !!rt, pc: !!pc, sv: !!sv },
             rtSrv: { power: campo(pr[0] || '', 'POWER'), ip: campo(pr[0] || '', 'IP'), mask: campo(pr[0] || '', 'SUBNET') },
             rtEst: { power: campo(pr[1] || '', 'POWER'), ip: campo(pr[1] || '', 'IP'), mask: campo(pr[1] || '', 'SUBNET') },
@@ -133,6 +146,8 @@
     function itens(c, p) {
         var M = p.MASCARA;
         return [
+            ['PC-Estudio', 'Cabo PC-Estudio Fa0 → Switch-Estudio Fa0/1', c.cabos.pcSw, 'ligado', c.existe.pc ? (c.cabos.pcSw ? 'ligado' : 'sem o cabo certo') : 'PC-Estudio não existe'],
+            ['Switch-Estudio', 'Cabo Switch-Estudio Fa0/2 → Roteador-Radio Fa0/1', c.cabos.swRt, 'ligado', c.cabos.swRt ? 'ligado' : 'sem o cabo certo'],
             ['Roteador-Radio', 'FastEthernet0/1 (estúdio) ligada', c.rtEst.power === 'true', 'On', c.rtEst.power === 'true' ? 'On' : 'Off'],
             ['Roteador-Radio', 'FastEthernet0/1 · endereço IP', c.rtEst.ip === p.RT_EST, p.RT_EST, c.rtEst.ip],
             ['Roteador-Radio', 'FastEthernet0/1 · máscara', c.rtEst.mask === M, M, c.rtEst.mask],
