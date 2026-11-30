@@ -5,10 +5,10 @@
 .tt-abertura { max-width: none; padding: 40px var(--sangria) 30px; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 40px; align-items: center; }
 .tt-trilha { font: 500 .85rem var(--fonte-mono); color: var(--tinta-suave); margin-bottom: 14px; }
 .tt-trilha b { color: var(--fibra); font-weight: 500; }
-.tt-percurso { list-style: none; counter-reset: p; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 6px; }
-.tt-percurso li { counter-increment: p; }
-.tt-percurso a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 8px; border-radius: 999px; border: 1.5px solid var(--linha-forte); color: var(--tinta); text-decoration: none; font-weight: 700; font-size: .92rem; }
-.tt-percurso a::before { content: counter(p); font: 500 .75rem var(--fonte-mono); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--fibra); color: var(--fundo); }
+.tt-percurso { list-style: none; counter-reset: p; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 8px 10px; max-width: 560px; }
+.tt-percurso li { counter-increment: p; min-width: 0; }
+.tt-percurso a { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 14px 6px 8px; border-radius: 12px; border: 1.5px solid var(--linha-forte); color: var(--tinta); text-decoration: none; font-weight: 700; font-size: .92rem; line-height: 1.25; }
+.tt-percurso a::before { content: counter(p); flex: none; font: 500 .75rem var(--fonte-mono); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--fibra); color: var(--fundo); }
 .tt-percurso a:hover { border-color: var(--fibra); }
 .tt-abertura-figura { margin: 0 calc(-1 * var(--sangria)) 0 0; }
 .tt-abertura-figura img { width: 100%; height: auto; border-radius: 16px 0 0 16px; box-shadow: var(--sombra); background: #fff; }
@@ -105,6 +105,7 @@ abbr[title]:focus-visible::after, abbr[title]:hover::after { content: attr(title
     .tt-cabos, .tt-glossario { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
+    .tt-percurso { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
     .tt-cabos, .tt-glossario { grid-template-columns: minmax(0, 1fr); }
     .tt-partes div { grid-template-columns: 110px minmax(0, 1fr); }
     .tt-ponto { width: 24px; height: 24px; font-size: .75rem; }
