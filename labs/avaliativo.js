@@ -164,8 +164,8 @@
             var conf = [
                 ['Código da assinatura confere com nomes e matrículas', r.codigo === partes[1]],
                 ['Nome no perfil do Packet Tracer bate com a assinatura', perfilNome === pessoas.map(function (x) { return x.nome; }).join(' e ')],
-                ['Código gravado nas notas da topologia', (xml.match(/<NOTE[\s\S]*?<\/NOTE>/g) || []).some(function (n) { return n.indexOf(r.codigo) >= 0; })],
-                ['Código gravado nas instruções', /<INSTRUCTIONS[\s\S]*?<\/INSTRUCTIONS>/.test(xml) && xml.match(/<INSTRUCTIONS[\s\S]*?<\/INSTRUCTIONS>/)[0].indexOf(r.codigo) >= 0],
+                ['Nome gravado nas notas da topologia', (xml.match(/<NOTE[\s\S]*?<\/NOTE>/g) || []).some(function (n) { return n.indexOf(esc(perfilNome)) >= 0; })],
+                ['Nome gravado nas instruções', /<INSTRUCTIONS[\s\S]*?<\/INSTRUCTIONS>/.test(xml) && xml.match(/<INSTRUCTIONS[\s\S]*?<\/INSTRUCTIONS>/)[0].indexOf(esc(perfilNome)) >= 0],
                 ['Gabarito interno usa a rede deste aluno', gabarito.indexOf('<IP>' + p.PC_IP + '</IP>') >= 0 && gabarito.indexOf('<IP>' + p.SRV_IP + '</IP>') >= 0],
                 ['Comparações usam os valores deste aluno', /<COMPARISONS>[\s\S]*<\/COMPARISONS>/.test(xml) && xml.slice(xml.indexOf('<COMPARISONS>'), xml.indexOf('</COMPARISONS>')).indexOf('nodeValue="' + p.RT_EST + '"') >= 0],
                 ['Activity Wizard travado por senha', /<ACTIVITY [^>]*PASS="[0-9A-F]{32}"/.test(xml) && xml.indexOf('PASS="' + md5('') + '"') < 0]

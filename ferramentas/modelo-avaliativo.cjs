@@ -75,7 +75,7 @@ xml = xml.replace(/<NOTES>([\s\S]*?)<\/NOTES>/g, (bloco) => {
     let n = 0;
     return bloco.replace(/<TEXT translate="true">[\s\S]*?<\/TEXT>/g, () => (n++ === 0
         ? '<TEXT translate="true">Servidor-Radio\nRede do servidor: §REDE_SRV§/24</TEXT>'
-        : '<TEXT translate="true">Estudio da Radio Comunitaria Marajo\nRede do estudio: §REDE_EST§/24\nAtividade de: §ALUNO§\nCodigo: §CODIGO§</TEXT>'));
+        : '<TEXT translate="true">Estudio da Radio Comunitaria Marajo\nRede do estudio: §REDE_EST§/24\nAtividade de: §ALUNO§</TEXT>'));
 });
 
 /* 5. gabarito: 13 itens, com nomes em português */
@@ -138,7 +138,7 @@ function pagina(n, titulo, corpo, verif) {
         + '<h1>Rádio Comunitária Marajó no ar</h1>'
         + '<div class="e">Etapa ' + n + ' de 4 · ' + titulo + '</div>' + corpo
         + (verif ? '<div class="v"><b>Verificação desta etapa:</b> em <b>Check Results → Assessment Items</b>, confira: ' + verif + '</div>' : '')
-        + '<p class="a">Atividade de <b>§ALUNO§</b> · código <b>§CODIGO§</b></p></body></html>]]></PAGE>';
+        + '<p class="a">Atividade de <b>§ALUNO§</b></p></body></html>]]></PAGE>';
 }
 const PAGINAS = [
     pagina(1, 'Ligar o roteador às duas redes',
@@ -195,6 +195,6 @@ xml = xml.replace(/<VERSION>8\.1\.1\.0022<\/VERSION>/g, '<VERSION>7.2.2.0418</VE
 if (/Connect to a Web Server|>Internet</.test(xml)) throw new Error('sobrou texto em inglês do lab 04');
 const sobra = xml.match(/192\.168\.1\.\d+|172\.33\.\d+\.\d+/);
 if (sobra) throw new Error('sobrou endereço do lab 04: ' + sobra[0]);
-['§ALUNO§', '§CODIGO§', '§ASSINATURA§', '§SENHA§', '§REDE_EST§', '§PC_IP§'].forEach((t) => { if (!xml.includes(t)) throw new Error('faltou marcador ' + t); });
+['§ALUNO§', '§ASSINATURA§', '§SENHA§', '§REDE_EST§', '§PC_IP§'].forEach((t) => { if (!xml.includes(t)) throw new Error('faltou marcador ' + t); });
 fs.writeFileSync(destino, zlib.deflateSync(Buffer.from(xml, 'utf8'), { level: 9 }));
 console.log('modelo gerado:', path.relative(raiz, destino), Math.round(fs.statSync(destino).size / 1024) + ' KB');

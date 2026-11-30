@@ -35,7 +35,7 @@
         if (AV.validar(id).length) return;
         AV.codigo(id).then(function (r) {
             mostrarValores(r.parametros);
-            info.textContent = 'Código da sua atividade: ' + r.codigo + '. Ele aparece dentro do arquivo e nas orientações.';
+            info.textContent = 'Os endereços da página já são os seus.';
         });
     }
 
@@ -53,6 +53,14 @@
         }
     } catch (e) { /* sem armazenamento */ }
 
+    // Radio_Marajo_Maria_Teste.pka (dupla: Radio_Marajo_Maria_Teste_e_Joao_Lima.pka)
+    function nomeArquivo(id) {
+        var nomes = id.pessoas.map(function (p) {
+            return AV.limpar(p.nome).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9 ]/g, '').trim().replace(/\s+/g, '_');
+        });
+        return 'Radio_Marajo_' + nomes.join('_e_') + '.pka';
+    }
+
     function bytes(stream) { return new Response(stream).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
 
     form.addEventListener('submit', function (ev) {
@@ -66,7 +74,7 @@
 
         btn.disabled = true; btn.textContent = 'Gerando…';
         var codigo;
-        Promise.all([fetch('./arquivos/avaliativo-modelo.bin?v=2026.11.29d').then(function (r) { if (!r.ok) throw new Error('modelo'); return r.arrayBuffer(); }), AV.codigo(id)])
+        Promise.all([fetch('./arquivos/avaliativo-modelo.bin?v=2026.11.30').then(function (r) { if (!r.ok) throw new Error('modelo'); return r.arrayBuffer(); }), AV.codigo(id)])
             .then(function (res) {
                 codigo = res[1];
                 return bytes(new Blob([res[0]]).stream().pipeThrough(new DecompressionStream('deflate')));
@@ -78,11 +86,11 @@
             .then(function (arquivo) {
                 var a = document.createElement('a');
                 a.href = URL.createObjectURL(new Blob([arquivo], { type: 'application/octet-stream' }));
-                a.download = 'Radio_Marajo_' + codigo.codigo + '.pka';
+                a.download = nomeArquivo(id);
                 document.body.appendChild(a); a.click(); a.remove();
                 setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
                 mostrarValores(codigo.parametros);
-                info.textContent = 'Arquivo gerado. Código da sua atividade: ' + codigo.codigo + '.';
+                info.textContent = 'Arquivo gerado: ' + a.download + '.';
             })
             .catch(function () { erros.hidden = false; erros.textContent = 'Não foi possível gerar o arquivo. Recarregue a página e tente de novo.'; })
             .then(function () { btn.disabled = false; btn.textContent = 'Baixar arquivo'; });
