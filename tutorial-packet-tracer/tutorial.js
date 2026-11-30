@@ -66,7 +66,7 @@
     if (R && R.marcarSiglas) {
         var andar = document.createTreeWalker($('main'), NodeFilter.SHOW_TEXT, {
             acceptNode: function (n) {
-                return n.parentElement.closest('code, pre, kbd, abbr, .tt-terminal, figure, h1, h2, .numero-vazado, script, .tt-glossario, .tt-abas, a')
+                return n.parentElement.closest('code, pre, kbd, abbr, summary, .tt-terminal, figure, h1, h2, .numero-vazado, script, .tt-glossario, .tt-abas, a')
                     ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
             }
         });

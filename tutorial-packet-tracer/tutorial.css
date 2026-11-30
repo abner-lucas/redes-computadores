@@ -79,9 +79,9 @@ img[data-ampliar]:focus-visible { outline: 3px solid var(--foco); outline-offset
 /* problemas e glossário */
 .tt-problemas { display: grid; gap: 0; max-width: 820px; border-top: 1px solid var(--linha); }
 .tt-problemas details { border-bottom: 1px solid var(--linha); }
-.tt-problemas summary { cursor: pointer; padding: 16px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.tt-problemas summary { cursor: pointer; padding: 16px 28px 16px 0; font-weight: 700; list-style: none; position: relative; }
 .tt-problemas summary::-webkit-details-marker { display: none; }
-.tt-problemas summary::after { content: '+'; font-family: var(--fonte-mono); color: var(--fibra); }
+.tt-problemas summary::after { content: '+'; font-family: var(--fonte-mono); color: var(--fibra); position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
 .tt-problemas details[open] summary::after { content: '−'; }
 .tt-problemas p { padding: 0 0 18px; color: var(--tinta-suave); max-width: 70ch; }
 abbr[title] { text-decoration: underline dotted 1.5px; text-underline-offset: 3px; cursor: help; position: relative; }
