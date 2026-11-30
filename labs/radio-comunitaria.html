@@ -188,7 +188,7 @@
                             <p>O estúdio chega sem computador e sem cabos. Você monta:</p>
                             <ol>
                                 <li>No painel do canto inferior esquerdo, clique em <b>End Devices</b> e depois em <b>PC</b>. Clique na área de trabalho, à esquerda do <b>Switch-Estudio</b>.</li>
-                                <li>Clique no PC novo → aba <b>Config</b> → em <b>Display Name</b> escreva <code>PC-Estudio</code>, exatamente assim, e feche a janela.</li>
+                                <li>Clique no PC novo → aba <b>Config</b> → em <b>Display Name</b> apague <b>PC0</b> e escreva <code>PC-Estudio</code>, exatamente assim. Feche a janela.</li>
                                 <li>Clique em <b>Connections</b> (o raio) → <b>Copper Straight-Through</b>. Clique no <b>PC-Estudio</b> e escolha <b>FastEthernet0</b>; clique no <b>Switch-Estudio</b> e escolha <b>FastEthernet0/1</b>.</li>
                                 <li>De novo <b>Copper Straight-Through</b>: <b>Switch-Estudio</b> → <b>FastEthernet0/2</b>; depois <b>Roteador-Radio</b> → <b>FastEthernet0/1</b>.</li>
                             </ol>
@@ -320,6 +320,7 @@
                 <h2 class="titulo-secao" data-palavras>Se algo não funcionar</h2>
             </div>
             <div class="tt-problemas">
+                <details><summary>Liguei o cabo na porta errada</summary><p>A lista de portas só mostra as que estão livres, então a ordem muda depois do primeiro cabo. Clique no <b>X</b> (Delete) da barra de cima, clique no cabo errado para apagá-lo, volte à seta de seleção e ligue de novo. Em <b>Check Results</b>, o item <b>Connects to</b> confirma a porta.</p></details>
                 <details><summary>O cabo do roteador continua vermelho</summary><p>A porta está desligada. Abra <b>Config → a porta</b> e marque <b>Port Status: On</b>.</p></details>
                 <details><summary>O ping só dá “Request timed out”</summary><p>Confira no PC o <b>Default Gateway</b> (deve ser o endereço da porta Fa0/1) e no servidor o gateway (o endereço da Fa0/0). As máscaras são todas <code>255.255.255.0</code>.</p></details>
                 <details><summary>Baixei de novo o arquivo</summary><p>Sem problema: com os mesmos nomes e matrículas, os endereços são sempre os mesmos. Só lembre de entregar o arquivo que você configurou e salvou.</p></details>
@@ -356,6 +357,6 @@
     <script src="../script.js?v=2026.11.30c"></script>
     <script src="pka.js?v=2026.11.30c"></script>
     <script src="avaliativo.js?v=2026.11.30c"></script>
-    <script src="avaliativo-pagina.js?v=2026.11.30c"></script>
+    <script src="avaliativo-pagina.js?v=2026.11.30d"></script>
 </body>
 </html>

@@ -187,11 +187,12 @@ const PAGINAS = [
         '<p><b>Dica:</b> marque a caixa <b>Dock</b>, embaixo desta janela, para encaixar as orientações ao lado da rede.</p>'
         + '<p>O estúdio ainda não tem computador nem cabos. Monte assim:</p><ol>'
         + '<li>No canto inferior esquerdo, clique em <b>End Devices</b>, depois em <b>PC</b>, e clique na área de trabalho, à esquerda do <b>Switch-Estudio</b>.</li>'
-        + '<li>Clique no PC novo → aba <b>Config</b> → em <b>Display Name</b> escreva <code>PC-Estudio</code> (exatamente assim) e feche.</li>'
+        + '<li>Clique no PC novo → aba <b>Config</b> → em <b>Display Name</b> apague <b>PC0</b> e escreva <code>PC-Estudio</code> (exatamente assim). Feche a janela.</li>'
         + '<li>Clique em <b>Connections</b> (o raio) → <b>Copper Straight-Through</b> (linha preta contínua).</li>'
         + '<li>Clique no <b>PC-Estudio</b> → <b>FastEthernet0</b>; depois no <b>Switch-Estudio</b> → <b>FastEthernet0/1</b>.</li>'
-        + '<li>Outro <b>Copper Straight-Through</b>: <b>Switch-Estudio</b> → <b>FastEthernet0/2</b>; depois <b>Roteador-Radio</b> → <b>FastEthernet0/1</b>.</li></ol>',
-        'os 2 itens de cabo (<b>Cabo até o Switch-Estudio</b>).'),
+        + '<li>Outro <b>Copper Straight-Through</b>: <b>Switch-Estudio</b> → <b>FastEthernet0/2</b>; depois <b>Roteador-Radio</b> → <b>FastEthernet0/1</b>.</li></ol>'
+        + '<p><b>Errou a porta?</b> A lista só mostra as portas livres. Clique no <b>X</b> (Delete) da barra de cima, clique no cabo errado para apagá-lo e ligue de novo.</p>',
+        'os 2 itens <b>Link to Switch-Estudio → Connects to</b> (um no PC-Estudio, outro no Roteador-Radio).'),
     pagina(2, 'Ligar o roteador às duas redes',
         '<p>Clique no <b>Roteador-Radio</b> e abra a aba <b>Config</b>.</p><ol>'
         + '<li>Em <b>INTERFACE</b>, clique em <b>FastEthernet0/1</b> (estúdio): marque <b>Port Status: On</b>, <b>IPv4 Address</b> <code>§RT_EST§</code>, <b>Subnet Mask</b> <code>255.255.255.0</code>.</li>'
@@ -232,6 +233,10 @@ xml = xml.replace(/<USER_NOTES([^>]*)><!\[CDATA\[[\s\S]*?\]\]><\/USER_NOTES>/g, 
 xml = xml.replace(/<CLUSTER>(\s*)<NAME translate="true">Internet<\/NAME>/g, '<CLUSTER>$1<NAME translate="true">Sala-de-Equipamentos</NAME>')
     .replace(/<ID>Internet<\/ID>(\s*)<TEXT translate="true">Internet<\/TEXT>/g, '<ID>Sala-de-Equipamentos</ID>$1<TEXT translate="true">Sala-de-Equipamentos</TEXT>');
 
+// travas herdadas do lab 04: o aluno agora cria o PC e liga cabos, então essas ações ficam liberadas
+// (a aba CLI continua travada: a atividade é toda por cliques)
+const LIBERAR = ['Create Devices', 'Remove Devices', 'Move Devices', 'Connect Links', 'Disconnect Links', 'Port_Connect', 'Port_Disconnect', 'Device Move'];
+xml = xml.replace(/<LOCKINGTREE[\s\S]*?<\/LOCKINGTREE>/, (arvore) => arvore.replace(/<NODE on="yes">(\s*<ID>([^<]*)<\/ID>)/g, (t, resto, id) => (LIBERAR.includes(id) ? '<NODE on="no">' + resto : t)));
 
 // cabeçalho de versão antigo: o Packet Tracer recusa arquivos marcados com versão mais nova que a dele
 xml = xml.replace(/<VERSION>8\.1\.1\.0022<\/VERSION>/g, '<VERSION>7.2.2.0418</VERSION>');
