@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=2026.12.01b">
+    <link rel="stylesheet" href="../style.css?v=2026.12.01c">
 </head>
 <body class="pagina-lab" data-par="marrom">
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -137,6 +137,41 @@
                     <g class="pt-legenda" transform="translate(16 272)"><polygon class="tri-ok" points="0,4 10,4 5,-5"/><text x="16" y="3">porta ligada</text><polygon class="tri-verm-fixo" points="110,-4 120,-4 115,5"/><text x="126" y="3">porta desligada (o cabo do roteador fica assim até a etapa 2)</text></g>
                     <g class="av-pacote pt-ping"><rect x="-8" y="-6" width="16" height="12" rx="1.5"/><path d="M-8 -6 L0 1 L8 -6"/><animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;0;0" keyTimes="0;0.56;0.74;0.92;1" path="M95 112 L285 112 L490 112 L690 112 L860 112"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.55;0.57;0.91;0.93;1"/></g>
                 </svg>
+            </div>
+
+            <!-- Ficha-resumo dos endereços exclusivos do aluno (clique para copiar) -->
+            <div class="ficha-resumo" aria-label="Resumo dos seus endereços IP">
+                <div class="ficha-resumo-cab">
+                    <b>Seus endereços exclusivos (clique para copiar)</b>
+                    <small>Preencha seu nome e matrícula acima para liberar os valores</small>
+                </div>
+                <dl class="ficha-saida">
+                    <div><dt>Roteador · Fa0/1 (Estúdio)</dt><dd><button type="button" class="copiar-chip"><span data-v="RT_EST">?</span><small>copiar</small></button></dd></div>
+                    <div><dt>Roteador · Fa0/0 (Servidor)</dt><dd><button type="button" class="copiar-chip"><span data-v="RT_SRV">?</span><small>copiar</small></button></dd></div>
+                    <div><dt>Máscara (todos)</dt><dd><button type="button" class="copiar-chip"><span>255.255.255.0</span><small>copiar</small></button></dd></div>
+                    <div><dt>Servidor-Radio · IPv4</dt><dd><button type="button" class="copiar-chip"><span data-v="SRV_IP">?</span><small>copiar</small></button></dd></div>
+                    <div><dt>PC-Estudio · IPv4</dt><dd><button type="button" class="copiar-chip"><span data-v="PC_IP">?</span><small>copiar</small></button></dd></div>
+                    <div><dt>PC-Estudio · DNS Server</dt><dd><button type="button" class="copiar-chip"><span data-v="SRV_IP">?</span><small>copiar</small></button></dd></div>
+                </dl>
+            </div>
+
+            <!-- Maquete 3D Interativa da Rádio Comunitária Marajó -->
+            <div class="vitrine3d" aria-label="Maquete 3D interativa da rede da rádio">
+                <div class="vitrine3d-topo">
+                    <h3>Maquete 3D · Estúdio ↔ Roteador ↔ Torre do Servidor</h3>
+                    <span>Simule o efeito de ligar o roteador e enviar o ping</span>
+                </div>
+                <div class="v3d" id="v3d">
+                    <canvas id="v3d-canvas"></canvas>
+                    <div class="v3d-status" id="v3d-status" data-estado="off"><i aria-hidden="true"></i><span id="v3d-status-txt">FA0/1 DESLIGADA (VERMELHO)</span></div>
+                    <p class="v3d-fallback" hidden>Seu navegador não ativou WebGL; use o diagrama acima para acompanhar a topologia.</p>
+                </div>
+                <div class="v3d-controles">
+                    <button type="button" class="chip-botao" id="v3d-montar">Ver montagem</button>
+                    <button type="button" class="chip-botao" id="v3d-ligar" aria-pressed="false">Ligar Roteador (Port Status: On)</button>
+                    <button type="button" class="chip-botao chip-ping" id="v3d-ping" aria-pressed="false">Enviar Ping e colocar no ar</button>
+                    <span class="v3d-dica">arraste para girar</span>
+                </div>
             </div>
         </section>
 
@@ -321,6 +356,46 @@
                     </div>
                 </li>
             </ol>
+
+            <!-- Conferência final antes de entregar -->
+            <div class="confere">
+                <h3>Antes de salvar e entregar, confira:</h3>
+                <ul>
+                    <li>O computador adicionado está renomeado exatamente como <b>PC-Estudio</b> (sem acento e com hífen).</li>
+                    <li>Todos os triângulos dos cabos estão <b>verdes</b> (inclusive as duas pontas ligadas ao <b>Roteador-Radio</b>).</li>
+                    <li>O <b>ping</b> no Command Prompt retornou <b>Reply from</b> e a página da rádio abriu no <b>Web Browser</b>.</li>
+                    <li>Em <b>Check Results</b>, o progresso atingiu <b>100%</b>.</li>
+                    <li>Você salvou com <b>File → Save</b> (<kbd>Ctrl</kbd> + <kbd>S</kbd>) no seu próprio arquivo gerado com sua matrícula.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="divisor" aria-hidden="true"></div>
+
+        <!-- Glossário visual em gaveta expansível -->
+        <section class="secao" id="siglas" data-cena>
+            <details class="glossario-gaveta">
+                <summary class="glossario-resumo">
+                    <span class="glossario-resumo-esq">
+                        <span class="glossario-titulo">Glossário visual da atividade</span>
+                        <span class="glossario-sub">Toque em qualquer sigla sublinhada no texto ou abra aqui para consultar os termos por categoria.</span>
+                    </span>
+                    <span class="glossario-botao-abrir">
+                        <span class="txt-abrir">Abrir glossário</span>
+                        <span class="txt-fechar">Fechar</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </span>
+                </summary>
+                <div class="glossario-corpo">
+                    <div class="glossario-filtros" role="group" aria-label="Filtrar termos do glossário">
+                        <button type="button" class="glossario-filtro ativo" data-gfiltro="todos" aria-pressed="true">Todos</button>
+                        <button type="button" class="glossario-filtro" data-gfiltro="equipamentos" aria-pressed="false">Equipamentos e cabos</button>
+                        <button type="button" class="glossario-filtro" data-gfiltro="enderecos" aria-pressed="false">Endereçamento</button>
+                        <button type="button" class="glossario-filtro" data-gfiltro="testes" aria-pressed="false">Testes e entrega</button>
+                    </div>
+                    <div class="glossario-grade" id="lista-siglas-radio" role="list"></div>
+                </div>
+            </details>
         </section>
 
         <div class="divisor" aria-hidden="true"></div>
@@ -364,10 +439,12 @@
         <p class="rodape-serigrafia" aria-hidden="true">RC-PORTAL · ATIVIDADE AVALIATIVA · RÁDIO COMUNITÁRIA</p>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="../logica.js?v=2026.11.30c"></script>
     <script src="../script.js?v=2026.11.30c"></script>
     <script src="pka.js?v=2026.11.30c"></script>
     <script src="avaliativo.js?v=2026.11.30c"></script>
-    <script src="avaliativo-pagina.js?v=2026.12.01"></script>
+    <script src="avaliativo-pagina.js?v=2026.12.01c"></script>
+    <script src="radio-interativo.js?v=2026.12.01c"></script>
 </body>
 </html>

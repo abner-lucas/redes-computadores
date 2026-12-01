@@ -28,6 +28,10 @@
         });
         var sub = document.getElementById('av-diagrama-sub');
         if (sub) sub.textContent = 'Os seus endereços · estúdio ' + p.REDE_EST + ' · servidor ' + p.REDE_SRV;
+        try {
+            var idAtual = identidade();
+            window.dispatchEvent(new CustomEvent('av:identidade', { detail: { parametros: p, identidade: idAtual } }));
+        } catch (e) { /* sem evento */ }
     }
 
     // atualiza os valores da página enquanto o aluno digita (sem baixar nada)
