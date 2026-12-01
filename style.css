@@ -1494,3 +1494,120 @@ body { overflow-x: clip; }
     .ficha-saida > div:last-child { border-bottom: 0 !important; }
     .v3d-dica { margin-left: 0; width: 100%; }
 }
+
+/* =====================================================================
+   Roteiro corrido (todas as páginas de laboratório)
+   Sem caixas: as etapas formam uma linha do tempo; o progresso vira um trilho
+   discreto na lateral (linha fina no topo em telas estreitas). Nada para clicar para avançar.
+   ===================================================================== */
+.progresso-barra-env { position: static; background: none; border: 0; box-shadow: none; padding: 0; margin: 0 0 34px; gap: 14px; }
+.progresso-info span { font-size: .84rem; }
+.progresso-trilho { height: 6px; max-width: 420px; }
+.etapas-nav, .etapa-verificacao, .resumo-verificacao { display: none !important; }
+
+.roteiro-lista { gap: 64px; counter-reset: etapa; }
+.etapa-card { counter-increment: etapa; position: relative; background: none; border: 0; border-radius: 0; padding: 0 0 0 76px; scroll-margin-top: 96px; }
+.etapa-card::before { content: counter(etapa); position: absolute; left: 0; top: -6px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 700 1.3rem var(--fonte-titulo); color: var(--tinta); background: var(--fundo, var(--cartao)); border: 2px solid var(--par, var(--fibra)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--par, var(--fibra)) 12%, transparent); transition: background .3s, border-color .3s, color .3s; z-index: 1; }
+.etapa-card::after { content: ''; position: absolute; left: 25px; top: 56px; bottom: -58px; width: 2px; background: linear-gradient(var(--par, var(--fibra)), color-mix(in srgb, var(--par, var(--fibra)) 10%, transparent)); opacity: .55; }
+.etapa-card:last-child::after { display: none; }
+.etapa-card.concluida { border: 0; }
+.etapa-card.concluida::before { content: '✓'; background: var(--ok); border-color: var(--ok); color: #05150b; }
+.etapa-cabeca { flex-direction: column-reverse; align-items: flex-start; gap: 6px; margin-bottom: 18px; }
+.etapa-num { background: none; border: 0; padding: 0; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+.etapa-check { font-size: clamp(1.35rem, 2.3vw, 1.75rem); line-height: 1.2; gap: 14px; }
+.etapa-check input { width: 24px; height: 24px; }
+.etapa-grade { padding-left: 0; }
+.etapa-corpo { font-size: 1.06rem; line-height: 1.75; }
+.etapa-corpo ol, .etapa-corpo ul { gap: 12px; }
+.etapa-alvos .tela-pt { background: none; border: 0; border-radius: 0; padding: 0; }
+.etapa-alvos:has(.tela-pt) { gap: 34px; margin-top: 26px; }
+
+@supports (animation-timeline: view()) {
+    .js:not([data-calmo="sim"]) .etapa-card { animation: etapa-entra linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .js:not([data-calmo="sim"]) .etapa-alvos .tela-pt { animation: etapa-entra linear both; animation-timeline: view(); animation-range: entry 5% entry 55%; }
+}
+@keyframes etapa-entra { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+/* trilho lateral */
+.trilho-etapas { position: fixed; left: 18px; top: 50%; transform: translate(-12px, -50%); z-index: 40; display: flex; flex-direction: column; gap: 14px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s var(--easing, ease); }
+.trilho-etapas.visivel { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
+.trilho-linha { position: absolute; left: 15px; top: 16px; bottom: 16px; width: 2px; background: var(--linha-forte); border-radius: 2px; }
+.trilho-linha i { position: absolute; inset: 0; background: var(--par, var(--fibra)); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.trilho-etapas a { position: relative; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tinta-suave); }
+.trilho-etapas a b { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 700 .8rem var(--fonte-mono); background: var(--cartao); border: 1.5px solid var(--linha-forte); color: var(--tinta-suave); transition: transform .2s, background .2s, border-color .2s; }
+.trilho-etapas a span { font-size: .82rem; white-space: nowrap; background: var(--cartao); border: 1px solid var(--linha-forte); padding: 4px 10px; border-radius: 8px; opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; pointer-events: none; box-shadow: var(--sombra); }
+.trilho-etapas a:hover span, .trilho-etapas a:focus-visible span { opacity: 1; transform: none; }
+.trilho-etapas a.atual b { transform: scale(1.15); border-color: var(--par, var(--fibra)); color: var(--tinta); }
+.trilho-etapas a.feita b { background: var(--ok); border-color: var(--ok); color: #05150b; }
+.trilho-etapas a.feita b::after { content: '✓'; position: absolute; font-size: 0; }
+@media (max-width: 1279px) {
+    .trilho-etapas { left: 0; right: 0; top: 0; height: 3px; transform: none !important; flex-direction: row; gap: 0; }
+    .trilho-etapas a { display: none; }
+    .trilho-linha { inset: 0; width: auto; height: 3px; border-radius: 0; background: transparent; }
+    .trilho-linha i { transform-origin: left; transform: scaleX(var(--p, 0)); }
+}
+@media (max-width: 760px) {
+    .etapa-card { padding-left: 54px; }
+    .etapa-card::before { width: 40px; height: 40px; font-size: 1.05rem; top: -4px; }
+    .etapa-card::after { left: 19px; top: 44px; }
+    .roteiro-lista { gap: 52px; }
+}
+
+/* elementos do Packet Tracer dentro do texto (o que o aluno procura na tela) */
+.pt-ui, .pt-aba, .pt-btn, .pt-campo, .pt-porta, .pt-chk, .pt-radio { display: inline-flex; align-items: center; gap: .32em; vertical-align: baseline; white-space: nowrap; font-weight: 700; color: var(--tinta); line-height: 1.3; }
+.pt-ui { padding: .06em .5em .06em .22em; border-radius: 7px; background: color-mix(in srgb, var(--tinta) 6%, transparent); border: 1px solid var(--linha-forte); }
+.pt-ui img { width: 1.3em; height: 1.3em; object-fit: contain; border-radius: 3px; }
+.pt-disp img { width: auto; height: 1.15em; }
+.pt-aba { font: 500 .92em "Segoe UI", Arial, sans-serif; color: #111; background: #fff; padding: .1em .6em .05em; border-radius: 4px 4px 0 0; border-bottom: 3px solid #1c3f6e; box-shadow: 0 0 0 1px #c5ccd6 inset; }
+.pt-btn { font: 600 .9em "Segoe UI", Arial, sans-serif; color: #fff; background: #13294b; padding: .12em .8em; border-radius: 999px; }
+.pt-campo { font-weight: 700; }
+.pt-campo::after { content: ""; display: inline-block; width: 1.6em; height: 1em; margin-left: .2em; border: 1px solid #c5ccd6; background: #fff; border-radius: 2px; vertical-align: -.1em; }
+.pt-porta i { width: .95em; height: .72em; border-radius: 2px; background: #f2c230; border: 1px solid #8a6d00; }
+.pt-chk i { width: 1em; height: 1em; border-radius: 3px; background: #1f6fd1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.5l3 3 5-6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/100% no-repeat; }
+.pt-radio i { width: 1em; height: 1em; border-radius: 50%; border: 2px solid #1f6fd1; background: radial-gradient(#1f6fd1 0 32%, #fff 36%); }
+
+/* =====================================================================
+   Abertura realista (laboratório 06): a rede da rádio na vida real
+   ===================================================================== */
+.radio-real { margin: 0; padding: 0; }
+.rr-figura { margin: 0; }
+.rr-quadro { position: relative; overflow: hidden; aspect-ratio: 900 / 333; max-height: 78vh; background: #0a1020; }
+.rr-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rr-camada { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rr-quadro::after { content: ''; position: absolute; inset: auto 0 0; height: 38%; background: linear-gradient(transparent, color-mix(in srgb, var(--fundo, #0a1020) 85%, transparent)); pointer-events: none; }
+.rr-cabo { fill: none; stroke: #7fd6ff; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2 9; opacity: .9; filter: drop-shadow(0 0 3px #7fd6ff); }
+.rr-dado { fill: #fff6c8; filter: drop-shadow(0 0 6px #ffd479); }
+.rr-onda { fill: none; stroke: #ffd479; stroke-width: 2; opacity: .8; }
+.rr-miolo { fill: #ffd479; stroke: #2a1c00; stroke-width: 1; }
+.rr-num { font: 700 10px var(--fonte-mono, monospace); fill: #1a1200; text-anchor: middle; }
+.rr-nome { font: 700 9px var(--fonte-titulo, sans-serif); fill: #fff; paint-order: stroke; stroke: rgba(5, 10, 22, .85); stroke-width: 2.6px; }
+.rr-desc { font: 500 7px var(--fonte-mono, monospace); fill: #d6e4f5; paint-order: stroke; stroke: rgba(5, 10, 22, .85); stroke-width: 2.2px; }
+.rr-selo { position: absolute; left: clamp(14px, 3vw, 40px); top: clamp(12px, 2.4vw, 28px); margin: 0; z-index: 2; font: 600 clamp(.78rem, 1.3vw, .95rem) var(--fonte-titulo); color: #fff; background: rgba(5, 10, 22, .62); backdrop-filter: blur(6px); padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .16); }
+.rr-selo span { font: 500 .78em var(--fonte-mono); color: #ffd479; text-transform: uppercase; letter-spacing: .1em; margin-right: 8px; }
+.rr-legenda { max-width: calc(var(--largura) + 40px); margin: 0 auto; padding: 18px 20px 0; color: var(--tinta-suave); }
+.rr-legenda p { margin: 0 0 10px; color: var(--tinta); font-size: 1.05rem; }
+.rr-legenda ol { margin: 0; padding-left: 1.3em; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: .92rem; }
+.rr-legenda li::marker { color: #e0a200; font-weight: 700; }
+.radio-real + .lab-hero { padding-top: 26px; }
+
+.js:not([data-calmo="sim"]) .rr-foto { animation: rr-chega 1.6s var(--easing, ease) both; }
+.js:not([data-calmo="sim"]) .rr-cabo { animation: rr-fluxo 1.4s linear infinite; }
+.js:not([data-calmo="sim"]) .rr-ponto { animation: rr-surge .6s var(--easing, ease) both; animation-delay: calc(.9s + var(--i) * .25s); }
+.js:not([data-calmo="sim"]) .rr-onda { animation: rr-pulso 2.4s ease-out infinite; animation-delay: calc(var(--i) * .3s); transform-box: fill-box; transform-origin: center; }
+@supports (animation-timeline: scroll()) {
+    .js:not([data-calmo="sim"]) .rr-foto { animation: rr-chega 1.6s var(--easing, ease) both, rr-afasta linear both; animation-timeline: auto, scroll(); animation-range: normal, 0 90vh; }
+}
+@keyframes rr-chega { from { opacity: 0; transform: scale(1.08); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes rr-afasta { to { transform: scale(1.06) translateY(4%); } }
+@keyframes rr-fluxo { to { stroke-dashoffset: -11; } }
+@keyframes rr-surge { from { opacity: 0; transform: translateY(8px); } }
+@keyframes rr-pulso { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+:root[data-calmo="sim"] .rr-dado { display: none; }
+@media (prefers-reduced-motion: reduce) { .rr-dado { display: none; } .rr-foto, .rr-cabo, .rr-ponto, .rr-onda { animation: none !important; } }
+@media (max-width: 760px) {
+    .rr-quadro { aspect-ratio: 2 / 1; }
+    .rr-rotulo { display: none; }
+    .rr-selo { top: auto; bottom: 10px; font-size: .72rem; padding: 5px 10px; }
+    .rr-miolo { r: 12px; }
+    .rr-num { font-size: 13px; }
+}

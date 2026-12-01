@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=2026.12.01c">
+    <link rel="stylesheet" href="../style.css?v=2026.12.01d">
 </head>
 <body class="pagina-lab" data-par="marrom">
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -73,6 +73,26 @@
             O arquivo é montado no navegador a partir de arquivos/avaliativo-modelo.bin (ferramentas/modelo-avaliativo.cjs).
             Os valores marcados com data-v="..." são preenchidos depois da identificação.
         -->
+        <!-- A rádio na vida real: a mesma rede que será montada no Packet Tracer -->
+        <section class="radio-real" aria-labelledby="rr-titulo">
+            <figure class="rr-figura">
+                <div class="rr-quadro">
+                    <img class="rr-foto" src="img/radio-real.webp?v=2026.12.01" srcset="img/radio-real-1000.webp?v=2026.12.01 1000w, img/radio-real.webp?v=2026.12.01 2000w" sizes="100vw" width="2000" height="740" alt="Estúdio de uma rádio comunitária à beira do rio: computador e mesa de som no estúdio, cabos de rede azuis pela parede até a sala de equipamentos, com rack de switches e roteador e um servidor; pela janela, casas de palafita e a torre da antena.">
+                    <svg class="rr-camada" viewBox="0 0 900 333" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <path class="rr-cabo" d="M330 226 C 430 224, 520 222, 548 205 L 553 120 L 556 10 L 612 4 L 676 18 L 688 70"/>
+                        <path class="rr-cabo" d="M736 160 L 736 205"/>
+                        <circle class="rr-dado" r="4.5"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.6;1" calcMode="linear" path="M330 226 C 430 224, 520 222, 548 205 L 553 120 L 556 10 L 612 4 L 676 18 L 688 70"/></circle>
+                        <g class="rr-ponto" style="--i:0" transform="translate(290 196)"><circle class="rr-onda" r="13"/><circle class="rr-miolo" r="9"/><text class="rr-num" y="3.6">1</text><g class="rr-rotulo" text-anchor="start"><text class="rr-nome" x="22" y="-1">PC-Estudio</text><text class="rr-desc" x="22" y="9">o computador do estúdio que você adiciona</text></g></g><g class="rr-ponto" style="--i:1" transform="translate(553 128)"><circle class="rr-onda" r="13"/><circle class="rr-miolo" r="9"/><text class="rr-num" y="3.6">2</text><g class="rr-rotulo" text-anchor="end"><text class="rr-nome" x="-22" y="-1">Cabos de rede</text><text class="rr-desc" x="-22" y="9">Copper Straight-Through ligando estúdio e rack</text></g></g><g class="rr-ponto" style="--i:2" transform="translate(748 104)"><circle class="rr-onda" r="13"/><circle class="rr-miolo" r="9"/><text class="rr-num" y="3.6">3</text><g class="rr-rotulo" text-anchor="end"><text class="rr-nome" x="-22" y="-1">Switches e Roteador-Radio</text><text class="rr-desc" x="-22" y="9">o rack que liga as duas redes</text></g></g><g class="rr-ponto" style="--i:3" transform="translate(736 246)"><circle class="rr-onda" r="13"/><circle class="rr-miolo" r="9"/><text class="rr-num" y="3.6">4</text><g class="rr-rotulo" text-anchor="end"><text class="rr-nome" x="-22" y="-1">Servidor-Radio</text><text class="rr-desc" x="-22" y="9">guarda a página da rádio</text></g></g><g class="rr-ponto" style="--i:4" transform="translate(405 64)"><circle class="rr-onda" r="13"/><circle class="rr-miolo" r="9"/><text class="rr-num" y="3.6">5</text><g class="rr-rotulo" text-anchor="start"><text class="rr-nome" x="22" y="-1">Antena da rádio</text><text class="rr-desc" x="22" y="9">os ouvintes acessam a página do servidor</text></g></g>
+                    </svg>
+                    <p class="rr-selo" id="rr-titulo"><span>na vida real</span> Rádio Comunitária Marajó · Breves</p>
+                </div>
+                <figcaption class="rr-legenda">
+                    <p>É isto que você vai montar no Packet Tracer: cada número da foto vira um equipamento da atividade.</p>
+                    <ol><li><b>PC-Estudio</b> · o computador do estúdio que você adiciona</li><li><b>Cabos de rede</b> · Copper Straight-Through ligando estúdio e rack</li><li><b>Switches e Roteador-Radio</b> · o rack que liga as duas redes</li><li><b>Servidor-Radio</b> · guarda a página da rádio</li><li><b>Antena da rádio</b> · os ouvintes acessam a página do servidor</li></ol>
+                </figcaption>
+            </figure>
+        </section>
+
         <section class="lab-hero">
             <div class="lab-hero-grade">
                 <div>
@@ -201,10 +221,10 @@
                         <div class="etapa-corpo">
                             <p>O estúdio chega sem computador e sem cabos. Você monta:</p>
                             <ol>
-                                <li>No painel do canto inferior esquerdo, clique em <b>End Devices</b> e depois em <b>PC</b>. Clique na área de trabalho, à esquerda do <b>Switch-Estudio</b>.</li>
-                                <li>Clique no PC novo → aba <b>Config</b> → em <b>Display Name</b> apague <b>PC0</b> e escreva <code>PC-Estudio</code>, exatamente assim. Feche a janela.</li>
-                                <li>Clique em <b>Connections</b> (o raio) → <b>Copper Straight-Through</b>. Clique no <b>PC-Estudio</b> e escolha <b>FastEthernet0</b>; clique no <b>Switch-Estudio</b> e escolha <b>FastEthernet0/1</b>.</li>
-                                <li>De novo <b>Copper Straight-Through</b>: <b>Switch-Estudio</b> → <b>FastEthernet0/2</b>; depois <b>Roteador-Radio</b> → <b>FastEthernet0/1</b>.</li>
+                                <li>No painel do canto inferior esquerdo, clique em <span class="pt-ui"><img src="img/av/pt/grupo1.png?v=2026.12.01" alt="" width="20" height="20">End Devices</span> e depois em <span class="pt-ui"><img src="img/av/pt/ArtificialWorkstation.png?v=2026.12.01" alt="" width="20" height="20">PC</span>. Clique na área de trabalho, à esquerda do <span class="pt-ui pt-disp"><img src="img/av/pt-switch.png?v=2026.12.01" alt="" height="18">Switch-Estudio</span>.</li>
+                                <li>Clique no PC novo → aba <span class="pt-aba">Config</span> → em <span class="pt-campo">Display Name</span> apague <b>PC0</b> e escreva <code>PC-Estudio</code>, exatamente assim. Feche a janela.</li>
+                                <li>Clique em <span class="pt-ui"><img src="img/av/pt/grupo3.png?v=2026.12.01" alt="" width="20" height="20">Connections</span> → <span class="pt-ui"><img src="img/av/pt/CopperStraight.png?v=2026.12.01" alt="" width="20" height="20">Copper Straight-Through</span>. Clique no <span class="pt-ui pt-disp"><img src="img/av/pt-pc.png?v=2026.12.01" alt="" height="18">PC-Estudio</span> e escolha <span class="pt-porta"><i aria-hidden="true"></i>FastEthernet0</span>; clique no <span class="pt-ui pt-disp"><img src="img/av/pt-switch.png?v=2026.12.01" alt="" height="18">Switch-Estudio</span> e escolha <span class="pt-porta"><i aria-hidden="true"></i>FastEthernet0/1</span>.</li>
+                                <li>De novo <span class="pt-ui"><img src="img/av/pt/CopperStraight.png?v=2026.12.01" alt="" width="20" height="20">Copper Straight-Through</span>: <span class="pt-ui pt-disp"><img src="img/av/pt-switch.png?v=2026.12.01" alt="" height="18">Switch-Estudio</span> → <span class="pt-porta"><i aria-hidden="true"></i>FastEthernet0/2</span>; depois <span class="pt-ui pt-disp"><img src="img/av/pt-roteador.png?v=2026.12.01" alt="" height="18">Roteador-Radio</span> → <span class="pt-porta"><i aria-hidden="true"></i>FastEthernet0/1</span>.</li>
                             </ol>
                             <p class="av-ve">→ O cabo do PC fica com triângulos verdes. O cabo do roteador fica vermelho até a etapa 2: é normal, a porta dele ainda está desligada.</p>
                         </div>
@@ -249,9 +269,9 @@
                     <div class="etapa-grade">
                         <div class="etapa-corpo">
                             <ol>
-                                <li>Clique no <b>Roteador-Radio</b> e abra a aba <b>Config</b>.</li>
-                                <li>Em <b>INTERFACE</b>, clique em <b>FastEthernet0/1</b> (lado do estúdio): marque <b>Port Status: On</b>, digite <b>IPv4 Address</b> <code data-v="RT_EST">?</code> e <b>Subnet Mask</b> <code>255.255.255.0</code>.</li>
-                                <li>Clique em <b>FastEthernet0/0</b> (lado do servidor): marque <b>On</b>, <b>IPv4 Address</b> <code data-v="RT_SRV">?</code> e <b>Subnet Mask</b> <code>255.255.255.0</code>.</li>
+                                <li>Clique no <span class="pt-ui pt-disp"><img src="img/av/pt-roteador.png?v=2026.12.01" alt="" height="18">Roteador-Radio</span> e abra a aba <span class="pt-aba">Config</span>.</li>
+                                <li>Em <b>INTERFACE</b>, clique em <span class="pt-porta"><i aria-hidden="true"></i>FastEthernet0/1</span> (lado do estúdio): marque Port Status <span class="pt-chk"><i aria-hidden="true"></i>On</span>, digite <span class="pt-campo">IPv4 Address</span> <code data-v="RT_EST">?</code> e <span class="pt-campo">Subnet Mask</span> <code>255.255.255.0</code>.</li>
+                                <li>Clique em <span class="pt-porta"><i aria-hidden="true"></i>FastEthernet0/0</span> (lado do servidor): marque <span class="pt-chk"><i aria-hidden="true"></i>On</span>, <span class="pt-campo">IPv4 Address</span> <code data-v="RT_SRV">?</code> e <span class="pt-campo">Subnet Mask</span> <code>255.255.255.0</code>.</li>
                             </ol>
                             <p class="av-ve">→ Os triângulos das pontas dos cabos ficam verdes.</p>
                         </div>
@@ -272,10 +292,10 @@
                     <div class="etapa-grade">
                         <div class="etapa-corpo">
                             <ol>
-                                <li>Clique no <b>Servidor-Radio</b> → aba <b>Desktop</b> → <b>IP Configuration</b>, com <b>Static</b> marcado.</li>
-                                <li><b>IPv4 Address</b>: <code data-v="SRV_IP">?</code></li>
-                                <li><b>Subnet Mask</b>: <code>255.255.255.0</code></li>
-                                <li><b>Default Gateway</b>: <code data-v="RT_SRV">?</code> (a porta do roteador do lado do servidor)</li>
+                                <li>Clique no <span class="pt-ui pt-disp"><img src="img/av/pt-servidor.png?v=2026.12.01" alt="" height="18">Servidor-Radio</span> → aba <span class="pt-aba">Desktop</span> → <span class="pt-ui"><img src="img/av/pt/ipconfig.png?v=2026.12.01" alt="" width="20" height="20">IP Configuration</span>, com <span class="pt-radio"><i aria-hidden="true"></i>Static</span> marcado.</li>
+                                <li><span class="pt-campo">IPv4 Address</span>: <code data-v="SRV_IP">?</code></li>
+                                <li><span class="pt-campo">Subnet Mask</span>: <code>255.255.255.0</code></li>
+                                <li><span class="pt-campo">Default Gateway</span>: <code data-v="RT_SRV">?</code> (a porta do roteador do lado do servidor)</li>
                             </ol>
                             <p class="av-ve">→ Não há botão salvar: o valor vale assim que você sai do campo.</p>
                         </div>
@@ -300,11 +320,11 @@
                     <div class="etapa-grade">
                         <div class="etapa-corpo">
                             <ol>
-                                <li>Clique no <b>PC-Estudio</b> → aba <b>Desktop</b> → <b>IP Configuration</b>, com <b>Static</b> marcado.</li>
-                                <li><b>IPv4 Address</b>: <code data-v="PC_IP">?</code></li>
-                                <li><b>Subnet Mask</b>: <code>255.255.255.0</code></li>
-                                <li><b>Default Gateway</b>: <code data-v="RT_EST">?</code> (a porta do roteador do lado do estúdio)</li>
-                                <li><b>DNS Server</b>: <code data-v="SRV_IP">?</code> (o servidor da rádio)</li>
+                                <li>Clique no <span class="pt-ui pt-disp"><img src="img/av/pt-pc.png?v=2026.12.01" alt="" height="18">PC-Estudio</span> → aba <span class="pt-aba">Desktop</span> → <span class="pt-ui"><img src="img/av/pt/ipconfig.png?v=2026.12.01" alt="" width="20" height="20">IP Configuration</span>, com <span class="pt-radio"><i aria-hidden="true"></i>Static</span> marcado.</li>
+                                <li><span class="pt-campo">IPv4 Address</span>: <code data-v="PC_IP">?</code></li>
+                                <li><span class="pt-campo">Subnet Mask</span>: <code>255.255.255.0</code></li>
+                                <li><span class="pt-campo">Default Gateway</span>: <code data-v="RT_EST">?</code> (a porta do roteador do lado do estúdio)</li>
+                                <li><span class="pt-campo">DNS Server</span>: <code data-v="SRV_IP">?</code> (o servidor da rádio)</li>
                             </ol>
                         </div>
                         <div class="etapa-alvos">
@@ -328,9 +348,9 @@
                     <div class="etapa-grade">
                         <div class="etapa-corpo">
                             <ol>
-                                <li>No <b>PC-Estudio</b>, abra <b>Desktop → Command Prompt</b> e digite <code>ping <span data-v="SRV_IP">?</span></code>. A primeira resposta pode falhar; as outras mostram <b>Reply from</b>.</li>
-                                <li>Abra <b>Desktop → Web Browser</b>, digite <code data-v="SRV_IP">?</code> no campo <b>URL</b> e clique em <b>Go</b>: a página do servidor aparece.</li>
-                                <li>Na janela de orientações, clique em <b>Check Results</b>. O total deve chegar a 100%.</li>
+                                <li>No <span class="pt-ui pt-disp"><img src="img/av/pt-pc.png?v=2026.12.01" alt="" height="18">PC-Estudio</span>, abra <span class="pt-aba">Desktop</span> → <span class="pt-ui"><img src="img/av/pt/cmdprompt.png?v=2026.12.01" alt="" width="20" height="20">Command Prompt</span> e digite <code>ping <span data-v="SRV_IP">?</span></code>. A primeira resposta pode falhar; as outras mostram <b>Reply from</b>.</li>
+                                <li>Abra <span class="pt-aba">Desktop</span> → <span class="pt-ui"><img src="img/av/pt/browser.png?v=2026.12.01" alt="" width="20" height="20">Web Browser</span>, digite <code data-v="SRV_IP">?</code> no campo <span class="pt-campo">URL</span> e clique em <span class="pt-btn">Go</span>: a página do servidor aparece.</li>
+                                <li>Na janela de orientações, clique em <span class="pt-btn">Check Results</span>. O total deve chegar a 100%.</li>
                                 <li>Salve com <b>File → Save</b> (<kbd>Ctrl</kbd> + <kbd>S</kbd>) e entregue o arquivo na Sala de Aula.</li>
                             </ol>
                             <p class="av-ve">→ Entregue o arquivo que você baixou e salvou. Arquivo de outro colega, mesmo renomeado, continua com o nome dele gravado dentro.</p>
@@ -361,10 +381,10 @@
             <div class="confere">
                 <h3>Antes de salvar e entregar, confira:</h3>
                 <ul>
-                    <li>O computador adicionado está renomeado exatamente como <b>PC-Estudio</b> (sem acento e com hífen).</li>
-                    <li>Todos os triângulos dos cabos estão <b>verdes</b> (inclusive as duas pontas ligadas ao <b>Roteador-Radio</b>).</li>
+                    <li>O computador adicionado está renomeado exatamente como <span class="pt-ui pt-disp"><img src="img/av/pt-pc.png?v=2026.12.01" alt="" height="18">PC-Estudio</span> (sem acento e com hífen).</li>
+                    <li>Todos os triângulos dos cabos estão <b>verdes</b> (inclusive as duas pontas ligadas ao <span class="pt-ui pt-disp"><img src="img/av/pt-roteador.png?v=2026.12.01" alt="" height="18">Roteador-Radio</span>).</li>
                     <li>O <b>ping</b> no Command Prompt retornou <b>Reply from</b> e a página da rádio abriu no <b>Web Browser</b>.</li>
-                    <li>Em <b>Check Results</b>, o progresso atingiu <b>100%</b>.</li>
+                    <li>Em <span class="pt-btn">Check Results</span>, o progresso atingiu <b>100%</b>.</li>
                     <li>Você salvou com <b>File → Save</b> (<kbd>Ctrl</kbd> + <kbd>S</kbd>) no seu próprio arquivo gerado com sua matrícula.</li>
                 </ul>
             </div>
@@ -406,9 +426,9 @@
                 <h2 class="titulo-secao" data-palavras>Se algo não funcionar</h2>
             </div>
             <div class="tt-problemas">
-                <details><summary>Liguei o cabo na porta errada</summary><p>A lista de portas só mostra as que estão livres, então a ordem muda depois do primeiro cabo. Clique no <b>X</b> (Delete) da barra de cima, clique no cabo errado para apagá-lo, volte à seta de seleção e ligue de novo. Em <b>Check Results</b>, o item <b>Connects to</b> confirma a porta.</p></details>
-                <details><summary>O cabo do roteador continua vermelho</summary><p>A porta está desligada. Abra <b>Config → a porta</b> e marque <b>Port Status: On</b>.</p></details>
-                <details><summary>O ping só dá “Request timed out”</summary><p>Confira no PC o <b>Default Gateway</b> (deve ser o endereço da porta Fa0/1) e no servidor o gateway (o endereço da Fa0/0). As máscaras são todas <code>255.255.255.0</code>.</p></details>
+                <details><summary>Liguei o cabo na porta errada</summary><p>A lista de portas só mostra as que estão livres, então a ordem muda depois do primeiro cabo. Clique no <span class="pt-ui"><img src="img/av/pt/apagar.png?v=2026.12.01" alt="" width="20" height="20">Delete</span> da barra de cima, clique no cabo errado para apagá-lo, volte à seta de seleção e ligue de novo. Em <span class="pt-btn">Check Results</span>, o item <b>Connects to</b> confirma a porta.</p></details>
+                <details><summary>O cabo do roteador continua vermelho</summary><p>A porta está desligada. Abra <b>Config → a porta</b> e marque Port Status <span class="pt-chk"><i aria-hidden="true"></i>On</span>.</p></details>
+                <details><summary>O ping só dá “Request timed out”</summary><p>Confira no PC o <span class="pt-campo">Default Gateway</span> (deve ser o endereço da porta Fa0/1) e no servidor o gateway (o endereço da Fa0/0). As máscaras são todas <code>255.255.255.0</code>.</p></details>
                 <details><summary>Baixei de novo o arquivo</summary><p>Sem problema: com os mesmos nomes e matrículas, os endereços são sempre os mesmos. Só lembre de entregar o arquivo que você configurou e salvou.</p></details>
             </div>
             <p class="nota-pt">Primeira vez no Packet Tracer? Veja o <a href="../tutorial-packet-tracer/">tutorial</a>.</p>
@@ -441,10 +461,10 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="../logica.js?v=2026.11.30c"></script>
-    <script src="../script.js?v=2026.11.30c"></script>
+    <script src="../script.js?v=2026.12.01d"></script>
     <script src="pka.js?v=2026.11.30c"></script>
     <script src="avaliativo.js?v=2026.11.30c"></script>
-    <script src="avaliativo-pagina.js?v=2026.12.01c"></script>
+    <script src="avaliativo-pagina.js?v=2026.12.01d"></script>
     <script src="radio-interativo.js?v=2026.12.01c"></script>
 </body>
 </html>

@@ -685,7 +685,9 @@
         });
     })();
 
-    /* ---------- subpáginas de laboratório: navegador passo a passo + verificação detalhada ---------- */
+    /* ---------- subpáginas de laboratório: roteiro corrido + trilho de progresso discreto ----------
+       Todas as etapas ficam à vista (nada de clicar para avançar). O trilho fixo na lateral (ou uma linha
+       fina no celular) mostra onde o aluno está e o que já marcou; só aparece enquanto o roteiro está na tela. */
     (function () {
         var roteiro = $('[data-roteiro]');
         if (!roteiro) return;
@@ -696,148 +698,56 @@
         var salvos = {};
         try { salvos = JSON.parse(localStorage.getItem(chave) || '{}'); } catch (e) { salvos = {}; }
 
-        var etapaAtiva = 0; // índice 0..cards.length-1, ou -1 para 'todas'
-        var listaEl = $('.roteiro-lista', roteiro);
+        cards.forEach(function (c, i) { if (!c.id) c.id = 'etapa-' + (i + 1); });
 
-        // Cria barra de navegação de etapas e painel de diagnóstico (cumprido vs pendente)
-        var navEl = document.createElement('div');
-        navEl.className = 'etapas-nav';
-        navEl.setAttribute('role', 'tablist');
-        navEl.setAttribute('aria-label', 'Navegar pelas etapas do laboratório');
-
-        var pilulas = cards.map(function (card, idx) {
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'etapa-pilula';
-            b.setAttribute('role', 'tab');
-            b.textContent = 'Etapa ' + (idx + 1);
-            b.addEventListener('click', function () { irPara(idx); });
-            navEl.appendChild(b);
-            return b;
-        });
-
-        var bTodas = document.createElement('button');
-        bTodas.type = 'button';
-        bTodas.className = 'etapa-pilula';
-        bTodas.setAttribute('role', 'tab');
-        bTodas.textContent = 'Ver todas (' + cards.length + ')';
-        bTodas.addEventListener('click', function () { irPara(-1); });
-        navEl.appendChild(bTodas);
-
-        if (listaEl) listaEl.parentNode.insertBefore(navEl, listaEl);
-
-        // Adiciona rodapé de ação e avanço dentro de cada card de etapa
-        cards.forEach(function (card, idx) {
-            var chk = $('input[type="checkbox"][data-etapa]', card);
-            var numPts = $('.etapa-num', card) ? $('.etapa-num', card).textContent : ('Etapa ' + (idx + 1));
-            var verif = document.createElement('div');
-            verif.className = 'etapa-verificacao';
-
-            var statusSpan = document.createElement('span');
-            statusSpan.className = 'etapa-verificacao-txt';
-
-            var acoes = document.createElement('div');
-            acoes.className = 'etapa-acoes';
-
-            if (idx > 0) {
-                var bAnt = document.createElement('button');
-                bAnt.type = 'button';
-                bAnt.className = 'botao botao-linha botao-peq';
-                bAnt.textContent = '← Etapa anterior';
-                bAnt.addEventListener('click', function () { irPara(idx - 1); });
-                acoes.appendChild(bAnt);
-            }
-
-            var bMarcar = document.createElement('button');
-            bMarcar.type = 'button';
-            bMarcar.className = 'botao botao-cheio botao-peq';
-            bMarcar.addEventListener('click', function () {
-                if (chk) {
-                    chk.checked = true;
-                    atualizar();
-                }
-                if (idx < cards.length - 1) irPara(idx + 1);
-            });
-            acoes.appendChild(bMarcar);
-
-            verif.appendChild(statusSpan);
-            verif.appendChild(acoes);
-            card.appendChild(verif);
-            card._statusSpan = statusSpan;
-            card._bMarcar = bMarcar;
-            card._numPts = numPts;
-        });
-
-        // Cria painel de verificação geral (o que foi e o que não foi cumprido em detalhes)
-        var resumoEl = document.createElement('div');
-        resumoEl.className = 'resumo-verificacao';
-        resumoEl.innerHTML = '<h3><span>Diagnóstico de Verificação das Etapas</span><small id="resumo-contador" style="font-family:var(--fonte-mono);font-size:.82rem;color:var(--tinta-suave)"></small></h3><ul class="resumo-itens" id="resumo-itens"></ul>';
-        if (listaEl) listaEl.parentNode.appendChild(resumoEl);
-        var resumoLista = $('#resumo-itens', resumoEl);
-        var resumoContador = $('#resumo-contador', resumoEl);
-
-        function irPara(idx) {
-            etapaAtiva = idx;
-            cards.forEach(function (c, i) {
-                c.hidden = !(etapaAtiva === -1 || etapaAtiva === i);
-            });
-            pilulas.forEach(function (p, i) {
-                p.setAttribute('aria-selected', String(etapaAtiva === i));
-            });
-            bTodas.setAttribute('aria-selected', String(etapaAtiva === -1));
-        }
+        var trilho = document.createElement('nav');
+        trilho.className = 'trilho-etapas';
+        trilho.setAttribute('aria-label', 'Etapas do roteiro');
+        trilho.innerHTML = '<span class="trilho-linha" aria-hidden="true"><i></i></span>' + cards.map(function (c, i) {
+            var t = $('.etapa-check span', c);
+            return '<a href="#' + c.id + '"><b>' + (i + 1) + '</b><span>' + (t ? t.textContent : 'Etapa ' + (i + 1)) + '</span></a>';
+        }).join('');
+        document.body.appendChild(trilho);
+        var pontos = $$('a', trilho);
 
         function atualizar() {
             var feitos = 0;
-            var htmlResumo = [];
             checks.forEach(function (c, i) {
-                var card = cards[i];
-                var tituloEtapa = $('span', c.parentNode) ? $('span', c.parentNode).textContent : ('Etapa ' + (i + 1));
-                if (card) {
-                    card.classList.toggle('concluida', c.checked);
-                    if (card._statusSpan) {
-                        card._statusSpan.innerHTML = c.checked
-                            ? '<b>✓ Etapa cumprida</b> · Item verificado no roteiro (' + card._numPts + ').'
-                            : 'Status: <b>Pendente</b> · Execute a ação acima no Packet Tracer e valide a etapa.';
-                    }
-                    if (card._bMarcar) {
-                        if (i < cards.length - 1) {
-                            card._bMarcar.textContent = c.checked ? 'Próxima etapa →' : 'Concluir e avançar →';
-                        } else {
-                            card._bMarcar.textContent = c.checked ? '✓ Etapa final concluída' : 'Concluir laboratório ✓';
-                        }
-                    }
-                }
-                if (pilulas[i]) pilulas[i].classList.toggle('feita', c.checked);
+                if (cards[i]) cards[i].classList.toggle('concluida', c.checked);
+                if (pontos[i]) pontos[i].classList.toggle('feita', c.checked);
                 if (c.checked) feitos++;
                 salvos[c.dataset.etapa] = c.checked;
-                htmlResumo.push(
-                    '<li class="resumo-item' + (c.checked ? ' cumprido' : '') + '">' +
-                    '<i>' + (c.checked ? '✓' : (i + 1)) + '</i>' +
-                    '<div><b style="display:block;color:var(--tinta)">' + (c.checked ? 'Cumprido: ' : 'Pendente: ') + 'Etapa ' + (i + 1) + '</b>' +
-                    '<span>' + tituloEtapa + '</span></div></li>'
-                );
             });
             try { localStorage.setItem(chave, JSON.stringify(salvos)); } catch (e) { /* sem armazenamento */ }
             var pct = checks.length ? Math.round((feitos / checks.length) * 100) : 0;
             if (barra) barra.style.width = pct + '%';
-            if (txt) txt.textContent = feitos + ' de ' + checks.length + ' etapas cumpridas (' + pct + '%)';
-            if (resumoLista) resumoLista.innerHTML = htmlResumo.join('');
-            if (resumoContador) resumoContador.textContent = feitos + '/' + checks.length + ' cumpridas · ' + (checks.length - feitos) + ' pendente(s)';
+            if (txt) txt.textContent = feitos + ' de ' + checks.length + ' etapas marcadas como feitas';
         }
+
+        // etapa em foco = a última cujo topo já passou de 45% da altura da tela
+        var pedido = false;
+        function acompanhar() {
+            pedido = false;
+            var meio = innerHeight * 0.45, atual = -1;
+            cards.forEach(function (c, i) { if (c.getBoundingClientRect().top < meio) atual = i; });
+            var r = roteiro.getBoundingClientRect();
+            trilho.classList.toggle('visivel', r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4);
+            pontos.forEach(function (p, i) {
+                p.classList.toggle('atual', i === atual);
+                if (i === atual) p.setAttribute('aria-current', 'step'); else p.removeAttribute('aria-current');
+            });
+            var alt = Math.max(1, r.height - innerHeight * 0.5);
+            trilho.style.setProperty('--p', Math.min(1, Math.max(0, (meio - r.top) / alt)).toFixed(3));
+        }
+        addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(acompanhar); } }, { passive: true });
+        addEventListener('resize', acompanhar);
 
         checks.forEach(function (c) {
             if (salvos[c.dataset.etapa]) c.checked = true;
             c.addEventListener('change', atualizar);
         });
-        if (bLimpar) {
-            bLimpar.addEventListener('click', function () {
-                checks.forEach(function (c) { c.checked = false; });
-                atualizar();
-                irPara(0);
-            });
-        }
+        if (bLimpar) bLimpar.addEventListener('click', function () { checks.forEach(function (c) { c.checked = false; }); atualizar(); });
         atualizar();
-        irPara(0);
+        acompanhar();
     })();
 })();
