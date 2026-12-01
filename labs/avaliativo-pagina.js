@@ -19,15 +19,15 @@
         var v = {
             PC_IP: p.PC_IP, SRV_IP: p.SRV_IP, RT_EST: p.RT_EST, RT_SRV: p.RT_SRV,
             GW_PC: 'gateway · ' + p.RT_EST, DNS_PC: 'DNS · ' + p.SRV_IP, GW_SRV: 'gateway · ' + p.RT_SRV,
-            REDE_EST_TXT: 'rede ' + p.REDE_EST + '/24', REDE_SRV_TXT: 'rede ' + p.REDE_SRV + '/24',
-            NOTA_EST: 'Rede do estudio: ' + p.REDE_EST + '/24', NOTA_SRV: 'Rede do servidor: ' + p.REDE_SRV + '/24'
+            REDE_EST_TXT: 'rede ' + p.REDE_EST, REDE_SRV_TXT: 'rede ' + p.REDE_SRV,
+            NOTA_EST: 'Rede do estudio: ' + p.REDE_EST, NOTA_SRV: 'Rede do servidor: ' + p.REDE_SRV
         };
         document.querySelectorAll('[data-v]').forEach(function (el) {
             var k = el.dataset.v; if (!(k in v)) return;
             el.textContent = (k === 'PC_IP' || k === 'SRV_IP') && el.tagName.toLowerCase() === 'text' ? 'IP · ' + v[k] : v[k];
         });
         var sub = document.getElementById('av-diagrama-sub');
-        if (sub) sub.textContent = 'Os seus endereços · estúdio ' + p.REDE_EST + '/24 · servidor ' + p.REDE_SRV + '/24';
+        if (sub) sub.textContent = 'Os seus endereços · estúdio ' + p.REDE_EST + ' · servidor ' + p.REDE_SRV;
     }
 
     // atualiza os valores da página enquanto o aluno digita (sem baixar nada)
@@ -75,7 +75,7 @@
 
         btn.disabled = true; btn.textContent = 'Gerando…';
         var codigo;
-        Promise.all([fetch('./arquivos/avaliativo-modelo.bin?v=2026.11.30d').then(function (r) { if (!r.ok) throw new Error('modelo'); return r.arrayBuffer(); }), AV.codigo(id)])
+        Promise.all([fetch('./arquivos/avaliativo-modelo.bin?v=2026.12.01').then(function (r) { if (!r.ok) throw new Error('modelo'); return r.arrayBuffer(); }), AV.codigo(id)])
             .then(function (res) {
                 codigo = res[1];
                 return bytes(new Blob([res[0]]).stream().pipeThrough(new DecompressionStream('deflate')));

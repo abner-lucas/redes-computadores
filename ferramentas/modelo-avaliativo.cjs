@@ -114,8 +114,8 @@ xml = xml.replace(/<NOTES>([\s\S]*?)<\/NOTES>/g, (bloco) => {
     let n = 0, k = 0;
     bloco = bloco.replace(/<X>[^<]*<\/X>\s*<Y>[^<]*<\/Y>/g, () => (k++ === 0 ? '<X>790</X>\n     <Y>250</Y>' : '<X>60</X>\n     <Y>250</Y>'));
     return bloco.replace(/<TEXT translate="true">[\s\S]*?<\/TEXT>/g, () => (n++ === 0
-        ? '<TEXT translate="true">Servidor-Radio\nRede do servidor: §REDE_SRV§/24</TEXT>'
-        : '<TEXT translate="true">Estudio da Radio Comunitaria Marajo\nRede do estudio: §REDE_EST§/24\nAtividade de: §ALUNO§</TEXT>'));
+        ? '<TEXT translate="true">Servidor-Radio\nRede do servidor: §REDE_SRV§</TEXT>'
+        : '<TEXT translate="true">Estudio da Radio Comunitaria Marajo\nRede do estudio: §REDE_EST§\nAtividade de: §ALUNO§</TEXT>'));
 });
 
 /* 5. gabarito: 15 itens, com nomes em português */
