@@ -44,7 +44,7 @@
         'Check Results': 'Botão na janela da atividade do Packet Tracer que mostra sua porcentagem e quais itens já foram cumpridos.'
     };
 
-    var IGNORAR = 'svg, code, kbd, abbr, script, style, .marca, .menu, .rodape-serigrafia, .titulo-secao, .numero-vazado, summary, input, button, .ficha-resumo, .glossario-gaveta, .alvo-passo';
+    var IGNORAR = 'svg, code, kbd, abbr, script, style, .marca, .menu, .rodape-serigrafia, .titulo-secao, .numero-vazado, summary, input, button, .ficha-resumo, .glossario-gaveta, .alvo-passo, .tela-pt, .pt-form, .pt-ui, .pt-porta, .pt-aba, .pt-chk, .pt-radio, .pt-btn, .pt-botao';
 
     function marcarSiglas(raiz) {
         if (!raiz) return;

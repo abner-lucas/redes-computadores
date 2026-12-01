@@ -169,104 +169,138 @@ const NOMES_PAIS = { 'Network': 'Rede', 'Ports': 'Portas' };
 
 /* 6. instruções em várias páginas, perfil e metadados */
 // ---- referências visuais nas orientações do arquivo (o Packet Tracer 8 desenha as orientações com o Chromium do Qt WebEngine)
+// Tudo conferido com o Packet Tracer 8.2.2 aberto: ícones reais, abas com traço azul-escuro, campos brancos sobre fundo cinza.
 const icoPT = (f) => 'data:image/png;base64,' + fs.readFileSync(path.join(raiz, 'labs/img/av', f)).toString('base64');
-const ui = (f, t) => '<span class="ui"><img src="' + icoPT('pt/' + f) + '" alt="" width="20" height="20">' + t + '</span>';
-const dsp = (f, t) => '<span class="ui"><img src="' + icoPT(f) + '" alt="" height="18">' + t + '</span>';
+const ui = (f, t) => '<b class="ui"><img src="' + icoPT('pt/' + f) + '" alt="" width="20" height="20">' + t + '</b>';
+const dsp = (f, t) => '<b class="ui"><img src="' + icoPT(f) + '" alt="" height="17">' + t + '</b>';
 const aba = (t) => '<span class="aba">' + t + '</span>';
+const prt = (t) => '<b class="ui"><img src="' + icoPT('pt/porta-eth.png') + '" alt="" width="16" height="14">' + t + '</b>';
+const chk = (t) => '<b class="chk"><i>✓</i>' + t + '</b>';
+const rad = (t) => '<b class="rad"><i></i>' + t + '</b>';
+const botao = (t) => '<span class="botao">' + t + '</span>';
 const btn = (t) => '<span class="btn">' + t + '</span>';
-const prt = (t) => '<span class="prt"><i></i>' + t + '</span>';
-const chk = (t) => '<span class="chk"><i>✓</i>' + t + '</span>';
-const rad = (t) => '<span class="rad"><i></i>' + t + '</span>';
-const cmp = (t) => '<span class="cmp">' + t + '</span>';
+// campos como na janela do programa: rótulo e campo branco já com o valor
+const campos = (...c) => '<table class="form">' + c.map(([r, v]) => '<tr><td>' + r + '</td><td><span>' + v + '</span></td></tr>').join('') + '</table>';
+const MASC = '255.255.255.0';
 const PC = dsp('pt-pc.png', 'PC-Estudio'), SWE = dsp('pt-switch.png', 'Switch-Estudio'), RT = dsp('pt-roteador.png', 'Roteador-Radio'), SRV = dsp('pt-servidor.png', 'Servidor-Radio');
-// mapa em SVG de onde clicar (esquema, não captura de tela)
-function mapa(larg, alt, corpo, legenda) {
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + larg + '" height="' + alt + '" viewBox="0 0 ' + larg + ' ' + alt + '" font-family="Arial,Helvetica,sans-serif" font-size="11">' + corpo + '</svg>';
-    return '<div class="mapa"><img src="data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64') + '" alt="' + legenda + '" width="' + larg + '" height="' + alt + '"><p>' + legenda + '</p></div>';
-}
-const anel = (x, y, r, n) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="rgba(224,162,0,.15)" stroke="#e0a200" stroke-width="3"/><circle cx="' + (x + r + 3) + '" cy="' + (y - r) + '" r="9" fill="#e0a200"/><text x="' + (x + r + 3) + '" y="' + (y - r + 4) + '" text-anchor="middle" font-weight="bold" fill="#1a1200">' + n + '</text>';
-const caixa = (x, y, w, h, cor, borda) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + (cor || '#fff') + '" stroke="' + (borda || '#8a94a3') + '"/>';
-const txt = (x, y, t, extra) => '<text x="' + x + '" y="' + y + '"' + (extra || '') + '>' + t + '</text>';
-// tela inteira: onde fica cada área
-const mapaTela = mapa(420, 210,
-    caixa(1, 1, 418, 208, '#f0f0f0') + caixa(1, 1, 418, 34, '#e4e8ee') + txt(8, 14, 'File  Edit  Options  View ...', ' fill="#333"')
-    + '<rect x="330" y="20" width="12" height="12" fill="#444"/>' + anel(336, 26, 10, 3)
-    + caixa(8, 40, 404, 118, '#fff') + txt(14, 54, 'área de trabalho (Logical)', ' fill="#8a929c"')
-    + '<rect x="160" y="88" width="34" height="14" rx="2" fill="#4a9bb5"/><rect x="250" y="86" width="30" height="18" rx="9" fill="#4a9bb5"/><line x1="194" y1="95" x2="250" y2="95" stroke="#111" stroke-width="2"/>'
-    + caixa(8, 162, 404, 44, '#fff') + [0, 1, 2, 3, 4, 5].map((k) => '<rect x="' + (14 + k * 22) + '" y="168" width="18" height="18" rx="3" fill="' + (k === 1 || k === 3 ? '#9fdcf0' : '#d5dde6') + '" stroke="#8a94a3"/>').join('')
-    + anel(45, 177, 12, 1) + anel(89, 177, 12, 2) + txt(150, 190, 'painel do canto inferior esquerdo', ' fill="#555"'),
-    '1 = End Devices · 2 = Connections (o raio) · 3 = X (Delete), para apagar um cabo errado');
-const abas = (nomes, ativa, x0) => { let x = x0, s = ''; nomes.forEach((n) => { const w = n.length * 7 + 14; s += txt(x + 7, 50, n, n === ativa ? ' font-weight="bold"' : '') + (n === ativa ? '<rect x="' + x + '" y="54" width="' + w + '" height="3" fill="#1c3f6e"/>' : ''); x += w + 6; }); return s; };
-const janela = (t) => caixa(1, 1, 418, 218, '#f0f0f0') + caixa(1, 1, 418, 26, '#fff') + txt(10, 18, t, ' font-size="12"') + caixa(6, 34, 408, 24, '#fff', '#fff');
-const mapaRoteador = mapa(420, 220,
-    janela('Roteador-Radio') + abas(['Physical', 'Config', 'CLI', 'Attributes'], 'Config', 8) + anel(112, 46, 13, 1)
-    + caixa(8, 64, 110, 150, '#fff') + ['GLOBAL', 'Settings', 'ROUTING', 'INTERFACE', 'FastEthernet0/0', 'FastEthernet0/1'].map((n, k) => (k === 5 ? '<rect x="11" y="' + (68 + k * 24) + '" width="104" height="20" fill="#dbe9f9"/>' : '') + txt(16, 82 + k * 24, n, n === n.toUpperCase() ? ' font-weight="bold"' : '')).join('')
-    + anel(60, 198, 12, 2) + caixa(126, 64, 288, 150, '#f0f0f0') + txt(134, 84, 'Port Status') + '<rect x="372" y="73" width="13" height="13" rx="2" fill="#1f6fd1"/>' + txt(389, 84, 'On') + anel(378, 79, 11, 3)
-    + txt(134, 140, 'IPv4 Address') + caixa(232, 128, 172, 18) + txt(134, 168, 'Subnet Mask') + caixa(232, 156, 172, 18) + anel(318, 150, 26, 4),
-    'Roteador-Radio: 1 aba Config · 2 a porta em INTERFACE · 3 Port Status On · 4 endereço e máscara');
-const mapaDesktop = (nome, abaNomes, marcas, legenda) => mapa(420, 150,
-    caixa(1, 1, 418, 148, '#f0f0f0') + caixa(1, 1, 418, 26, '#fff') + txt(10, 18, nome, ' font-size="12"') + caixa(6, 34, 408, 24, '#fff', '#fff')
-    + abas(abaNomes, 'Desktop', 8) + caixa(6, 62, 408, 82, '#0f2342', '#0f2342')
-    + ['IP Configuration', 'Dial-up', 'Terminal', 'Command Prompt', 'Web Browser'].map((n, k) => '<rect x="' + (18 + k * 80) + '" y="70" width="44" height="44" fill="#4fbfd8"/><text x="' + (40 + k * 80) + '" y="130" text-anchor="middle" fill="#fff" font-size="9.5">' + n + '</text>').join('')
-    + marcas, legenda);
+const CABO = ui('CopperStraight.png', 'Copper Straight-Through');
 
-const css = '<style>body{font-family:Arial,Helvetica,sans-serif;font-size:14pt;color:#162033;line-height:1.55;margin:14px 16px}'
+// mapa em SVG de onde clicar: esquema fiel da tela, com os ícones reais embutidos (não é captura)
+function mapa(larg, alt, corpo, legenda) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + larg + '" height="' + alt + '" viewBox="0 0 ' + larg + ' ' + alt + '" font-family="Arial,Helvetica,sans-serif" font-size="11">' + corpo + '</svg>';
+    return '<div class="mapa"><img src="data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64') + '" alt="' + legenda.replace(/<[^>]+>/g, '') + '" width="' + larg + '" height="' + alt + '"><p>' + legenda + '</p></div>';
+}
+const img = (f, x, y, w, h) => '<image x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" href="' + icoPT(f) + '" xlink:href="' + icoPT(f) + '"/>';
+const anel = (x, y, r, n) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="rgba(224,162,0,.12)" stroke="#e0a200" stroke-width="3"/><circle cx="' + (x + r + 2) + '" cy="' + (y - r + 2) + '" r="9" fill="#e0a200"/><text x="' + (x + r + 2) + '" y="' + (y - r + 6) + '" text-anchor="middle" font-weight="bold" fill="#1a1200">' + n + '</text>';
+const caixa = (x, y, w, h, cor, borda) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + (cor || '#fff') + '" stroke="' + (borda || '#b5b5b5') + '"/>';
+const txt = (x, y, t, extra) => '<text x="' + x + '" y="' + y + '"' + (extra || '') + '>' + t + '</text>';
+const leg = (...it) => it.map((t, k) => '<span class="n">' + (k + 1) + '</span> ' + t).join(' &nbsp; ');
+
+// tela principal: barra de cima (Delete é o 3º ícone da 2ª barra) e painel do canto inferior esquerdo
+const mapaTela = mapa(440, 232,
+    caixa(1, 1, 438, 230, '#f0f0f0') + txt(8, 15, 'File  Edit  Options  View  Tools  Extensions  Window  Help', ' fill="#333"')
+    + caixa(1, 22, 438, 22, '#f7f7f7', '#ddd')
+    + caixa(1, 46, 438, 24, '#f7f7f7', '#ddd') + img('pt/selecionar.png', 8, 49, 18, 18) + img('pt/inspecionar.png', 32, 49, 18, 18) + img('pt/apagar.png', 56, 49, 20, 18) + anel(66, 58, 13, 3)
+    + '<rect x="1" y="72" width="438" height="16" fill="#13294b"/>' + txt(8, 84, 'Logical   Physical', ' fill="#fff" font-weight="bold"')
+    + caixa(1, 88, 438, 76, '#fff', '#ddd') + txt(150, 128, 'área de trabalho', ' fill="#9aa1ab"')
+    + '<rect x="1" y="164" width="438" height="12" fill="#13294b"/>'
+    + caixa(1, 176, 200, 54, '#fff', '#ccc') + ['grupo0.png', 'grupo1.png', 'grupo2.png', 'grupo3.png', 'grupo4.png', 'grupo5.png'].map((f, k) => img('pt/' + f, 6 + k * 32, 180, 26, 26)).join('')
+    + caixa(6, 210, 188, 16, '#fff', '#ccc') + txt(10, 222, '[End Devices]', ' fill="#111"')
+    + caixa(204, 176, 234, 54, '#fff', '#ccc') + txt(214, 222, '(Select a Device to Drag and Drop...)', ' fill="#555" font-size="9.5"')
+    + anel(51, 193, 15, 1) + anel(115, 193, 15, 2),
+    leg('End Devices', 'Connections (o raio)', 'Delete, para apagar um cabo errado'));
+// roteador: aba Config, porta na lista INTERFACE, Port Status On, endereço e máscara
+const abas = (nomes, ativa, x0) => { let x = x0, s = ''; nomes.forEach((n) => { const w = n.length * 6.6 + 16; s += txt(x + 8, 50, n, n === ativa ? ' fill="#000"' : ' fill="#111"') + (n === ativa ? '<rect x="' + (x + 2) + '" y="55" width="' + (w - 4) + '" height="3" fill="#13294b"/>' : ''); x += w; }); return s; };
+const janela = (t, alt) => caixa(1, 1, 438, alt - 2, '#f0f0f0') + caixa(1, 1, 438, 28, '#fff', '#fff') + img('pt/pt-app.png', 8, 7, 16, 16) + txt(30, 20, t, ' font-size="12.5"') + txt(392, 20, '–   ☐   ✕', ' fill="#333"') + caixa(8, 34, 424, 26, '#fff', '#fff');
+const mapaRoteador = mapa(440, 236,
+    janela('Roteador-Radio', 236) + abas(['Physical', 'Config', 'CLI', 'Attributes'], 'Config', 8) + anel(105, 47, 14, 1)
+    + caixa(8, 66, 116, 164, '#fff', '#333') + ['GLOBAL', 'Settings', 'Algorithm Settings', 'ROUTING', 'Static', 'RIP', 'SWITCHING', 'VLAN Database', 'INTERFACE', 'FastEthernet0/0', 'FastEthernet0/1'].map((n, k) => {
+        const cab = n === n.toUpperCase(), y = 69 + k * 14.5;
+        return caixa(11, y, 110, 13, '#fff', '#c8c8c8') + '<text x="66" y="' + (y + 10.5) + '" text-anchor="middle" font-size="9.5"' + (cab ? ' font-weight="bold"' : '') + '>' + n + '</text>';
+    }).join('') + '<rect x="9" y="212" width="114" height="17" rx="3" fill="none" stroke="#e0a200" stroke-width="3"/><circle cx="122" cy="210" r="9" fill="#e0a200"/><text x="122" y="214" text-anchor="middle" font-weight="bold" fill="#1a1200">2</text>'
+    + caixa(132, 66, 300, 164, '#f0f0f0', '#999') + '<text x="282" y="80" text-anchor="middle">FastEthernet0/1</text>'
+    + txt(138, 100, 'Port Status') + '<rect x="388" y="90" width="12" height="12" rx="2" fill="#1f6fd1"/><path d="M391 96l2.5 2.5 4-5" stroke="#fff" stroke-width="1.8" fill="none"/>' + txt(404, 100, 'On') + anel(396, 96, 12, 3)
+    + txt(138, 116, 'Bandwidth', ' fill="#666"') + txt(138, 130, 'MAC Address', ' fill="#666"')
+    + caixa(140, 142, 286, 56, '#f0f0f0', '#aaa') + txt(148, 156, 'IP Configuration', ' font-size="10"') + txt(148, 172, 'IPv4 Address') + caixa(282, 162, 138, 14) + txt(148, 190, 'Subnet Mask') + caixa(282, 180, 138, 14) + anel(350, 178, 24, 4),
+    leg('aba Config', 'a porta, embaixo de INTERFACE', 'Port Status On', 'IPv4 Address e Subnet Mask'));
+// aba Desktop: a ordem dos ícones muda entre PC e servidor (conferido no programa)
+const ICONES = { PC: [['ipconfig.png', 'IP Configuration'], ['dialup.png', 'Dial-up'], ['terminal.png', 'Terminal'], ['cmdprompt.png', 'Command Prompt'], ['browser.png', 'Web Browser']],
+    SRV: [['ipconfig.png', 'IP Configuration'], ['terminal.png', 'Terminal'], ['cmdprompt.png', 'Command Prompt'], ['browser.png', 'Web Browser'], ['wireless.png', 'PC Wireless']] };
+const mapaDesktop = (nome, abaNomes, tipo, alvos, legenda) => mapa(440, 160,
+    janela(nome, 160) + abas(abaNomes, 'Desktop', 8) + caixa(8, 64, 424, 90, '#0f2342', '#0f2342')
+    + ICONES[tipo].map(([f, n], k) => '<rect x="' + (22 + k * 84) + '" y="70" width="52" height="52" fill="#4fbfd8"/>' + img('pt/' + f, 24 + k * 84, 72, 48, 48) + '<text x="' + (48 + k * 84) + '" y="138" text-anchor="middle" fill="#fff" font-size="9.5">' + n + '</text>').join('')
+    + alvos.map(([qual, n]) => {
+        if (qual === 'aba') { let x = 8; for (const a of abaNomes) { const w = a.length * 6.6 + 16; if (a === 'Desktop') return anel(x + w / 2, 47, 15, n); x += w; } }
+        const k = ICONES[tipo].findIndex(([, t]) => t === qual); return anel(48 + k * 84, 96, 30, n);
+    }).join(''), legenda);
+const ABAS_PC = ['Physical', 'Config', 'Desktop', 'Programming', 'Attributes'], ABAS_SRV = ['Physical', 'Config', 'Services', 'Desktop', 'Programming', 'Attributes'];
+
+const css = '<style>body{font-family:Arial,Helvetica,sans-serif;font-size:14pt;color:#162033;line-height:1.6;margin:14px 16px}'
     + '.k{font-size:11pt;color:#1d5fa8;font-weight:bold;margin:0 0 2px}h1{font-size:18pt;margin:0 0 8px;border-bottom:2px solid #1d5fa8;padding-bottom:5px}'
-    + '.e{font-size:14pt;background:#e8f1fc;color:#124888;font-weight:bold;padding:4px 8px;border-left:4px solid #1d5fa8;margin:8px 0}'
-    + 'code{font-family:Consolas,monospace;font-weight:bold;color:#0b3c78;background:#f0f5fc;padding:1px 4px}'
-    + 'ol{margin:6px 0;padding-left:20px}li{margin-bottom:8px}.v{background:#eefaf2;border:1px solid #9fd4b4;padding:10px 12px;margin-top:12px;font-size:13pt;color:#154d2b}'
-    + '.a{font-size:11pt;color:#52637a;margin-top:10px}'
-    + '.ui{display:inline-block;white-space:nowrap;font-weight:bold;border:1px solid #c5ccd6;border-radius:6px;padding:0 6px 0 3px;background:#f4f7fb}.ui img{vertical-align:-4px;margin-right:4px}'
-    + '.aba{font-family:"Segoe UI",Arial,sans-serif;background:#fff;border:1px solid #c5ccd6;border-bottom:3px solid #1c3f6e;padding:0 7px;border-radius:4px 4px 0 0;white-space:nowrap}'
+    + '.e{font-size:14pt;color:#124888;font-weight:bold;margin:12px 0 6px}'
+    + 'p{margin:0 0 10px}code{font-family:Consolas,monospace;font-weight:bold;color:#0b3c78;background:#f0f5fc;padding:1px 4px}'
+    + '.v{border-left:4px solid #2e9b5f;padding:2px 0 2px 10px;margin:12px 0;font-size:13pt;color:#154d2b}'
+    + '.a{font-size:11pt;color:#52637a;margin-top:12px}'
+    + '.ui{white-space:nowrap}.ui img{vertical-align:-4px;margin-right:4px}'
+    + '.aba{font-family:"Segoe UI",Arial,sans-serif;border-bottom:3px solid #13294b;padding:0 2px;white-space:nowrap}'
     + '.btn{font-family:"Segoe UI",Arial,sans-serif;background:#13294b;color:#fff;border-radius:12px;padding:1px 10px;white-space:nowrap}'
-    + '.prt{font-weight:bold;white-space:nowrap}.prt i{display:inline-block;width:13px;height:10px;background:#f2c230;border:1px solid #8a6d00;border-radius:2px;margin-right:4px}'
-    + '.chk{font-weight:bold;white-space:nowrap}.chk i{display:inline-block;width:15px;height:15px;line-height:15px;text-align:center;font-style:normal;font-size:11px;color:#fff;background:#1f6fd1;border-radius:3px;margin-right:4px}'
-    + '.rad{font-weight:bold;white-space:nowrap}.rad i{display:inline-block;width:10px;height:10px;border:3px solid #1f6fd1;border-radius:50%;margin-right:4px;vertical-align:-1px}'
-    + '.cmp{font-weight:bold;white-space:nowrap}.cmp:after{content:"";display:inline-block;width:26px;height:13px;border:1px solid #9aa4b2;background:#fff;margin-left:4px;vertical-align:-2px}'
-    + '.mapa{margin:10px 0 6px}.mapa img{max-width:100%;height:auto;border-radius:6px}.mapa p{margin:2px 0 0;font-size:11pt;color:#52637a}</style>';
+    + '.botao{font-family:"Segoe UI",Arial,sans-serif;background:#f0f0f0;border:1px solid #adadad;border-radius:2px;padding:0 9px;white-space:nowrap}'
+    + '.chk,.rad{white-space:nowrap}.chk i{display:inline-block;width:15px;height:15px;line-height:15px;text-align:center;font-style:normal;font-size:11px;color:#fff;background:#1f6fd1;border-radius:3px;margin-right:4px}'
+    + '.rad i{display:inline-block;width:9px;height:9px;border:3px solid #1f6fd1;border-radius:50%;margin-right:4px;vertical-align:-1px;background:radial-gradient(#1f6fd1 40%,#fff 45%)}'
+    + '.form{border-collapse:separate;border-spacing:10px 6px;background:#f0f0f0;border:1px solid #c8c8c8;margin:4px 0 12px;font-family:"Segoe UI",Arial,sans-serif;font-size:12.5pt}'
+    + '.form td:first-child{color:#111;padding-right:6px;white-space:nowrap}.form span{display:inline-block;min-width:190px;background:#fff;border:1px solid #c8c8c8;border-bottom-color:#8a8a8a;padding:2px 8px;font-family:Consolas,monospace;font-weight:bold;color:#0b3c78}'
+    + '.mapa{margin:8px 0 12px}.mapa img{max-width:100%;height:auto}.mapa p{margin:2px 0 0;font-size:11pt;color:#52637a}'
+    + '.n{display:inline-block;width:17px;height:17px;line-height:17px;text-align:center;border-radius:50%;background:#e0a200;color:#1a1200;font-weight:bold;font-size:10pt}</style>';
 function pagina(n, titulo, corpo, verif) {
     return '<PAGE translate="true" tabify="0" title=""><![CDATA[<html><head><meta charset="utf-8">' + css + '</head><body>'
         + '<p class="k">IFPA Campus Breves · Redes de Computadores · Atividade avaliativa</p>'
         + '<h1>Rádio Comunitária Marajó no ar</h1>'
-        + '<div class="e">Etapa ' + n + ' de 5 · ' + titulo + '</div>' + corpo
-        + (verif ? '<div class="v"><b>Verificação desta etapa:</b> em <b>Check Results → Assessment Items</b>, confira: ' + verif + '</div>' : '')
+        + '<p class="e">Etapa ' + n + ' de 5 · ' + titulo + '</p>' + corpo
+        + (verif ? '<p class="v">Para conferir, clique em ' + btn('Check Results') + ' e abra <b>Assessment Items</b>: ' + verif + '</p>' : '')
         + '<p class="a">Atividade de <b>§ALUNO§</b></p></body></html>]]></PAGE>';
 }
 const PAGINAS = [
     pagina(1, 'Montar o estúdio: computador e cabos',
-        '<p><b>Dica:</b> marque a caixa ' + chk('Dock') + ', embaixo desta janela, para encaixar as orientações ao lado da rede.</p>'
+        '<p>Antes de começar, uma dica: marque a caixa ' + chk('Dock') + ', embaixo desta janela. Assim estas orientações ficam encaixadas ao lado da rede.</p>'
+        + '<p>O estúdio ainda está vazio: não tem computador nem cabos. Veja onde ficam as coisas na tela:</p>'
         + mapaTela
-        + '<p>O estúdio ainda não tem computador nem cabos. Monte assim:</p><ol>'
-        + '<li>No canto inferior esquerdo, clique em ' + ui('grupo1.png', 'End Devices') + ', depois em ' + ui('ArtificialWorkstation.png', 'PC') + ', e clique na área de trabalho, à esquerda do ' + SWE + '.</li>'
-        + '<li>Clique no PC novo → aba ' + aba('Config') + ' → em ' + cmp('Display Name') + ' apague <b>PC0</b> e escreva <code>PC-Estudio</code> (exatamente assim). Feche a janela.</li>'
-        + '<li>Clique em ' + ui('grupo3.png', 'Connections') + ' → ' + ui('CopperStraight.png', 'Copper Straight-Through') + ' (linha preta contínua).</li>'
-        + '<li>Clique no ' + PC + ' → ' + prt('FastEthernet0') + '; depois no ' + SWE + ' → ' + prt('FastEthernet0/1') + '.</li>'
-        + '<li>Outro ' + ui('CopperStraight.png', 'Copper Straight-Through') + ': ' + SWE + ' → ' + prt('FastEthernet0/2') + '; depois ' + RT + ' → ' + prt('FastEthernet0/1') + '.</li></ol>'
-        + '<p><b>Errou a porta?</b> A lista só mostra as portas livres. Clique no ' + ui('apagar.png', 'Delete') + ' da barra de cima, clique no cabo errado para apagá-lo e ligue de novo.</p>',
-        'os 2 itens <b>Link to Switch-Estudio → Connects to</b> (um no PC-Estudio, outro no Roteador-Radio).'),
+        + '<p><b>Primeiro, traga o computador.</b> No canto de baixo, à esquerda, clique em ' + ui('grupo1.png', 'End Devices') + ' e depois em ' + ui('ArtificialWorkstation.png', 'PC') + '. Agora clique no espaço branco à esquerda do ' + SWE + ': o computador aparece ali, com o nome PC0.</p>'
+        + '<p><b>Dê o nome certo a ele.</b> Clique no PC0, vá na aba ' + aba('Config') + ', apague PC0 e escreva o nome assim, com hífen e sem acento:</p>'
+        + campos(['Display Name', 'PC-Estudio'])
+        + '<p><b>Agora o primeiro cabo.</b> Clique em ' + ui('grupo3.png', 'Connections') + ' e escolha ' + CABO + ', a linha preta contínua. Clique no ' + PC + ' e, na lista que abre, escolha ' + prt('FastEthernet0') + '. Depois clique no ' + SWE + ' e escolha ' + prt('FastEthernet0/1') + '.</p>'
+        + '<p><b>Falta ligar o switch ao roteador.</b> Pegue outro ' + CABO + ', clique no ' + SWE + ' e escolha ' + prt('FastEthernet0/2') + '. Em seguida clique no ' + RT + ' e escolha ' + prt('FastEthernet0/1') + '.</p>'
+        + '<p>Ligou na porta errada? A lista só mostra as portas livres, então é fácil escorregar. Clique em ' + ui('apagar.png', 'Delete') + ' (o 3º ícone da segunda barra de cima), clique no cabo errado e ligue de novo.</p>',
+        'os 2 itens <b>Link to Switch-Estudio</b> (um no PC-Estudio, outro no Roteador-Radio).'),
     pagina(2, 'Ligar o roteador às duas redes',
-        '<p>Clique no ' + RT + ' e abra a aba ' + aba('Config') + '.</p>' + mapaRoteador + '<ol>'
-        + '<li>Em <b>INTERFACE</b>, clique em ' + prt('FastEthernet0/1') + ' (estúdio): marque Port Status ' + chk('On') + ', ' + cmp('IPv4 Address') + ' <code>§RT_EST§</code>, ' + cmp('Subnet Mask') + ' <code>255.255.255.0</code>.</li>'
-        + '<li>Clique em ' + prt('FastEthernet0/0') + ' (servidor): marque ' + chk('On') + ', ' + cmp('IPv4 Address') + ' <code>§RT_SRV§</code>, ' + cmp('Subnet Mask') + ' <code>255.255.255.0</code>.</li></ol>',
+        '<p>O roteador é a ponte entre o estúdio e a sala do servidor, mas as duas portas dele vêm desligadas. Vamos ligar cada uma e dar um endereço a ela.</p>'
+        + '<p>Clique no ' + RT + ' e abra a aba ' + aba('Config') + '. Na lista da esquerda, embaixo de INTERFACE, clique em ' + prt('FastEthernet0/1') + ': é a porta do lado do estúdio. Marque ' + chk('On') + ' em Port Status e preencha:</p>'
+        + mapaRoteador
+        + campos(['IPv4 Address', '§RT_EST§'], ['Subnet Mask', MASC])
+        + '<p>Agora clique em ' + prt('FastEthernet0/0') + ', a porta do lado do servidor. Faça o mesmo: marque ' + chk('On') + ' e preencha:</p>'
+        + campos(['IPv4 Address', '§RT_SRV§'], ['Subnet Mask', MASC])
+        + '<p>Ao ligar as portas, os triângulos nas pontas dos cabos ficam verdes.</p>',
         'os 6 itens do <b>Roteador-Radio</b>.'),
     pagina(3, 'Endereçar o servidor da rádio',
-        '<p>Clique no ' + SRV + ' → aba ' + aba('Desktop') + ' → ' + ui('ipconfig.png', 'IP Configuration') + ', com ' + rad('Static') + ' marcado:</p>'
-        + mapaDesktop('Servidor-Radio', ['Physical', 'Config', 'Services', 'Desktop', 'Programming'], anel(253, 46, 14, 1) + anel(40, 92, 25, 2), '1 aba Desktop · 2 IP Configuration')
-        + '<ol><li>' + cmp('IPv4 Address') + ': <code>§SRV_IP§</code></li><li>' + cmp('Subnet Mask') + ': <code>255.255.255.0</code></li>'
-        + '<li>' + cmp('Default Gateway') + ': <code>§RT_SRV§</code></li></ol>',
+        '<p>Agora o servidor, que guarda a página da rádio. Clique no ' + SRV + ', abra a aba ' + aba('Desktop') + ' e clique em ' + ui('ipconfig.png', 'IP Configuration') + ':</p>'
+        + mapaDesktop('Servidor-Radio', ABAS_SRV, 'SRV', [['aba', 1], ['IP Configuration', 2]], leg('aba Desktop', 'IP Configuration'))
+        + '<p>Confira se ' + rad('Static') + ' está marcado e preencha:</p>'
+        + campos(['IPv4 Address', '§SRV_IP§'], ['Subnet Mask', MASC], ['Default Gateway', '§RT_SRV§'])
+        + '<p>O gateway é a porta do roteador do lado do servidor. O DNS Server do servidor fica como está. Não tem botão de salvar: o valor vale assim que você sai do campo.</p>',
         'os 3 itens do <b>Servidor-Radio</b>.'),
     pagina(4, 'Endereçar o computador do estúdio',
-        '<p>Clique no ' + PC + ' → aba ' + aba('Desktop') + ' → ' + ui('ipconfig.png', 'IP Configuration') + ', com ' + rad('Static') + ' marcado:</p>'
-        + mapaDesktop('PC-Estudio', ['Physical', 'Config', 'Desktop', 'Programming', 'Attributes'], anel(177, 46, 14, 1) + anel(40, 92, 25, 2), '1 aba Desktop · 2 IP Configuration')
-        + '<ol><li>' + cmp('IPv4 Address') + ': <code>§PC_IP§</code></li><li>' + cmp('Subnet Mask') + ': <code>255.255.255.0</code></li>'
-        + '<li>' + cmp('Default Gateway') + ': <code>§RT_EST§</code></li><li>' + cmp('DNS Server') + ': <code>§SRV_IP§</code></li></ol>',
+        '<p>Falta o computador do estúdio. Clique no ' + PC + ', abra a aba ' + aba('Desktop') + ' e clique em ' + ui('ipconfig.png', 'IP Configuration') + ':</p>'
+        + mapaDesktop('PC-Estudio', ABAS_PC, 'PC', [['aba', 1], ['IP Configuration', 2]], leg('aba Desktop', 'IP Configuration'))
+        + '<p>Deixe ' + rad('Static') + ' marcado e preencha:</p>'
+        + campos(['IPv4 Address', '§PC_IP§'], ['Subnet Mask', MASC], ['Default Gateway', '§RT_EST§'], ['DNS Server', '§SRV_IP§'])
+        + '<p>Repare que o gateway agora é a porta do roteador do lado do estúdio. E no DNS Server vai o endereço do servidor da rádio.</p>',
         'os 4 itens de endereço do <b>PC-Estudio</b>.'),
     pagina(5, 'Testar e entregar',
-        mapaDesktop('PC-Estudio', ['Physical', 'Config', 'Desktop', 'Programming', 'Attributes'], anel(280, 92, 25, 1) + anel(360, 92, 25, 2), '1 Command Prompt (ping) · 2 Web Browser (página da rádio)')
-        + '<ol><li>No ' + PC + ', abra ' + aba('Desktop') + ' → ' + ui('cmdprompt.png', 'Command Prompt') + ' e digite <code>ping §SRV_IP§</code>. A primeira resposta pode falhar; as outras devem mostrar <b>Reply from</b>.</li>'
-        + '<li>Abra ' + aba('Desktop') + ' → ' + ui('browser.png', 'Web Browser') + ', digite <code>§SRV_IP§</code> em ' + cmp('URL') + ' e clique em ' + btn('Go') + ': a página do servidor aparece.</li>'
-        + '<li>Clique em ' + btn('Check Results') + ', embaixo desta janela: o total deve chegar a 100%.</li>'
-        + '<li>Salve com <b>File → Save</b> e entregue o arquivo como o professor pedir.</li></ol>',
+        '<p>Hora de ver a rádio no ar. No ' + PC + ', abra a aba ' + aba('Desktop') + ':</p>'
+        + mapaDesktop('PC-Estudio', ABAS_PC, 'PC', [['Command Prompt', 1], ['Web Browser', 2]], leg('Command Prompt, para o ping', 'Web Browser, para a página'))
+        + '<p>Clique em ' + ui('cmdprompt.png', 'Command Prompt') + ', digite <code>ping §SRV_IP§</code> e aperte Enter. A primeira resposta pode vir como “Request timed out”; as seguintes devem mostrar <b>Reply from</b>.</p>'
+        + '<p>Feche o Command Prompt e clique em ' + ui('browser.png', 'Web Browser') + '. Escreva o endereço do servidor em URL e clique em ' + botao('Go') + ':</p>'
+        + campos(['URL', '§SRV_IP§'])
+        + '<p>A página da rádio aparece. Agora clique em ' + btn('Check Results') + ', embaixo desta janela: o total deve chegar a 100%. Para terminar, salve com <b>File › Save</b> e entregue o arquivo na Sala de Aula.</p>',
         'os 15 itens, com 100% de conclusão.')
 ];
 xml = xml.replace(/<INSTRUCTIONS([^>]*)>[\s\S]*?<\/INSTRUCTIONS>/, (m, at) => '<INSTRUCTIONS' + at + '>' + PAGINAS.join('') + '</INSTRUCTIONS>');
