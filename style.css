@@ -1361,33 +1361,8 @@ body { overflow-x: clip; }
 
 /* =========================================================
    Recursos interativos da Atividade Avaliativa (Rádio Marajó)
-   Vitrine 3D, Ficha-resumo clicável, Balão de siglas, Glossário e Conferência
+   Ficha-resumo clicável, Balão de siglas, Glossário e Conferência
    ========================================================= */
-.vitrine3d { margin-top: 24px; background: var(--rack); color: var(--rack-texto); border: 1px solid var(--rack-linha); border-radius: 22px; padding: 18px 18px 16px; box-shadow: var(--sombra); }
-.vitrine3d-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--rack-linha); }
-.vitrine3d-topo h3 { margin: 0; font-size: 1.05rem; color: #fff; }
-.vitrine3d-topo span { font: 500 .78rem var(--fonte-mono); color: #7fd6ff; }
-.v3d { position: relative; aspect-ratio: 16 / 8.5; min-height: 280px; border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #1c2c4a, #090f1d 78%); cursor: grab; touch-action: pan-y; border: 1px solid rgba(127, 214, 255, .14); }
-.v3d:active { cursor: grabbing; }
-.v3d canvas { width: 100%; height: 100%; display: block; }
-.v3d-fallback[hidden] { display: none; }
-.v3d-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--rack-suave); }
-.v3d-status { position: absolute; left: 14px; top: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px; border-radius: 999px; background: rgba(8, 16, 31, .78); border: 1px solid rgba(127, 214, 255, .24); font: 600 .72rem var(--fonte-mono); color: #dbe6f7; pointer-events: none; backdrop-filter: blur(6px); }
-.v3d-status i { width: 8px; height: 8px; border-radius: 50%; background: #e85d5d; box-shadow: 0 0 8px #e85d5d; transition: background-color .3s, box-shadow .3s; }
-.v3d-status[data-estado="link"] i { background: #7fd39c; box-shadow: 0 0 10px #7fd39c; }
-.v3d-status[data-estado="noar"] i { background: #f0a067; box-shadow: 0 0 12px #f0a067; }
-.v3d-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 14px; }
-.chip-botao {
-    min-height: 38px; padding: 0 14px; border-radius: 999px; cursor: pointer;
-    border: 1px solid rgba(219, 230, 247, .28); background: rgba(255, 255, 255, .04); color: #eef3fb;
-    font: 500 .84rem var(--fonte-mono); transition: background-color .22s var(--easing), border-color .22s var(--easing), transform .18s var(--easing);
-}
-.chip-botao:hover { background: rgba(127, 214, 255, .14); border-color: #7fd6ff; }
-.chip-botao:active { transform: scale(.96); }
-.chip-botao[aria-pressed="true"] { background: #7fd39c; border-color: #7fd39c; color: #081410; font-weight: 600; }
-.chip-botao.chip-ping[aria-pressed="true"] { background: #f0a067; border-color: #f0a067; color: #1a0d04; }
-.v3d-dica { margin-left: auto; font: .76rem var(--fonte-mono); color: var(--rack-suave); }
-
 /* Ficha-resumo dos endereços do aluno com clique-para-copiar */
 .ficha-resumo { margin-top: 22px; background: var(--cartao); border: 1.5px solid var(--linha-forte); border-radius: 18px; overflow: hidden; box-shadow: var(--sombra); }
 .ficha-resumo-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 18px; background: var(--cartao-2); border-bottom: 1px dashed var(--linha-forte); }
