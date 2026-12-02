@@ -1558,7 +1558,7 @@ body { overflow-x: clip; }
 .rr-figura { margin: 0; }
 .rr-quadro { position: relative; overflow: hidden; aspect-ratio: 1200 / 440; max-height: 80vh; background: #3b8fdc; }
 .rr-cena { display: block; width: 100%; height: 100%; }
-.rr-quadro::after { content: ''; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, var(--fundo, #f5f7fb)); pointer-events: none; }
+.rr-quadro::after { content: ''; position: absolute; inset: auto 0 0; height: 11%; background: linear-gradient(transparent, var(--fundo, #f5f7fb)); pointer-events: none; }
 .rr-cabo-base { fill: none; stroke: #16204a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
 .rr-cabo { fill: none; stroke: #4fd1ff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3 8; filter: drop-shadow(0 0 3px #4fd1ff); }
 .rr-dado { fill: #fff6c8; filter: drop-shadow(0 0 5px #ffc83d); }
