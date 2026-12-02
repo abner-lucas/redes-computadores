@@ -172,6 +172,14 @@ const NOMES_PAIS = { 'Network': 'Rede', 'Ports': 'Portas' };
     });
     xml = xml.slice(0, a) + c + xml.slice(b);
 }
+// cada item corrigido (folha com checkType 2) vale 1 ponto: sem isso os itens do lab 04 valiam 0 e a nota vinha só do Wi-Fi
+{
+    const a = xml.indexOf('<COMPARISONS>'), b = xml.indexOf('</COMPARISONS>');
+    let n = 0;
+    const c = xml.slice(a, b).replace(/(<NAME [^>]*checkType="2"[^>]*>[^<]*<\/NAME>\s*<ID[^>]*>[^<]*<\/ID>\s*<COMPONENTS>[^<]*<\/COMPONENTS>\s*<POINTS>)[^<]*(<\/POINTS>\s*<\/NODE>)/g, (m, p1, p2) => { n++; return p1 + '1' + p2; });
+    if (n !== ALVOS.length) throw new Error('pontos: ' + n + ' itens, esperava ' + ALVOS.length);
+    xml = xml.slice(0, a) + c + xml.slice(b);
+}
 
 /* 6. instruções em várias páginas, perfil e metadados */
 // ---- referências visuais nas orientações do arquivo (o Packet Tracer 8 desenha as orientações com o Chromium do Qt WebEngine)
@@ -180,7 +188,7 @@ const icoPT = (f) => 'data:image/png;base64,' + fs.readFileSync(path.join(raiz, 
 const ui = (f, t) => '<b class="ui"><img src="' + icoPT('pt/' + f) + '" alt="" width="20" height="20">' + t + '</b>';
 const dsp = (f, t) => '<b class="ui"><img src="' + icoPT(f) + '" alt="" height="17">' + t + '</b>';
 const aba = (t) => '<span class="aba">' + t + '</span>';
-const prt = (t) => '<b class="ui"><img src="' + icoPT('pt/porta-eth.png') + '" alt="" width="16" height="14">' + t + '</b>';
+const prt = (t, f) => '<b class="ui"><img src="' + icoPT('pt/' + (f || 'porta-eth.png')) + '" alt="" width="16" height="14">' + t + '</b>';
 const chk = (t) => '<b class="chk"><i>✓</i>' + t + '</b>';
 const rad = (t) => '<b class="rad"><i></i>' + t + '</b>';
 const botao = (t) => '<span class="botao">' + t + '</span>';
@@ -328,11 +336,11 @@ const PAGINAS = [
         '<p>O locutor quer usar o notebook sem fio. Você vai colocar um roteador Wi-Fi ligado ao ' + SWE + ' e conectar o ' + NBK + ' a ele. O notebook recebe o endereço sozinho, por DHCP.</p>'
         + tarefa('1. Traga o roteador Wi-Fi')
         + passos('No canto de baixo, à esquerda, clique em ' + ui('grupo0.png', 'Network Devices') + ' e depois em ' + ui('sub-wireless.png', 'Wireless Devices') + '.',
-            'Clique em ' + ui('HomeRouter.png', 'HomeRouter-PT-AC') + ' e depois no espaço branco, perto do ' + NBK + '.',
+            'Clique em ' + ui('HomeRouter.png', 'Home Router') + ' e depois no espaço branco, perto do ' + NBK + '. Ele aparece com o nome Wireless Router0.',
             'Clique no roteador novo, aba ' + aba('Config') + ', e troque o nome:' + campos(['Display Name', 'Roteador-WiFi']))
         + tarefa('2. Ligue o roteador ao switch')
         + passos('Escolha ' + CABO + '.',
-            'Clique no ' + WF + ' e escolha ' + prt('Internet') + '.',
+            'Clique no ' + WF + ' e escolha ' + prt('Internet', 'porta-giga.png') + ' (a primeira da lista).',
             'Clique no ' + SWE + ' e escolha ' + prt('FastEthernet0/3') + '.')
         + tarefa('3. Dê ao roteador um endereço na rede do estúdio')
         + passos('No ' + WF + ', aba ' + aba('Config') + ', clique em <b>Internet</b> (embaixo de INTERFACE).',
@@ -344,8 +352,8 @@ const PAGINAS = [
         + tarefa('5. Conecte o notebook')
         + passos('Clique no ' + NBK + ', aba ' + aba('Config') + ', e clique em <b>Wireless0</b> (embaixo de INTERFACE).',
             'Preencha o mesmo nome de rede e a mesma senha:' + campos(['SSID', 'RadioMarajo'], ['PSK Pass Phrase', 'marajo2026']) + 'com ' + rad('WPA2-PSK') + ' marcado.',
-            'Em IP Configuration, marque ' + rad('DHCP') + '. Em alguns segundos o notebook recebe um endereço 192.168.0.x.')
-        + obs('Deu certo quando aparece uma linha tracejada (o sinal) entre o notebook e o roteador Wi-Fi.'),
+            'Mais embaixo, em IP Configuration, marque ' + rad('DHCP') + '.')
+        + obs('Deu certo quando, em alguns segundos, o IPv4 Address do notebook vira <b>192.168.0.x</b>. Se ficar 169.254.x.x, confira o SSID e a senha: têm que ser iguais aos do roteador.'),
         'os 8 itens do <b>Roteador-WiFi</b> e do <b>Notebook-Locutor</b>.'),
     pagina(6, 'Testar e entregar',
         mapaDesktop('PC-Estudio', ABAS_PC, 'PC', [['Command Prompt', 1], ['Web Browser', 2]], leg('Command Prompt', 'Web Browser'))

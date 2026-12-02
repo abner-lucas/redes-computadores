@@ -13,7 +13,7 @@ const PKA = require('../labs/pka.js');
 
 const SSID = 'RadioMarajo', SENHA = 'marajo2026', MASC = '255.255.255.0';
 const RT = 'Roteador-WiFi', NB = 'Notebook-Locutor';
-const POS = { [RT]: [300, 360], [NB]: [120, 360] };
+const POS = { [RT]: [320, 430], [NB]: [140, 430] };
 
 const lab03 = (() => {
     const arq = path.join(__dirname, '..', 'labs/arquivos/Laboratorio_03_Roteador_Sem_Fio_e_Clientes.pka');
@@ -29,55 +29,87 @@ function dispositivo(rede, nome) {
     if (!d) throw new Error('lab 03 sem ' + nome);
     return '<DEVICE>' + d.slice(0, d.indexOf('</DEVICE>') + '</DEVICE>'.length);
 }
-const [r0, , r2] = redes(lab03).map(([a, b]) => lab03.slice(a, b));
-const ORIGEM = { rtResp: dispositivo(r2, 'Roteador-Sem-Fio'), nbResp: dispositivo(r2, 'Notebook-Sala'), nbAluno: dispositivo(r0, 'Notebook-Sala') };
+// equipamentos criados no próprio Packet Tracer 8.2.2 (os do lab 03 abriam, mas o notebook não se associava ao Wi-Fi):
+// wifi-notebook.pkt = Laptop0 com a placa WPC300N, sem configurar
+// wifi-gabarito.pkt = Wireless Router0 (Internet estática 10.77.77.250/24, gw 10.77.77.1, DNS 10.66.66.77, SSID e senha) + Laptop0 conectado por DHCP
+const nativo = (f) => { const x = zlib.inflateSync(Buffer.from(PKA.abrir(fs.readFileSync(path.join(__dirname, f))).subarray(4))).toString('utf8'); return x.slice(x.indexOf('<PACKETTRACER5>'), x.indexOf('</PACKETTRACER5>')); };
+const nAluno = nativo('wifi-notebook.pkt'), nGab = nativo('wifi-gabarito.pkt');
+const ORIGEM = { rtResp: dispositivo(nGab, 'Wireless Router0'), nbResp: dispositivo(nGab, 'Laptop0'), nbAluno: dispositivo(nAluno, 'Laptop0') };
 
 function trocar(t, de, para) { if (!t.includes(de)) throw new Error('wifi: não achei ' + de); return t.split(de).join(para); }
 const guid = () => '{' + crypto.randomUUID() + '}';
 
+// ---- vista física: cada equipamento tem um nó (com UUID) na árvore física da sua rede
+function inicioDoNo(t, i) {
+    const re = /<\/?NODE>/g; const toks = []; let m;
+    while ((m = re.exec(t)) && m.index < i) toks.push(m);
+    let d = 0;
+    for (let k = toks.length - 1; k >= 0; k--) { if (toks[k][0] === '</NODE>') d++; else { if (d === 0) return toks[k].index; d--; } }
+    throw new Error('nó físico sem início');
+}
+function noFisico(rede, uuid) {
+    const i = rede.indexOf('<UUID_STR>' + uuid + '</UUID_STR>');
+    if (i < 0) throw new Error('nó físico ' + uuid + ' não achado');
+    const s = inicioDoNo(rede, i), re = /<\/?NODE>/g; re.lastIndex = s; let d = 0, m;
+    while ((m = re.exec(rede))) { d += m[0] === '<NODE>' ? 1 : -1; if (d === 0) return rede.slice(s, m.index + 7); }
+    throw new Error('nó físico sem fim');
+}
+// põe "no" como filho do nó físico "pai" (logo antes do </CHILDREN> do próprio pai)
+function inserirFilho(rede, pai, no) {
+    const i = rede.indexOf('<UUID_STR>' + pai + '</UUID_STR>');
+    const s = inicioDoNo(rede, i), c = rede.indexOf('<CHILDREN', s);
+    if (rede.startsWith('<CHILDREN/>', c)) return rede.slice(0, c) + '<CHILDREN>' + no + '</CHILDREN>' + rede.slice(c + 11);
+    const re = /<CHILDREN>|<CHILDREN\/>|<\/CHILDREN>/g; re.lastIndex = c; let d = 0, m;
+    while ((m = re.exec(rede))) {
+        if (m[0] === '<CHILDREN/>') continue;
+        d += m[0] === '<CHILDREN>' ? 1 : -1;
+        if (d === 0) return rede.slice(0, m.index) + no + rede.slice(m.index);
+    }
+    throw new Error('CHILDREN do nó físico pai');
+}
+
 // posição lógica e física (na mesma sala dos outros equipamentos, para o sinal alcançar)
-function posicionar(dev, nome, sala) {
+// sala = caminho físico até o Main Wiring Closet da rede de destino; origem = rede do lab 03 de onde o equipamento veio
+function posicionar(dev, nome, sala, origem) {
     const [x, y] = POS[nome];
     dev = dev.replace(/(<LOGICAL>\s*<X>)[^<]*(<\/X>\s*<Y>)[^<]*(<\/Y>\s*<DEVCLUSTERID>)[^<]*/, '$1' + x + '$2' + y + '$3' + '1-1')
         .replace(/<CUSTOM_IMAGE_PHYSICAL>[^<]*<\/CUSTOM_IMAGE_PHYSICAL>/, '<CUSTOM_IMAGE_PHYSICAL></CUSTOM_IMAGE_PHYSICAL>')
         .replace(/<CUSTOM_IMAGE_LOGICAL>[^<]*<\/CUSTOM_IMAGE_LOGICAL>/, '<CUSTOM_IMAGE_LOGICAL></CUSTOM_IMAGE_LOGICAL>');
-    const fisico = (dev.match(/<PHYSICAL>([^<]*)<\/PHYSICAL>/) || [])[1], pai = (dev.match(/<PARENT_PATH>([^<]*)<\/PARENT_PATH>/) || [])[1];
-    const proprios = fisico.slice(pai.length).split(',').filter(Boolean).map(guid);
-    return dev.replace(/<PHYSICAL>[^<]*<\/PHYSICAL>/, '<PHYSICAL>' + [sala].concat(proprios).join(',') + '</PHYSICAL>')
+    const fisico = (dev.match(/<PHYSICAL>([^<]*)<\/PHYSICAL>/) || [])[1];
+    const antigo = fisico.split(',').pop(), novo = guid();
+    // o roteador novo do aluno aparece no Corporate Office perto de (86, 344); o notebook fica ao lado, dentro do alcance de 250 m
+    const fx = nome === RT ? 86 : 140, fy = nome === RT ? 344 : 320;
+    const no = noFisico(origem, antigo).split(antigo).join(novo)
+        .replace(/^<NODE>\s*<X>[^<]*<\/X>\s*<Y>[^<]*<\/Y>/, '<NODE>\n<X>' + fx + '</X>\n<Y>' + fy + '</Y>')
+        .replace(/(<NAME translate="true">)[^<]*(<\/NAME>)/, '$1' + nome + '$2');
+    dev = dev.replace(/<PHYSICAL>[^<]*<\/PHYSICAL>/, '<PHYSICAL>' + sala + ',' + novo + '</PHYSICAL>')
         .replace(/<PARENT_PATH>[^<]*<\/PARENT_PATH>/, '<PARENT_PATH>' + sala + '</PARENT_PATH>')
-        .replace(/(<PHYSICAL_CPUR>\s*<X_PN>)[^<]*(<\/X_PN>\s*<Y_PN>)[^<]*(<\/Y_PN>\s*<X>)[^<]*(<\/X>\s*<Y>)[^<]*/, '$1' + (nome === RT ? '0.30' : '0.36') + '$2' + '0.40' + '$3' + (nome === RT ? 300 : 360) + '$4' + 300)
+        .replace(/<CONTAINER_ID>[^<]*<\/CONTAINER_ID>/, '<CONTAINER_ID>' + sala.split(',').pop() + '</CONTAINER_ID>')
+        .replace(/(<PHYSICAL_CPUR>\s*<X_PN>)[^<]*(<\/X_PN>\s*<Y_PN>)[^<]*(<\/Y_PN>\s*<X>)[^<]*(<\/X>\s*<Y>)[^<]*/, '$10$20$3' + fx + '$4' + fy)
         .replace(/<SAVE_REF_ID>[^<]*<\/SAVE_REF_ID>/, '<SAVE_REF_ID>save-ref-id:' + BigInt('0x' + crypto.randomBytes(8).toString('hex')).toString() + '</SAVE_REF_ID>');
+    return { dev, no };
 }
 
 function roteadorGabarito(sala) {
-    let d = trocar(ORIGEM.rtResp, '>Roteador-Sem-Fio<', '>' + RT + '<');
-    // Internet com IP fixo na rede do estúdio (1ª porta = Internet)
-    const p = d.indexOf('<PORT>'), q = d.indexOf('</PORT>', p);
-    const porta = d.slice(p, q).replace(/<UP_METHOD>\d+<\/UP_METHOD>/, '<UP_METHOD>5</UP_METHOD>')
-        .replace('<IP/>', '<IP>§WIFI_IP§</IP>').replace('<SUBNET/>', '<SUBNET>' + MASC + '</SUBNET>')
-        .replace('<PORT_GATEWAY/>', '<PORT_GATEWAY>§RT_EST§</PORT_GATEWAY>').replace(/<PORT_DNS>[^<]*<\/PORT_DNS>/, '<PORT_DNS>§SRV_IP§</PORT_DNS>')
-        .replace('<PORT_DHCP_ENABLE>true</PORT_DHCP_ENABLE>', '<PORT_DHCP_ENABLE>false</PORT_DHCP_ENABLE>').replace(/<DHCP_SERVER_IP>[^<]*<\/DHCP_SERVER_IP>/, '<DHCP_SERVER_IP></DHCP_SERVER_IP>');
-    d = d.slice(0, p) + porta + d.slice(q);
-    d = d.replace('<INTERNET_CONNECTION_TYPE>0</INTERNET_CONNECTION_TYPE>', '<INTERNET_CONNECTION_TYPE>2</INTERNET_CONNECTION_TYPE>')
-        .replace(/<DEFAULT_GATEWAY>10\.10\.10\.1<\/DEFAULT_GATEWAY>/, '<DEFAULT_GATEWAY>§RT_EST§</DEFAULT_GATEWAY>')
-        .replace(/<INTERNET_IP_ADDRESS>[^<]*<\/INTERNET_IP_ADDRESS>/, '<INTERNET_IP_ADDRESS>§WIFI_IP§</INTERNET_IP_ADDRESS>')
-        .replace(/<INTERNET_SUBNET_MASK>[^<]*<\/INTERNET_SUBNET_MASK>/, '<INTERNET_SUBNET_MASK>' + MASC + '</INTERNET_SUBNET_MASK>')
-        .split('209.165.200.230').join('§SRV_IP§')
-        .split('10.10.10.11').join('§WIFI_IP§');
-    d = trocar(d, '<SSID>MyHome</SSID>', '<SSID>' + SSID + '</SSID>');
-    d = trocar(d, 'MyPassPhrase1!', SENHA);
-    return posicionar(d, RT, sala);
+    // valores de teste do arquivo nativo viram os marcadores de cada aluno
+    const d = trocar(ORIGEM.rtResp, ">Wireless Router0<", ">" + RT + "<")
+        .split("10.77.77.250").join("§WIFI_IP§").split("10.77.77.1").join("§RT_EST§").split("10.66.66.77").join("§SRV_IP§")
+        .split("10.77.77.0").join("§P_EST§.0");
+    if (/10.77.77|10.66.66/.test(d)) throw new Error("wifi: sobrou endereço de teste no roteador");
+    return posicionar(d, RT, sala, nGab);
 }
-function notebook(origem, sala, gabarito) {
-    let d = trocar(origem, '>Notebook-Sala<', '>' + NB + '<').split('Roteador-Sem-Fio').join(RT);
-    if (gabarito) {
-        d = trocar(d, 'MyHome', SSID); d = trocar(d, 'MyPassPhrase1!', SENHA);
-        d = d.split('209.165.200.230').join('§SRV_IP§');
+function notebook(sala, gabarito) {
+    let d = trocar(gabarito ? ORIGEM.nbResp : ORIGEM.nbAluno, ">Laptop0<", ">" + NB + "<").split("Wireless Router0").join(RT);
+    // o Laptop nativo vem com DHCP ligado no perfil sem fio; o aluno é quem liga (senão o item vem de graça)
+    if (!gabarito) {
+        d = d.replace(/(<SSID>Default<\/SSID>[\s\S]*?<DHCP_ENABLED>)1(<\/DHCP_ENABLED>)/g, '$10$2')
+            .replace(/(<DHCP_CLIENT>\s*<PORT_DATA_MAP>)\s*<PORT_DATA_ENTRY>\s*<PORT>Wireless0<\/PORT>\s*<\/PORT_DATA_ENTRY>/, '$1');
+        if (/<DHCP_CLIENT>\s*<PORT_DATA_MAP>\s*<PORT_DATA_ENTRY>\s*<PORT>Wireless0/.test(d)) throw new Error('wifi: DHCP do notebook continua ligado');
     }
-    return posicionar(d, NB, sala);
+    return posicionar(d, NB, sala, gabarito ? nGab : nAluno);
 }
 
-// sala (wiring closet) de uma rede: os 3 primeiros níveis do caminho físico do Servidor-Radio
+// sala de uma rede: caminho físico até o Corporate Office (onde o Packet Tracer põe os equipamentos novos do aluno)
 function salaDe(rede) {
     const sv = rede.split('<DEVICE>').slice(1).find((x) => /<NAME[^>]*>Servidor-Radio</.test(x));
     return (sv.match(/<PARENT_PATH>([^<]*)<\/PARENT_PATH>/) || [])[1].split(',').slice(0, 3).join(',');
@@ -94,9 +126,13 @@ function equipamentos(xml) {
         const [a, b] = pos[k];
         let rede = xml.slice(a, b);
         const sala = salaDe(rede);
-        let novos = notebook(k === 2 ? ORIGEM.nbResp : ORIGEM.nbAluno, sala, k === 2);
+        const pai = sala.split(',').pop();
+        const n = notebook(sala, k === 2);
+        let novos = n.dev;
+        rede = inserirFilho(rede, pai, n.no);
         if (k === 2) {
-            const rt = roteadorGabarito(sala);
+            const g = roteadorGabarito(sala), rt = g.dev;
+            rede = inserirFilho(rede, pai, g.no);
             novos = rt + novos;
             const refRt = (rt.match(/<SAVE_REF_ID>([^<]*)/) || [])[1], refSw = refDe(rede, 'Switch-Estudio');
             const modelo = rede.match(/<LINK>[\s\S]*?<\/LINK>/)[0];
