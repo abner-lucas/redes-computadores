@@ -109,6 +109,11 @@ function semEstudio(rede) {
 editarRede(0, semEstudio);
 editarRede(1, semEstudio);
 
+/* 3d. Wi-Fi do estúdio: notebook nas 3 redes; roteador Wi-Fi e cabo só no gabarito (o aluno coloca e liga) */
+const WIFI = require('./wifi-radio.cjs');
+xml = WIFI.equipamentos(xml);
+xml = WIFI.comparacoes(xml);
+
 /* 4. notas na topologia (as 3 redes): só português, com a assinatura */
 xml = xml.replace(/<NOTES>([\s\S]*?)<\/NOTES>/g, (bloco) => {
     let n = 0, k = 0;
@@ -118,7 +123,7 @@ xml = xml.replace(/<NOTES>([\s\S]*?)<\/NOTES>/g, (bloco) => {
         : '<TEXT translate="true">Estudio da Radio Comunitaria Marajo\nRede do estudio: §REDE_EST§\nAtividade de: §ALUNO§</TEXT>'));
 });
 
-/* 5. gabarito: 15 itens, com nomes em português */
+/* 5. gabarito: 23 itens (15 da rede com fio + 8 do Wi-Fi), com nomes em português */
 const ALVOS = [
     ['Roteador-Radio', 'Ports', 'FastEthernet0/0', 'Power', 'Porta ligada (servidor)'],
     ['Roteador-Radio', 'Ports', 'FastEthernet0/0', 'IP Address', 'Endereço IP (servidor)'],
@@ -134,7 +139,8 @@ const ALVOS = [
     ['PC-Estudio', 'Default Gateway', 'Gateway padrão'],
     ['PC-Estudio', 'DNS Server', 'Servidor DNS'],
     ['PC-Estudio', 'Ports', 'FastEthernet0', 'Link to Switch-Estudio', 'Connects to FastEthernet0/1', 'Cabo até o Switch-Estudio (Fa0/1)'],
-    ['Roteador-Radio', 'Ports', 'FastEthernet0/1', 'Link to Switch-Estudio', 'Connects to FastEthernet0/2', 'Cabo até o Switch-Estudio (Fa0/2)']
+    ['Roteador-Radio', 'Ports', 'FastEthernet0/1', 'Link to Switch-Estudio', 'Connects to FastEthernet0/2', 'Cabo até o Switch-Estudio (Fa0/2)'],
+    ...WIFI.ALVOS
 ];
 const NOMES_PAIS = { 'Network': 'Rede', 'Ports': 'Portas' };
 {
@@ -184,6 +190,7 @@ const campos = (...c) => '<table class="form">' + c.map(([r, v]) => '<tr><td>' +
 const MASC = '255.255.255.0';
 const PC = dsp('pt-pc.png', 'PC-Estudio'), SWE = dsp('pt-switch.png', 'Switch-Estudio'), RT = dsp('pt-roteador.png', 'Roteador-Radio'), SRV = dsp('pt-servidor.png', 'Servidor-Radio');
 const CABO = ui('CopperStraight.png', 'Copper Straight-Through');
+const WF = dsp('pt-wifi.png', 'Roteador-WiFi'), NBK = dsp('pt-notebook.png', 'Notebook-Locutor');
 
 // mapa em SVG de onde clicar: esquema fiel da tela, com os ícones reais embutidos (não é captura)
 function mapa(larg, alt, corpo, legenda) {
@@ -256,7 +263,7 @@ function pagina(n, titulo, corpo, verif) {
     return '<PAGE translate="true" tabify="0" title=""><![CDATA[<html><head><meta charset="utf-8">' + css + '</head><body>'
         + '<p class="k">IFPA Campus Breves · Redes de Computadores · Atividade avaliativa</p>'
         + '<h1>Rádio Comunitária Marajó no ar</h1>'
-        + '<p class="e">Etapa ' + n + ' de 5 · ' + titulo + '</p>' + corpo
+        + '<p class="e">Etapa ' + n + ' de 6 · ' + titulo + '</p>' + corpo
         + (verif ? '<p class="v">Para conferir, clique em ' + btn('Check Results') + ' e abra <b>Assessment Items</b>: ' + verif + '</p>' : '')
         + '<p class="a">Atividade de <b>§ALUNO§</b></p></body></html>]]></PAGE>';
 }
@@ -317,7 +324,30 @@ const PAGINAS = [
             'Preencha:' + campos(['IPv4 Address', '§PC_IP§'], ['Subnet Mask', MASC], ['Default Gateway', '§RT_EST§'], ['DNS Server', '§SRV_IP§']))
         + obs('O gateway do computador é a porta do roteador do lado do estúdio. O DNS Server é o servidor da rádio.'),
         'os 4 itens de endereço do <b>PC-Estudio</b>.'),
-    pagina(5, 'Testar e entregar',
+    pagina(5, 'Colocar o Wi-Fi no estúdio',
+        '<p>O locutor quer usar o notebook sem fio. Você vai colocar um roteador Wi-Fi ligado ao ' + SWE + ' e conectar o ' + NBK + ' a ele. O notebook recebe o endereço sozinho, por DHCP.</p>'
+        + tarefa('1. Traga o roteador Wi-Fi')
+        + passos('No canto de baixo, à esquerda, clique em ' + ui('grupo0.png', 'Network Devices') + ' e depois em ' + ui('sub-wireless.png', 'Wireless Devices') + '.',
+            'Clique em ' + ui('HomeRouter.png', 'HomeRouter-PT-AC') + ' e depois no espaço branco, perto do ' + NBK + '.',
+            'Clique no roteador novo, aba ' + aba('Config') + ', e troque o nome:' + campos(['Display Name', 'Roteador-WiFi']))
+        + tarefa('2. Ligue o roteador ao switch')
+        + passos('Escolha ' + CABO + '.',
+            'Clique no ' + WF + ' e escolha ' + prt('Internet') + '.',
+            'Clique no ' + SWE + ' e escolha ' + prt('FastEthernet0/3') + '.')
+        + tarefa('3. Dê ao roteador um endereço na rede do estúdio')
+        + passos('No ' + WF + ', aba ' + aba('Config') + ', clique em <b>Internet</b> (embaixo de INTERFACE).',
+            'Marque ' + rad('Static') + ' e preencha:' + campos(['IPv4 Address', '§WIFI_IP§'], ['Subnet Mask', MASC], ['Default Gateway', '§RT_EST§'], ['DNS Server', '§SRV_IP§']))
+        + tarefa('4. Crie a rede Wi-Fi')
+        + passos('Ainda na aba ' + aba('Config') + ', clique em <b>Wireless 2.4G</b>.',
+            'Preencha o nome da rede:' + campos(['SSID', 'RadioMarajo']),
+            'Em Authentication, marque ' + rad('WPA2-PSK') + ' e escreva a senha:' + campos(['PSK Pass Phrase', 'marajo2026']))
+        + tarefa('5. Conecte o notebook')
+        + passos('Clique no ' + NBK + ', aba ' + aba('Config') + ', e clique em <b>Wireless0</b> (embaixo de INTERFACE).',
+            'Preencha o mesmo nome de rede e a mesma senha:' + campos(['SSID', 'RadioMarajo'], ['PSK Pass Phrase', 'marajo2026']) + 'com ' + rad('WPA2-PSK') + ' marcado.',
+            'Em IP Configuration, marque ' + rad('DHCP') + '. Em alguns segundos o notebook recebe um endereço 192.168.0.x.')
+        + obs('Deu certo quando aparece uma linha tracejada (o sinal) entre o notebook e o roteador Wi-Fi.'),
+        'os 8 itens do <b>Roteador-WiFi</b> e do <b>Notebook-Locutor</b>.'),
+    pagina(6, 'Testar e entregar',
         mapaDesktop('PC-Estudio', ABAS_PC, 'PC', [['Command Prompt', 1], ['Web Browser', 2]], leg('Command Prompt', 'Web Browser'))
         + tarefa('1. Teste com ping')
         + passos('No ' + PC + ', abra a aba ' + aba('Desktop') + ' e clique em ' + ui('cmdprompt.png', 'Command Prompt') + '.',
@@ -327,11 +357,15 @@ const PAGINAS = [
         + passos('Feche o Command Prompt e clique em ' + ui('browser.png', 'Web Browser') + '.',
             'Escreva o endereço do servidor:' + campos(['URL', '§SRV_IP§']),
             'Clique em ' + botao('Go') + '. A página da rádio aparece.')
-        + tarefa('3. Confira e entregue')
+        + tarefa('3. Teste pelo Wi-Fi')
+        + passos('No ' + NBK + ', aba ' + aba('Desktop') + ', abra ' + ui('browser.png', 'Web Browser') + '.',
+            'Escreva o mesmo endereço do servidor e clique em ' + botao('Go') + ':' + campos(['URL', '§SRV_IP§']),
+            'A página da rádio aparece também no notebook, agora pelo Wi-Fi.')
+        + tarefa('4. Confira e entregue')
         + passos('Clique em ' + btn('Check Results') + ', embaixo desta janela. O total deve chegar a 100%.',
             'Salve com <b>File › Save</b>.',
             'Entregue o arquivo na Sala de Aula.'),
-        'os 15 itens, com 100% de conclusão.')
+        'os 23 itens, com 100% de conclusão.')
 ];
 // site da rádio no Servidor-Radio (no lugar da página padrão 'Learn IP' do Packet Tracer)
 { const site = require('./site-radio.cjs').aplicar(xml); if (site.trocados !== 6) throw new Error('site da rádio: ' + site.trocados + ' de 6'); xml = site.xml; }
@@ -362,7 +396,7 @@ xml = xml.replace(/<LOCKINGTREE[\s\S]*?<\/LOCKINGTREE>/, (arvore) => arvore.repl
 xml = xml.replace(/<VERSION>8\.1\.1\.0022<\/VERSION>/g, '<VERSION>7.2.2.0418</VERSION>');
 
 /* 7. conferências finais */
-if (/Connect to a Web Server|>Internet</.test(xml)) throw new Error('sobrou texto em inglês do lab 04');
+if (/Connect to a Web Server|<CLUSTER>\s*<NAME translate="true">Internet</.test(xml)) throw new Error('sobrou texto em inglês do lab 04');
 const sobra = xml.match(/192\.168\.1\.\d+|172\.33\.\d+\.\d+/);
 if (sobra) throw new Error('sobrou endereço do lab 04: ' + sobra[0]);
 ['§ALUNO§', '§ASSINATURA§', '§SENHA§', '§REDE_EST§', '§PC_IP§'].forEach((t) => { if (!xml.includes(t)) throw new Error('faltou marcador ' + t); });

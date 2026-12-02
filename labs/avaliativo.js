@@ -2,7 +2,7 @@
  * avaliativo.js · atividade avaliativa "Rádio Comunitária Marajó no ar"
  * - codigo(): SHA-256 da identificação (modo + nomes + matrículas) → código e parâmetros exclusivos
  * - preencher(): troca os marcadores §…§ do modelo pelos valores do aluno/dupla
- * - auditar(): lê o XML de um arquivo entregue, confere a assinatura e corrige os 15 itens
+ * - auditar(): lê o XML de um arquivo entregue, confere a assinatura e corrige os 23 itens
  * Funciona no navegador (window.Avaliativo) e no Node (require), com crypto.subtle nos dois.
  */
 (function (raiz, fabrica) {
@@ -11,6 +11,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
     var VERSAO = 'AV1';
+    var WIFI_SSID = 'RadioMarajo', WIFI_SENHA = 'marajo2026';
     var subtle = (typeof crypto !== 'undefined' && crypto.subtle) ? crypto.subtle : require('crypto').webcrypto.subtle;
 
     /* nomes e matrículas: só letras, números, espaço, hífen, ponto e apóstrofo (nada que quebre XML) */
@@ -49,6 +50,7 @@
         return {
             P_EST: pEst, P_SRV: pSrv, REDE_EST: pEst + '.0', REDE_SRV: pSrv + '.0',
             RT_EST: pEst + '.1', RT_SRV: pSrv + '.1', PC_IP: pEst + '.' + pc, SRV_IP: pSrv + '.' + sv,
+            WIFI_IP: pEst + '.250',
             MASCARA: '255.255.255.0'
         };
     }
@@ -133,13 +135,23 @@
             if (m) cabos.push([(refs[m[1]] || '?') + ':' + m[2], (refs[m[3]] || '?') + ':' + m[4]].sort().join('|'));
         });
         function ligado(a, b) { return cabos.indexOf([a, b].sort().join('|')) >= 0; }
+        // Wi-Fi: roteador sem fio (1ª porta = Internet) e notebook com placa sem fio
+        var wf = dispositivo(rede, 'Roteador-WiFi'), nb = dispositivo(rede, 'Notebook-Locutor');
+        var wfNet = (wf.match(/<PORT>[\s\S]*?<\/PORT>/) || [''])[0];
+        var nbSem = (nb.match(/<PORT>[\s\S]*?<\/PORT>/g) || []).filter(function (p) { return /<TYPE>eHostWireless/.test(p); })[0] || '';
         return {
             cabos: { pcSw: ligado('PC-Estudio:FastEthernet0', 'Switch-Estudio:FastEthernet0/1'), swRt: ligado('Switch-Estudio:FastEthernet0/2', 'Roteador-Radio:FastEthernet0/1') },
             existe: { rt: !!rt, pc: !!pc, sv: !!sv },
             rtSrv: { power: campo(pr[0] || '', 'POWER'), ip: campo(pr[0] || '', 'IP'), mask: campo(pr[0] || '', 'SUBNET') },
             rtEst: { power: campo(pr[1] || '', 'POWER'), ip: campo(pr[1] || '', 'IP'), mask: campo(pr[1] || '', 'SUBNET') },
             sv: { ip: campo(ps, 'IP'), mask: campo(ps, 'SUBNET'), gw: campo(sv, 'GATEWAY') || campo(ps, 'PORT_GATEWAY') },
-            pc: { ip: campo(pp, 'IP'), mask: campo(pp, 'SUBNET'), gw: campo(pc, 'GATEWAY') || campo(pp, 'PORT_GATEWAY'), dns: dnsPc }
+            pc: { ip: campo(pp, 'IP'), mask: campo(pp, 'SUBNET'), gw: campo(pc, 'GATEWAY') || campo(pp, 'PORT_GATEWAY'), dns: dnsPc },
+            wifi: {
+                existe: !!wf, cabo: ligado('Roteador-WiFi:Internet', 'Switch-Estudio:FastEthernet0/3'),
+                ip: campo(wf, 'INTERNET_IP_ADDRESS') || campo(wfNet, 'IP'), mask: campo(wf, 'INTERNET_SUBNET_MASK') || campo(wfNet, 'SUBNET'),
+                gw: campo(wf, 'DEFAULT_GATEWAY'), ssid: campo(wf, 'SSID'), senha: campo(wf, 'KEY')
+            },
+            nb: { dhcp: campo(nbSem, 'PORT_DHCP_ENABLE') === 'true', ssid: (nb.match(/<SSID>([^<]+)<\/SSID>/) || [])[1] || '', senha: (nb.match(/<(?:KEY|WEP_KEY)>([^<]+)<\/(?:KEY|WEP_KEY)>/) || [])[1] || '' }
         };
     }
 
@@ -160,7 +172,15 @@
             ['PC-Estudio', 'Endereço IP', c.pc.ip === p.PC_IP, p.PC_IP, c.pc.ip],
             ['PC-Estudio', 'Máscara de sub-rede', c.pc.mask === M, M, c.pc.mask],
             ['PC-Estudio', 'Gateway padrão', c.pc.gw === p.RT_EST, p.RT_EST, c.pc.gw],
-            ['PC-Estudio', 'Servidor DNS', c.pc.dns === p.SRV_IP, p.SRV_IP, c.pc.dns]
+            ['PC-Estudio', 'Servidor DNS', c.pc.dns === p.SRV_IP, p.SRV_IP, c.pc.dns],
+            ['Roteador-WiFi', 'Cabo Internet → Switch-Estudio Fa0/3', c.wifi.cabo, 'ligado', c.wifi.existe ? (c.wifi.cabo ? 'ligado' : 'sem o cabo certo') : 'Roteador-WiFi não existe'],
+            ['Roteador-WiFi', 'Internet · endereço IP', c.wifi.ip === p.WIFI_IP, p.WIFI_IP, c.wifi.ip],
+            ['Roteador-WiFi', 'Internet · máscara', c.wifi.mask === M, M, c.wifi.mask],
+            ['Roteador-WiFi', 'Internet · gateway', c.wifi.gw === p.RT_EST, p.RT_EST, c.wifi.gw],
+            ['Roteador-WiFi', 'Nome da rede Wi-Fi (SSID)', c.wifi.ssid === WIFI_SSID, WIFI_SSID, c.wifi.ssid],
+            ['Roteador-WiFi', 'Senha do Wi-Fi', c.wifi.senha === WIFI_SENHA, WIFI_SENHA, c.wifi.senha],
+            ['Notebook-Locutor', 'Endereço por DHCP', c.nb.dhcp, 'DHCP', c.nb.dhcp ? 'DHCP' : 'Static'],
+            ['Notebook-Locutor', 'Conectado ao Wi-Fi (SSID e senha)', c.nb.ssid === WIFI_SSID && c.nb.senha === WIFI_SENHA, WIFI_SSID, c.nb.ssid]
         ].map(function (x) { return { dispositivo: x[0], item: x[1], ok: x[2], esperado: x[3], encontrado: x[4] || '(vazio)' }; });
     }
 

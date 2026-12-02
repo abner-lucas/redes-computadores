@@ -32,7 +32,7 @@ const PAGINAS = {
         + '<td bgcolor="#dff7ec" width="33%"><b>Mural dos ouvintes</b><br>Recados das comunidades do rio.<br><a href="mural.html">Ler os recados →</a></td>'
         + '<td bgcolor="#e3ebff" width="33%"><b>Como você chegou aqui</b><br>O caminho que esta página fez.<br><a href="caminho.html">Ver o caminho →</a></td>'
         + '</tr></table>'
-        + '<p><font color="' + CINZA + '">Agora volte às orientações e clique em <b>Check Results</b> para conferir os 15 itens.</font></p>'),
+        + '<p><font color="' + CINZA + '">Agora volte às orientações e clique em <b>Check Results</b> para conferir os 23 itens.</font></p>'),
     'programacao.html': moldura('programacao.html',
         '<h2><font color="' + AZUL + '">Programação de hoje</font></h2>'
         + '<table width="100%" cellpadding="8" cellspacing="1" bgcolor="#d5ddf2">'

@@ -17,7 +17,7 @@
 
     function mostrarValores(p) {
         var v = {
-            PC_IP: p.PC_IP, SRV_IP: p.SRV_IP, RT_EST: p.RT_EST, RT_SRV: p.RT_SRV,
+            PC_IP: p.PC_IP, SRV_IP: p.SRV_IP, RT_EST: p.RT_EST, RT_SRV: p.RT_SRV, WIFI_IP: p.WIFI_IP,
             GW_PC: 'gateway · ' + p.RT_EST, DNS_PC: 'DNS · ' + p.SRV_IP, GW_SRV: 'gateway · ' + p.RT_SRV,
             REDE_EST_TXT: 'rede ' + p.REDE_EST, REDE_SRV_TXT: 'rede ' + p.REDE_SRV,
             NOTA_EST: 'Rede do estudio: ' + p.REDE_EST, NOTA_SRV: 'Rede do servidor: ' + p.REDE_SRV
@@ -79,7 +79,7 @@
 
         btn.disabled = true; btn.textContent = 'Gerando…';
         var codigo;
-        Promise.all([fetch('./arquivos/avaliativo-modelo.bin?v=2026.12.02b').then(function (r) { if (!r.ok) throw new Error('modelo'); return r.arrayBuffer(); }), AV.codigo(id)])
+        Promise.all([fetch('./arquivos/avaliativo-modelo.bin?v=2026.12.02c').then(function (r) { if (!r.ok) throw new Error('modelo'); return r.arrayBuffer(); }), AV.codigo(id)])
             .then(function (res) {
                 codigo = res[1];
                 return bytes(new Blob([res[0]]).stream().pipeThrough(new DecompressionStream('deflate')));

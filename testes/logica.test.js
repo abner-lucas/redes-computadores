@@ -158,7 +158,12 @@ test('avaliativo: arquivo gerado tem assinatura válida, gabarito do aluno e com
     const aud = await AV.auditar(xml);
     assert.deepEqual(aud.conferencias.filter(c => !c.ok).map(c => c.texto), []);
     assert.equal(aud.certos, 0);
-    assert.equal(aud.total, 15);
+    assert.equal(aud.total, 23);
+    // o gabarito (rede 2) no lugar da rede do aluno tem que tirar 23 de 23
+    const pos = []; let i = 0; while ((i = xml.indexOf('<PACKETTRACER5>', i)) >= 0) { const f = xml.indexOf('</PACKETTRACER5>', i); pos.push([i, f]); i = f; }
+    const certo = xml.slice(0, pos[0][0]) + xml.slice(pos[2][0], pos[2][1]) + xml.slice(pos[0][1]);
+    const ac = await AV.auditar(certo);
+    assert.deepEqual(ac.itens.filter(x => !x.ok).map(x => x.dispositivo + ': ' + x.item + ' = ' + x.encontrado), []);
     // fraude: trocar o nome no perfil sem refazer o código
     const fraude = xml.replace('<NAME>Ana Souza</NAME>', '<NAME>Outra Pessoa</NAME>').replace('|Ana Souza:2026001', '|Outra Pessoa:2026001');
     const af = await AV.auditar(fraude);

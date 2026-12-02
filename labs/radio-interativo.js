@@ -41,6 +41,9 @@
         'Copper Straight-Through': 'Cabo de par trançado direto (linha preta contínua no Packet Tracer) para ligar equipamentos diferentes.',
         'Port Status': 'Chave liga/desliga de uma interface do roteador. No Packet Tracer ela começa desligada (triângulo vermelho).',
         'ping': 'Comando que envia pacotes ICMP de teste até outro endereço IP para verificar se há resposta (Reply from).',
+        'SSID': 'Nome da rede Wi-Fi. O notebook só se conecta se o nome for igual ao do roteador.',
+        'WPA2-PSK': 'Tipo de proteção do Wi-Fi com senha compartilhada: quem não sabe a senha não entra.',
+        'DHCP': 'Serviço que entrega o endereço IP automaticamente, sem digitar nada no aparelho.',
         'Check Results': 'Botão na janela da atividade do Packet Tracer que mostra sua porcentagem e quais itens já foram cumpridos.'
     };
 
@@ -191,7 +194,7 @@
             svg: '<svg viewBox="0 0 56 40"><rect x="16" y="7" width="24" height="26" rx="3" fill="none" stroke="#f0a067" stroke-width="2"/><path d="M8 20h22m-5-5 5 5-5 5" fill="none" stroke="#7fd39c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
         },
         {
-            termo: 'Subnet Mask', cat: 'enderecos', etiqueta: '255.255.255.0 (/24)',
+            termo: 'Subnet Mask', cat: 'enderecos', etiqueta: '255.255.255.0',
             desc: 'Define o tamanho da rede. Com 255.255.255.0, os 3 primeiros números identificam a rede e o último identifica o equipamento.',
             onde: 'Etapas 2, 3 e 4 · Todos os equipamentos',
             svg: '<svg viewBox="0 0 56 40"><rect x="6" y="12" width="30" height="16" rx="3" fill="#2b5ca8"/><rect x="38" y="12" width="12" height="16" rx="3" fill="#3fa45b"/><text x="21" y="23" fill="#fff" font-family="monospace" font-size="7.5" text-anchor="middle">REDE</text><text x="44" y="23" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">ID</text></svg>'
