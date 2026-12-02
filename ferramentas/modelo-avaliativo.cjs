@@ -333,6 +333,8 @@ const PAGINAS = [
             'Entregue o arquivo na Sala de Aula.'),
         'os 15 itens, com 100% de conclusão.')
 ];
+// site da rádio no Servidor-Radio (no lugar da página padrão 'Learn IP' do Packet Tracer)
+{ const site = require('./site-radio.cjs').aplicar(xml); if (site.trocados !== 6) throw new Error('site da rádio: ' + site.trocados + ' de 6'); xml = site.xml; }
 xml = xml.replace(/<INSTRUCTIONS([^>]*)>[\s\S]*?<\/INSTRUCTIONS>/, (m, at) => '<INSTRUCTIONS' + at + '>' + PAGINAS.join('') + '</INSTRUCTIONS>');
 xml = xml.replace(/<USER_PROFILE>\s*<NAME>[^<]*<\/NAME>\s*<EMAIL>[^<]*<\/EMAIL>\s*<ADDITIONAL_INFO>[^<]*<\/ADDITIONAL_INFO>\s*<\/USER_PROFILE>/g,
     '<USER_PROFILE>\n   <NAME>§ALUNO§</NAME>\n   <EMAIL>§IDENT§</EMAIL>\n   <ADDITIONAL_INFO>§ASSINATURA§</ADDITIONAL_INFO>\n  </USER_PROFILE>');
