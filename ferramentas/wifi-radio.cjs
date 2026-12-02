@@ -39,6 +39,16 @@ const ORIGEM = { rtResp: dispositivo(nGab, 'Wireless Router0'), nbResp: disposit
 function trocar(t, de, para) { if (!t.includes(de)) throw new Error('wifi: não achei ' + de); return t.split(de).join(para); }
 const guid = () => '{' + crypto.randomUUID() + '}';
 
+// ---- compatibilidade: os equipamentos foram criados no 8.2.2; tira o que só o formato 8.2 conhece
+// (estado do DHCPv6, CONTAINER_ID da vista física e concessões de DHCP já registradas). Nada disso é usado na atividade.
+function semTags82(d) {
+    const s = d.replace(/<ENABLED_PORTS>[\s\S]*?<\/ENABLED_PORTS>/g, (b) => (/<DHCPV6_CLIENT>/.test(b) ? '<ENABLED_PORTS/>' : b))
+        .replace(/\s*<CONTAINER_ID>[^<]*<\/CONTAINER_ID>/g, '')
+        .replace(/<DHCP_POOL_LEASES>[\s\S]*?<\/DHCP_POOL_LEASES>/g, '<DHCP_POOL_LEASES/>');
+    if (/<(DHCPV6_CLIENT|CONTAINER_ID|DHCP_POOL_LEASE)>/.test(s)) throw new Error('wifi: sobrou tag do formato 8.2');
+    return s;
+}
+
 // ---- vista física: cada equipamento tem um nó (com UUID) na árvore física da sua rede
 function inicioDoNo(t, i) {
     const re = /<\/?NODE>/g; const toks = []; let m;
@@ -87,7 +97,7 @@ function posicionar(dev, nome, sala, origem) {
         .replace(/<CONTAINER_ID>[^<]*<\/CONTAINER_ID>/, '<CONTAINER_ID>' + sala.split(',').pop() + '</CONTAINER_ID>')
         .replace(/(<PHYSICAL_CPUR>\s*<X_PN>)[^<]*(<\/X_PN>\s*<Y_PN>)[^<]*(<\/Y_PN>\s*<X>)[^<]*(<\/X>\s*<Y>)[^<]*/, '$10$20$3' + fx + '$4' + fy)
         .replace(/<SAVE_REF_ID>[^<]*<\/SAVE_REF_ID>/, '<SAVE_REF_ID>save-ref-id:' + BigInt('0x' + crypto.randomBytes(8).toString('hex')).toString() + '</SAVE_REF_ID>');
-    return { dev, no };
+    return { dev: semTags82(dev), no };
 }
 
 function roteadorGabarito(sala) {

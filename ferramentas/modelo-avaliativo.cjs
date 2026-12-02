@@ -424,7 +424,7 @@ const PAGINAS = [
             'Escreva o mesmo endereço do servidor e clique em ' + botao('Go') + ':' + campos(['URL', '§SRV_IP§']),
             'A página da rádio aparece também no notebook, agora pelo Wi-Fi.')
         + tarefa('4. Confira e entregue')
-        + passos('Clique em ' + btn('Check Results') + ', embaixo desta janela. O total deve chegar a 100%.',
+        + passos('Clique em ' + btn('Check Results') + ', embaixo desta janela. O total deve chegar a 100%. Se faltar algo logo depois de conectar o notebook, espere uns segundos e clique de novo: o Wi-Fi demora um pouco para se conectar.',
             'Salve com <b>File › Save</b>.',
             'Entregue o arquivo na Sala de Aula.'),
         'os 23 itens, com 100% de conclusão.')
