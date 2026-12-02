@@ -79,7 +79,7 @@
 
         btn.disabled = true; btn.textContent = 'Gerando…';
         var codigo;
-        Promise.all([fetch('./arquivos/avaliativo-modelo.bin?v=2026.12.01f').then(function (r) { if (!r.ok) throw new Error('modelo'); return r.arrayBuffer(); }), AV.codigo(id)])
+        Promise.all([fetch('./arquivos/avaliativo-modelo.bin?v=2026.12.02a').then(function (r) { if (!r.ok) throw new Error('modelo'); return r.arrayBuffer(); }), AV.codigo(id)])
             .then(function (res) {
                 codigo = res[1];
                 return bytes(new Blob([res[0]]).stream().pipeThrough(new DecompressionStream('deflate')));

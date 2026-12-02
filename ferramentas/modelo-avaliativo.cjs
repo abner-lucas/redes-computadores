@@ -237,7 +237,8 @@ const ABAS_PC = ['Physical', 'Config', 'Desktop', 'Programming', 'Attributes'], 
 
 const css = '<style>body{font-family:Arial,Helvetica,sans-serif;font-size:14pt;color:#162033;line-height:1.6;margin:14px 16px}'
     + '.k{font-size:11pt;color:#1d5fa8;font-weight:bold;margin:0 0 2px}h1{font-size:18pt;margin:0 0 8px;border-bottom:2px solid #1d5fa8;padding-bottom:5px}'
-    + '.e{font-size:14pt;color:#124888;font-weight:bold;margin:12px 0 6px}'
+    + '.e{font-size:14pt;color:#124888;font-weight:bold;margin:12px 0 6px}.s{font-weight:bold;color:#162033;margin:16px 0 4px;padding-bottom:2px;border-bottom:1px solid #d5dde8}.o{color:#3d4b60;font-size:13pt}'
+    + 'ol{margin:4px 0 10px;padding-left:26px}li{margin:0 0 7px;padding-left:2px}li::marker{color:#1d5fa8;font-weight:bold}li .form{margin:6px 0 2px}'
     + 'p{margin:0 0 10px}code{font-family:Consolas,monospace;font-weight:bold;color:#0b3c78;background:#f0f5fc;padding:1px 4px}'
     + '.v{border-left:4px solid #2e9b5f;padding:2px 0 2px 10px;margin:12px 0;font-size:13pt;color:#154d2b}'
     + '.a{font-size:11pt;color:#52637a;margin-top:12px}'
@@ -248,7 +249,7 @@ const css = '<style>body{font-family:Arial,Helvetica,sans-serif;font-size:14pt;c
     + '.chk,.rad{white-space:nowrap}.chk i{display:inline-block;width:15px;height:15px;line-height:15px;text-align:center;font-style:normal;font-size:11px;color:#fff;background:#1f6fd1;border-radius:3px;margin-right:4px}'
     + '.rad i{display:inline-block;width:9px;height:9px;border:3px solid #1f6fd1;border-radius:50%;margin-right:4px;vertical-align:-1px;background:radial-gradient(#1f6fd1 40%,#fff 45%)}'
     + '.form{border-collapse:separate;border-spacing:10px 6px;background:#f0f0f0;border:1px solid #c8c8c8;margin:4px 0 12px;font-family:"Segoe UI",Arial,sans-serif;font-size:12.5pt}'
-    + '.form td:first-child{color:#111;padding-right:6px;white-space:nowrap}.form span{display:inline-block;min-width:190px;background:#fff;border:1px solid #c8c8c8;border-bottom-color:#8a8a8a;padding:2px 8px;font-family:Consolas,monospace;font-weight:bold;color:#0b3c78}'
+    + '.form td:first-child{color:#111;padding-right:6px;white-space:nowrap}.form span{display:inline-block;min-width:150px;background:#fff;border:1px solid #c8c8c8;border-bottom-color:#8a8a8a;padding:2px 8px;font-family:Consolas,monospace;font-weight:bold;color:#0b3c78}'
     + '.mapa{margin:8px 0 12px}.mapa img{max-width:100%;height:auto}.mapa p{margin:2px 0 0;font-size:11pt;color:#52637a}'
     + '.n{display:inline-block;width:17px;height:17px;line-height:17px;text-align:center;border-radius:50%;background:#e0a200;color:#1a1200;font-weight:bold;font-size:10pt}</style>';
 function pagina(n, titulo, corpo, verif) {
@@ -259,48 +260,77 @@ function pagina(n, titulo, corpo, verif) {
         + (verif ? '<p class="v">Para conferir, clique em ' + btn('Check Results') + ' e abra <b>Assessment Items</b>: ' + verif + '</p>' : '')
         + '<p class="a">Atividade de <b>§ALUNO§</b></p></body></html>]]></PAGE>';
 }
+// cada etapa em tópicos: subtítulo curto por tarefa e uma ação por item numerado
+const tarefa = (t) => '<p class="s">' + t + '</p>';
+const passos = (...it) => '<ol>' + it.map((x) => '<li>' + x + '</li>').join('') + '</ol>';
+const obs = (t) => '<p class="o">' + t + '</p>';
 const PAGINAS = [
     pagina(1, 'Montar o estúdio: computador e cabos',
-        '<p>Antes de começar, uma dica: marque a caixa ' + chk('Dock') + ', embaixo desta janela. Assim estas orientações ficam encaixadas ao lado da rede.</p>'
-        + '<p>O estúdio ainda está vazio: não tem computador nem cabos. Veja onde ficam as coisas na tela:</p>'
+        obs('Dica: marque ' + chk('Dock') + ', embaixo desta janela, para encaixar estas orientações ao lado da rede.')
+        + '<p>O estúdio ainda está vazio. Veja onde ficam as coisas na tela:</p>'
         + mapaTela
-        + '<p><b>Primeiro, traga o computador.</b> No canto de baixo, à esquerda, clique em ' + ui('grupo1.png', 'End Devices') + ' e depois em ' + ui('ArtificialWorkstation.png', 'PC') + '. Agora clique no espaço branco à esquerda do ' + SWE + ': o computador aparece ali, com o nome PC0.</p>'
-        + '<p><b>Dê o nome certo a ele.</b> Clique no PC0, vá na aba ' + aba('Config') + ', apague PC0 e escreva o nome assim, com hífen e sem acento:</p>'
-        + campos(['Display Name', 'PC-Estudio'])
-        + '<p><b>Agora o primeiro cabo.</b> Clique em ' + ui('grupo3.png', 'Connections') + ' e escolha ' + CABO + ', a linha preta contínua. Clique no ' + PC + ' e, na lista que abre, escolha ' + prt('FastEthernet0') + '. Depois clique no ' + SWE + ' e escolha ' + prt('FastEthernet0/1') + '.</p>'
-        + '<p><b>Falta ligar o switch ao roteador.</b> Pegue outro ' + CABO + ', clique no ' + SWE + ' e escolha ' + prt('FastEthernet0/2') + '. Em seguida clique no ' + RT + ' e escolha ' + prt('FastEthernet0/1') + '.</p>'
-        + '<p>Ligou na porta errada? A lista só mostra as portas livres, então é fácil escorregar. Clique em ' + ui('apagar.png', 'Delete') + ' (o 3º ícone da segunda barra de cima), clique no cabo errado e ligue de novo.</p>',
+        + tarefa('1. Traga o computador')
+        + passos('No canto de baixo, à esquerda, clique em ' + ui('grupo1.png', 'End Devices') + '.',
+            'Clique em ' + ui('ArtificialWorkstation.png', 'PC') + '.',
+            'Clique no espaço branco, à esquerda do ' + SWE + '. Aparece o PC0.')
+        + tarefa('2. Dê o nome certo a ele')
+        + passos('Clique no PC0 e abra a aba ' + aba('Config') + '.',
+            'Apague PC0 e escreva o nome assim, com hífen e sem acento:' + campos(['Display Name', 'PC-Estudio']),
+            'Feche a janela.')
+        + tarefa('3. Ligue o computador ao switch')
+        + passos('Clique em ' + ui('grupo3.png', 'Connections') + ' e escolha ' + CABO + ' (linha preta contínua).',
+            'Clique no ' + PC + ' e escolha ' + prt('FastEthernet0') + '.',
+            'Clique no ' + SWE + ' e escolha ' + prt('FastEthernet0/1') + '.')
+        + tarefa('4. Ligue o switch ao roteador')
+        + passos('Escolha outro ' + CABO + '.',
+            'Clique no ' + SWE + ' e escolha ' + prt('FastEthernet0/2') + '.',
+            'Clique no ' + RT + ' e escolha ' + prt('FastEthernet0/1') + '.')
+        + obs('Errou a porta? Clique em ' + ui('apagar.png', 'Delete') + ' (3º ícone da segunda barra de cima), clique no cabo errado e ligue de novo.'),
         'os 2 itens <b>Link to Switch-Estudio</b> (um no PC-Estudio, outro no Roteador-Radio).'),
     pagina(2, 'Ligar o roteador às duas redes',
-        '<p>O roteador é a ponte entre o estúdio e a sala do servidor, mas as duas portas dele vêm desligadas. Vamos ligar cada uma e dar um endereço a ela.</p>'
-        + '<p>Clique no ' + RT + ' e abra a aba ' + aba('Config') + '. Na lista da esquerda, embaixo de INTERFACE, clique em ' + prt('FastEthernet0/1') + ': é a porta do lado do estúdio. Marque ' + chk('On') + ' em Port Status e preencha:</p>'
+        '<p>As duas portas do roteador vêm desligadas. Você vai ligar cada uma e dar um endereço a ela.</p>'
         + mapaRoteador
-        + campos(['IPv4 Address', '§RT_EST§'], ['Subnet Mask', MASC])
-        + '<p>Agora clique em ' + prt('FastEthernet0/0') + ', a porta do lado do servidor. Faça o mesmo: marque ' + chk('On') + ' e preencha:</p>'
-        + campos(['IPv4 Address', '§RT_SRV§'], ['Subnet Mask', MASC])
-        + '<p>Ao ligar as portas, os triângulos nas pontas dos cabos ficam verdes.</p>',
+        + tarefa('1. Porta do lado do estúdio')
+        + passos('Clique no ' + RT + ' e abra a aba ' + aba('Config') + '.',
+            'Embaixo de INTERFACE, clique em ' + prt('FastEthernet0/1') + '.',
+            'Em Port Status, marque ' + chk('On') + '.',
+            'Preencha:' + campos(['IPv4 Address', '§RT_EST§'], ['Subnet Mask', MASC]))
+        + tarefa('2. Porta do lado do servidor')
+        + passos('Clique em ' + prt('FastEthernet0/0') + '.',
+            'Marque ' + chk('On') + '.',
+            'Preencha:' + campos(['IPv4 Address', '§RT_SRV§'], ['Subnet Mask', MASC]))
+        + obs('Ao ligar as portas, os triângulos nas pontas dos cabos ficam verdes.'),
         'os 6 itens do <b>Roteador-Radio</b>.'),
     pagina(3, 'Endereçar o servidor da rádio',
-        '<p>Agora o servidor, que guarda a página da rádio. Clique no ' + SRV + ', abra a aba ' + aba('Desktop') + ' e clique em ' + ui('ipconfig.png', 'IP Configuration') + ':</p>'
-        + mapaDesktop('Servidor-Radio', ABAS_SRV, 'SRV', [['aba', 1], ['IP Configuration', 2]], leg('aba Desktop', 'IP Configuration'))
-        + '<p>Confira se ' + rad('Static') + ' está marcado e preencha:</p>'
-        + campos(['IPv4 Address', '§SRV_IP§'], ['Subnet Mask', MASC], ['Default Gateway', '§RT_SRV§'])
-        + '<p>O gateway é a porta do roteador do lado do servidor. O DNS Server do servidor fica como está. Não tem botão de salvar: o valor vale assim que você sai do campo.</p>',
+        mapaDesktop('Servidor-Radio', ABAS_SRV, 'SRV', [['aba', 1], ['IP Configuration', 2]], leg('aba Desktop', 'IP Configuration'))
+        + passos('Clique no ' + SRV + ' e abra a aba ' + aba('Desktop') + '.',
+            'Clique em ' + ui('ipconfig.png', 'IP Configuration') + '.',
+            'Confira se ' + rad('Static') + ' está marcado.',
+            'Preencha:' + campos(['IPv4 Address', '§SRV_IP§'], ['Subnet Mask', MASC], ['Default Gateway', '§RT_SRV§']))
+        + obs('O DNS Server do servidor fica como está. Não tem botão de salvar: o valor vale assim que você sai do campo.'),
         'os 3 itens do <b>Servidor-Radio</b>.'),
     pagina(4, 'Endereçar o computador do estúdio',
-        '<p>Falta o computador do estúdio. Clique no ' + PC + ', abra a aba ' + aba('Desktop') + ' e clique em ' + ui('ipconfig.png', 'IP Configuration') + ':</p>'
-        + mapaDesktop('PC-Estudio', ABAS_PC, 'PC', [['aba', 1], ['IP Configuration', 2]], leg('aba Desktop', 'IP Configuration'))
-        + '<p>Deixe ' + rad('Static') + ' marcado e preencha:</p>'
-        + campos(['IPv4 Address', '§PC_IP§'], ['Subnet Mask', MASC], ['Default Gateway', '§RT_EST§'], ['DNS Server', '§SRV_IP§'])
-        + '<p>Repare que o gateway agora é a porta do roteador do lado do estúdio. E no DNS Server vai o endereço do servidor da rádio.</p>',
+        mapaDesktop('PC-Estudio', ABAS_PC, 'PC', [['aba', 1], ['IP Configuration', 2]], leg('aba Desktop', 'IP Configuration'))
+        + passos('Clique no ' + PC + ' e abra a aba ' + aba('Desktop') + '.',
+            'Clique em ' + ui('ipconfig.png', 'IP Configuration') + '.',
+            'Deixe ' + rad('Static') + ' marcado.',
+            'Preencha:' + campos(['IPv4 Address', '§PC_IP§'], ['Subnet Mask', MASC], ['Default Gateway', '§RT_EST§'], ['DNS Server', '§SRV_IP§']))
+        + obs('O gateway do computador é a porta do roteador do lado do estúdio. O DNS Server é o servidor da rádio.'),
         'os 4 itens de endereço do <b>PC-Estudio</b>.'),
     pagina(5, 'Testar e entregar',
-        '<p>Hora de ver a rádio no ar. No ' + PC + ', abra a aba ' + aba('Desktop') + ':</p>'
-        + mapaDesktop('PC-Estudio', ABAS_PC, 'PC', [['Command Prompt', 1], ['Web Browser', 2]], leg('Command Prompt, para o ping', 'Web Browser, para a página'))
-        + '<p>Clique em ' + ui('cmdprompt.png', 'Command Prompt') + ', digite <code>ping §SRV_IP§</code> e aperte Enter. A primeira resposta pode vir como “Request timed out”; as seguintes devem mostrar <b>Reply from</b>.</p>'
-        + '<p>Feche o Command Prompt e clique em ' + ui('browser.png', 'Web Browser') + '. Escreva o endereço do servidor em URL e clique em ' + botao('Go') + ':</p>'
-        + campos(['URL', '§SRV_IP§'])
-        + '<p>A página da rádio aparece. Agora clique em ' + btn('Check Results') + ', embaixo desta janela: o total deve chegar a 100%. Para terminar, salve com <b>File › Save</b> e entregue o arquivo na Sala de Aula.</p>',
+        mapaDesktop('PC-Estudio', ABAS_PC, 'PC', [['Command Prompt', 1], ['Web Browser', 2]], leg('Command Prompt', 'Web Browser'))
+        + tarefa('1. Teste com ping')
+        + passos('No ' + PC + ', abra a aba ' + aba('Desktop') + ' e clique em ' + ui('cmdprompt.png', 'Command Prompt') + '.',
+            'Digite <code>ping §SRV_IP§</code> e aperte Enter.',
+            'Deu certo quando aparece <b>Reply from</b>. O primeiro “Request timed out” é normal.')
+        + tarefa('2. Abra a página da rádio')
+        + passos('Feche o Command Prompt e clique em ' + ui('browser.png', 'Web Browser') + '.',
+            'Escreva o endereço do servidor:' + campos(['URL', '§SRV_IP§']),
+            'Clique em ' + botao('Go') + '. A página da rádio aparece.')
+        + tarefa('3. Confira e entregue')
+        + passos('Clique em ' + btn('Check Results') + ', embaixo desta janela. O total deve chegar a 100%.',
+            'Salve com <b>File › Save</b>.',
+            'Entregue o arquivo na Sala de Aula.'),
         'os 15 itens, com 100% de conclusão.')
 ];
 xml = xml.replace(/<INSTRUCTIONS([^>]*)>[\s\S]*?<\/INSTRUCTIONS>/, (m, at) => '<INSTRUCTIONS' + at + '>' + PAGINAS.join('') + '</INSTRUCTIONS>');
