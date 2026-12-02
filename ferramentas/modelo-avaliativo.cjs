@@ -250,6 +250,56 @@ const mapaDesktop = (nome, abaNomes, tipo, alvos, legenda) => mapa(440, 160,
     }).join(''), legenda);
 const ABAS_PC = ['Physical', 'Config', 'Desktop', 'Programming', 'Attributes'], ABAS_SRV = ['Physical', 'Config', 'Services', 'Desktop', 'Programming', 'Attributes'];
 
+// ---- mapas da etapa Wi-Fi (telas conferidas no Packet Tracer 8.2.2)
+const listaPT = (itens, sel, x0, y0, w) => itens.map((n, k) => {
+    const y = y0 + k * 15.5, cab = n === n.toUpperCase() && n.length > 3;
+    return caixa(x0 + 3, y, w - 6, 13.5, n === sel ? '#dbe9f9' : '#fff', '#c8c8c8') + '<text x="' + (x0 + w / 2) + '" y="' + (y + 10.5) + '" text-anchor="middle" font-size="9.5"' + (cab ? ' font-weight="bold"' : '') + '>' + n + '</text>';
+}).join('');
+const radioPT = (x, y, t, on) => '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#fff" stroke="' + (on ? '#1f6fd1' : '#777') + '" stroke-width="' + (on ? 2 : 1) + '"/>' + (on ? '<circle cx="' + x + '" cy="' + y + '" r="2.4" fill="#1f6fd1"/>' : '') + txt(x + 9, y + 4, t);
+const campoPT = (lx, fx, y, w, rot, val) => txt(lx, y + 11, rot) + caixa(fx, y, w, 15) + (val ? txt(fx + 4, y + 11, val, ' font-family="Consolas,monospace" font-weight="bold" fill="#0b3c78"') : '');
+const ITR = ['GLOBAL', 'Settings', 'Algorithm Settings', 'INTERFACE', 'Internet', 'LAN', 'Wireless 2.4G', 'Wireless 5G(1)', 'Wireless 5G(2)', 'Wireless Guest 2.4G'];
+const mapaPaletaWifi = mapa(440, 112,
+    caixa(1, 1, 438, 110, '#fff', '#b5b5b5') + '<line x1="168" y1="1" x2="168" y2="110" stroke="#b5b5b5"/>'
+    + ['grupo0', 'grupo1', 'grupo2', 'grupo3', 'grupo4', 'grupo5'].map((g, k) => img('pt/' + g + '.png', 5 + k * 27, 6, 24, 24)).join('')
+    + caixa(5, 36, 158, 15, '#fff', '#c8c8c8') + txt(9, 47, '[Wireless Devices]', ' font-size="10"')
+    + '<rect x="84" y="59" width="25" height="25" fill="#9fdcf0" stroke="#0b3c78"/>'
+    + ['sub-router', 'sub-switch', 'sub-hub', 'sub-wireless', 'sub-security', 'sub-wan'].map((g, k) => img('pt/' + g + '.png', 6 + k * 27, 61, 21, 21)).join('')
+    + ['Meraki', 'LAP-PT', '3702i', 'WLC', '3504', 'Home Router', 'AP-PT'].map((n, k) => {
+        const x = 175 + k * 37;
+        return caixa(x, 6, 34, 40, '#e9edf1', '#b5bcc5') + (n === 'Home Router' ? img('pt/HomeRouter.png', x + 8, 8, 18, 18) : '<rect x="' + (x + 6) + '" y="12" width="22" height="12" rx="2" fill="#4a9bb5"/>')
+            + n.split(' ').map((p, i, a) => '<text x="' + (x + 17) + '" y="' + (a.length > 1 ? 34 + i * 8 : 40) + '" text-anchor="middle" font-size="7.5">' + p + '</text>').join('');
+    }).join('')
+    + anel(17, 18, 13, 1) + anel(96, 71, 14, 2) + anel(377, 26, 19, 3),
+    leg('Network Devices', 'Wireless Devices', 'Home Router'));
+const telaWifi = (sel, corpo, marcas, legenda) => mapa(440, 236,
+    janela('Roteador-WiFi', 236) + abas(['Physical', 'Config', 'GUI', 'Attributes'], 'Config', 8)
+    + caixa(8, 66, 116, 164, '#fff', '#333') + listaPT(ITR, sel, 8, 69, 116)
+    + caixa(132, 66, 300, 164, '#f0f0f0', '#999') + corpo + marcas, legenda);
+const mapaWifiInternet = telaWifi('Internet',
+    '<text x="282" y="80" text-anchor="middle">Internet Settings</text>' + txt(140, 98, 'IP Configuration')
+    + radioPT(146, 112, 'DHCP') + radioPT(146, 127, 'Static', true) + radioPT(146, 142, 'Media Bridge') + radioPT(146, 157, 'Wireless AP')
+    + campoPT(140, 290, 166, 134, 'IPv4 Address', '') + campoPT(140, 290, 182, 134, 'Subnet Mask', '255.255.255.0')
+    + campoPT(140, 290, 198, 134, 'Default Gateway', '') + campoPT(140, 290, 214, 134, 'DNS Server', ''),
+    anel(112, 69 + 4 * 15.5 + 7, 8, 1) + anel(146, 127, 9, 2) + anel(418, 197, 12, 3),
+    leg('Internet', 'Static', 'endereço, máscara, gateway e DNS'));
+const mapaWifiSemFio = telaWifi('Wireless 2.4G',
+    '<text x="282" y="80" text-anchor="middle">Wireless 2.4G Settings</text>'
+    + campoPT(140, 290, 88, 134, 'SSID', 'RadioMarajo') + campoPT(140, 290, 106, 134, '2.4 GHz Channel', '6 - 2.437GHz')
+    + txt(140, 136, 'Authentication') + radioPT(146, 150, 'Disabled') + radioPT(226, 150, 'WEP') + radioPT(146, 166, 'WPA-PSK') + radioPT(226, 166, 'WPA2-PSK', true) + radioPT(146, 182, 'WPA') + radioPT(226, 182, 'WPA2')
+    + campoPT(300, 360, 158, 66, 'PSK Pass', 'marajo2026') + campoPT(140, 290, 204, 134, 'Encryption Type', 'AES'),
+    anel(112, 69 + 6 * 15.5 + 7, 8, 1) + anel(418, 95, 9, 2) + anel(226, 166, 9, 3) + anel(418, 165, 9, 4),
+    leg('Wireless 2.4G', 'SSID', 'WPA2-PSK', 'PSK Pass Phrase'));
+const mapaNotebookWifi = mapa(440, 236,
+    janela('Notebook-Locutor', 236) + abas(['Physical', 'Config', 'Desktop', 'Programming', 'Attributes'], 'Config', 8)
+    + caixa(8, 66, 116, 164, '#fff', '#333') + listaPT(['GLOBAL', 'Settings', 'Algorithm Settings', 'INTERFACE', 'Wireless0', 'Bluetooth'], 'Wireless0', 8, 69, 116)
+    + caixa(132, 66, 300, 164, '#f0f0f0', '#999') + '<text x="282" y="80" text-anchor="middle">Wireless0</text>'
+    + campoPT(140, 290, 88, 134, 'SSID', 'RadioMarajo')
+    + txt(140, 120, 'Authentication') + radioPT(146, 134, 'Disabled') + radioPT(226, 134, 'WEP') + radioPT(146, 150, 'WPA-PSK') + radioPT(226, 150, 'WPA2-PSK', true)
+    + campoPT(300, 360, 142, 66, 'PSK Pass', 'marajo2026') + campoPT(140, 290, 168, 134, 'Encryption Type', 'AES')
+    + txt(140, 198, 'IP Configuration') + radioPT(146, 210, 'DHCP', true) + radioPT(146, 224, 'Static') + campoPT(230, 300, 203, 124, 'IPv4', '192.168.0.x')
+    + anel(112, 69 + 4 * 15.5 + 7, 8, 1) + anel(418, 95, 9, 2) + anel(226, 150, 9, 3) + anel(418, 149, 9, 4) + anel(146, 210, 9, 5),
+    leg('Wireless0', 'SSID', 'WPA2-PSK', 'PSK Pass Phrase', 'DHCP'));
+
 const css = '<style>body{font-family:Arial,Helvetica,sans-serif;font-size:14pt;color:#162033;line-height:1.6;margin:14px 16px}'
     + '.k{font-size:11pt;color:#1d5fa8;font-weight:bold;margin:0 0 2px}h1{font-size:18pt;margin:0 0 8px;border-bottom:2px solid #1d5fa8;padding-bottom:5px}'
     + '.e{font-size:14pt;color:#124888;font-weight:bold;margin:12px 0 6px}.s{font-weight:bold;color:#162033;margin:16px 0 4px;padding-bottom:2px;border-bottom:1px solid #d5dde8}.o{color:#3d4b60;font-size:13pt}'
@@ -334,6 +384,7 @@ const PAGINAS = [
         'os 4 itens de endereço do <b>PC-Estudio</b>.'),
     pagina(5, 'Colocar o Wi-Fi no estúdio',
         '<p>O locutor quer usar o notebook sem fio. Você vai colocar um roteador Wi-Fi ligado ao ' + SWE + ' e conectar o ' + NBK + ' a ele. O notebook recebe o endereço sozinho, por DHCP.</p>'
+        + mapaPaletaWifi
         + tarefa('1. Traga o roteador Wi-Fi')
         + passos('No canto de baixo, à esquerda, clique em ' + ui('grupo0.png', 'Network Devices') + ' e depois em ' + ui('sub-wireless.png', 'Wireless Devices') + '.',
             'Clique em ' + ui('HomeRouter.png', 'Home Router') + ' e depois no espaço branco, perto do ' + NBK + '. Ele aparece com o nome Wireless Router0.',
@@ -343,13 +394,16 @@ const PAGINAS = [
             'Clique no ' + WF + ' e escolha ' + prt('Internet', 'porta-giga.png') + ' (a primeira da lista).',
             'Clique no ' + SWE + ' e escolha ' + prt('FastEthernet0/3') + '.')
         + tarefa('3. Dê ao roteador um endereço na rede do estúdio')
+        + mapaWifiInternet
         + passos('No ' + WF + ', aba ' + aba('Config') + ', clique em <b>Internet</b> (embaixo de INTERFACE).',
             'Marque ' + rad('Static') + ' e preencha:' + campos(['IPv4 Address', '§WIFI_IP§'], ['Subnet Mask', MASC], ['Default Gateway', '§RT_EST§'], ['DNS Server', '§SRV_IP§']))
         + tarefa('4. Crie a rede Wi-Fi')
+        + mapaWifiSemFio
         + passos('Ainda na aba ' + aba('Config') + ', clique em <b>Wireless 2.4G</b>.',
             'Preencha o nome da rede:' + campos(['SSID', 'RadioMarajo']),
             'Em Authentication, marque ' + rad('WPA2-PSK') + ' e escreva a senha:' + campos(['PSK Pass Phrase', 'marajo2026']))
         + tarefa('5. Conecte o notebook')
+        + mapaNotebookWifi
         + passos('Clique no ' + NBK + ', aba ' + aba('Config') + ', e clique em <b>Wireless0</b> (embaixo de INTERFACE).',
             'Preencha o mesmo nome de rede e a mesma senha:' + campos(['SSID', 'RadioMarajo'], ['PSK Pass Phrase', 'marajo2026']) + 'com ' + rad('WPA2-PSK') + ' marcado.',
             'Mais embaixo, em IP Configuration, marque ' + rad('DHCP') + '.')
