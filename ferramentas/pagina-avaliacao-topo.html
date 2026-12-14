@@ -1,0 +1,36 @@
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="../index.html#packet-tracer" class="lab-topo-voltar" aria-label="Voltar ao portal principal">← Voltar ao portal</a>
+            <a href="../index.html" class="marca" aria-label="Redes de Computadores">
+                <svg class="marca-porta" viewBox="0 0 32 28" aria-hidden="true">
+                    <path class="porta-corpo" d="M3 3h26v16h-6v5H9v-5H3z" />
+                    <path class="porta-pinos" d="M9 3v6M12.5 3v6M16 3v6M19.5 3v6M23 3v6" />
+                </svg>
+                <span class="marca-texto">Redes <em>de Computadores</em></span>
+            </a>
+            <div class="topo-acoes">
+                <button class="botao-tema" id="botao-tema" type="button" aria-label="Ativar modo claro" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="12" rx="2" /><path d="M9 17v3h6v-3" /><circle class="tema-led" cx="17" cy="8.5" r="1.8" /><path class="tema-pinos" d="M7 5v3M9.5 5v3M12 5v3" /></svg>
+                </button>
+                <button class="botao-conforto" id="botao-conforto" type="button" aria-expanded="false" aria-controls="painel-conforto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2.2" /><circle cx="10" cy="17" r="2.2" /></svg>
+                    <span>Conforto</span>
+                </button>
+            </div>
+        </div>
+        <div class="painel-conforto" id="painel-conforto" role="group" aria-label="Ajustes de conforto" hidden>
+            <p class="painel-titulo">Deixe a página do seu jeito</p>
+            <button type="button" class="chave" data-ajuste="calmo" aria-pressed="false">
+                <span class="chave-trilho" aria-hidden="true"><span></span></span>
+                <span><b>Modo calmo</b><small>Desliga animações e movimentos</small></span>
+            </button>
+            <button type="button" class="chave" data-ajuste="texto" aria-pressed="false">
+                <span class="chave-trilho" aria-hidden="true"><span></span></span>
+                <span><b>Texto maior</b><small>Aumenta letras e espaços</small></span>
+            </button>
+            <button type="button" class="chave" data-ajuste="tema" aria-pressed="false">
+                <span class="chave-trilho" aria-hidden="true"><span></span></span>
+                <span><b>Tema escuro</b><small>Menos brilho na tela</small></span>
+            </button>
+        </div>
+    </header>
